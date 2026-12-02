@@ -1,0 +1,31 @@
+Kampüs Pazar — 6. 3x: Algoritmayı Farklı Senaryolarla Sınayalım
+---META---
+H1|Uygulama: Kampüs Pazar — Algoritmayı Farklı Senaryolarla Sınayalım
+H2|Algoritmamız Gerçekten Doğru Çalışıyor mu?
+LEAD|İlk aşamada algoritmanın genel akışını kurduk, ikinci aşamada değişkenleri, işlemleri ve kararları bu akışa yerleştirdik. Şimdi asıl önemli soruyu soracağız: Algoritmamız farklı durumlarla karşılaştığında gerçekten doğru çalışıyor mu?
+Bir algoritmanın kâğıt üzerinde mantıklı görünmesi yeterli değildir. Farklı girdiler verdiğimizde doğru kararları üretmeli, başarılı işlemlerde gerekli kayıtları güncellemeli ve başarısız işlemlerde sistemi tutarsız bir durumda bırakmamalıdır. Bunu sekiz senaryoyu tek tek çalıştırarak sınayacağız.
+H3|Önce test yöntemimizi belirleyelim
+Her senaryoda aynı dört soruyu soracağız:
+Başlangıç durumu nedir? Kaç ilan yayında, ilanın stoğu var mı, alıcının indirim hakkı var mı?
+Algoritma hangi kontrolleri yapmalı? Hangi koşullar değerlendirilir?
+Beklenen sonuç nedir? İşlem tamamlanmalı mı, durmalı mı?
+Kayıtlar nasıl değişmeli? İlan, stok ve sipariş kayıtları doğru kalıyor mu?
+Bu yöntem önemli. Çünkü yalnızca kullanıcıya doğru mesaj gösterilmesi, sistemin doğru çalıştığını kanıtlamaz. Ekranda "Sipariş başarısız" yazarken stok yanlışlıkla düşülmüş olabilir. Ya da "Satın alma başarılı" yazarken sipariş kaydı hiç oluşturulmamış olabilir. Dolayısıyla hem kararları hem de kayıtların durumunu kontrol edeceğiz.
+H3|Senaryo 1: Yayındaki ilan vardır, stok vardır, ödeme başarılıdır
+Başlangıç: ilanMevcut = true, stokVar = true. Kontroller: stok, indirim, teslimat, ödeme. Beklenen sonuç: sipariş oluşur, stok 1 azalır. Kayıtlar: yeni sipariş kaydı, stok -1.
+H3|Senaryo 2: Uygun ilan bulunamaz
+Başlangıç: ilanMevcut = false. Kontroller: ilan mevcut mu? Beklenen sonuç: "Uygun ilan yok" uyarısı, işlem durur. Kayıtlar: hiçbir kayıt açılmaz.
+H3|Senaryo 3: Seçilen ilanın stoğu tükenmiştir
+Başlangıç: stokVar = false. Kontroller: stok kontrolü. Burada sınadığımız şey yalnızca tükenmişliği anlamak değil, döngünün kullanıcıyı stokta olan ilana yönlendirip yönlendirmediğidir. Beklenen sonuç: uyarı + yeni ilan iste (döngü). Kayıtlar: stok düşülmez.
+H3|Senaryo 4: İndirim hakkı ve limit altı sipariş
+Başlangıç: indirimHakki = true, ilanFiyati = 400, indirimOrani = 0.10, araToplam = 150, ucretsizTeslimatLimiti = 200. Kontroller: indirim, teslimat limiti. Beklenen sonuç: indirimTutari = 40, teslimatUcreti = 25, toplamTutar = 385. Kayıtlar: toplam tutar doğru hesaplanır.
+H3|Senaryo 5: Ödeme başarısız olur
+Başlangıç: odemeBasarili = false. Kontroller: ödeme sonucu. Beklenen sonuç: sipariş oluşmaz, stok düşmez. Kayıtlar: stok ve sipariş kayıtları aynen korunur. Algoritmanın güvenilirliği, bilmediği bir bilgiyi biliyormuş gibi kabul etmemesiyle ölçülür.
+H3|Senaryo 6: Ödeme başarılı olur
+Başlangıç: odemeBasarili = true. Kontroller: ödeme sonucu. Beklenen sonuç: sipariş oluşur, stok 1 azalır. Kayıtlar: sipariş kaydı, stok -1, ilan durumu güncellenir.
+H3|Senaryo 7: Satış sonrası stok ve ilan durumu
+Başlangıç: stokAdedi = 1. Beklenen sonuç: satış sonrası stokAdedi = 0, ilan "satıldı" olarak işaretlenir. Kayıtlar: ilan satışa kapatılır.
+H3|Senaryo 8: Beklenmeyen hata durumu
+Başlangıç: bağlantı kopması veya geçersiz ilan numarası. Beklenen sonuç: işlem güvenle sonlandırılır, hata loglanır. Kayıtlar: tutarlılık korunur; sipariş oluşmaz, stok düşmez.
+H3|Genel değerlendirme
+Sekiz senaryonun sonucunda: Sistem, ilan yoksa durur; stok yoksa döngüyle başka ilan ister; ödeme başarısızsa siparişi ve stoğu korur; ödeme başarılıysa siparişi keser ve stoğu düşer. Beklenen davranışlar gözlemleniyorsa algoritma doğru çalışıyor demektir.

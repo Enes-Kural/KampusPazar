@@ -1,0 +1,28 @@
+Kampüs Pazar — 6. Bölüm: 2. Kısım Soru — Problemi Parçala ve Algoritma
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 2. Kısım: Problemi Parçala ve Algoritmayı Oluştur
+H2|İkinci Kısım — Problemi Parçala ve Algoritmayı Oluştur: Soru Seti
+LEAD|İlk kısımda problemin ne olduğunu, sistemin amacını ve ulaşmak istediğimiz sonucu belirledik. Şimdi genel çözüm fikrimizi daha küçük parçalara ayıracağız. Henüz değişkenleri ve kararları düşünmüyoruz.
+H3|1. Problemi Hangi Küçük Parçalara Ayırabiliriz?
+Kampüs Pazar'daki satın alma işlemini baştan sona düşündüğümüzde, bu büyük problemi hangi temel bölümlere ayırabiliriz? Her bölümün ne yaptığını kısaca açıklayalım.
+Q|Soru 1
+Kampüs Pazar'daki bir satın alma işlemini hangi büyük parçalara ayırabiliriz? Her parçanın ne yaptığını kısaca açıklayınız.
+H3|2. Sistemin Gerçekleştirmesi Gereken Temel İşlemler
+Sistem çalışırken gerçekleştirilmesi gereken işlemleri listeleyelim. Henüz ayrıntıya girmeden yalnızca hangi işlemlerin yapılması gerektiğini düşünelim.
+Q|Soru 2
+Kampüs Pazar'da gerçekleştirilmesi gereken temel işlemleri listeleyiniz.
+H3|3. İşlemlerin Sırası
+Belirlediğimiz işlemleri mantıklı bir sıraya koyalım. "Bir işlem yapılmadan önce başka bir işlemin tamamlanması gerekiyor mu?" sorusunu düşünelim.
+Q|Soru 3
+Kampüs Pazar'daki işlemleri başlangıçtan sona doğru mantıklı bir sırayla diziniz ve bu sıralamanın neden önemli olduğunu açıklayınız.
+H3|4. Başlangıç ve Bitiş Noktaları + Genel Algoritma
+Sistem hangi olayla başlıyor? İşlem hangi noktada sona eriyor? Bu parçaları birleştirerek sistemin izleyeceği adımları numaralandırınız.
+Q|Soru 4
+Kampüs Pazar'ın başlangıç ve bitiş noktalarını belirleyiniz. Ardından sistemin başlangıçtan sona kadar izleyeceği adımları numaralandırarak genel algoritmayı yazınız.
+H3|5. Algoritmayı Değerlendirelim
+Oluşturduğumuz algoritmaya baştan sona tekrar bakalım ve kendimize şu soruyu soralım: "Bu adımları izleyen bir sistem, genel olarak bir alıcının ilan satın alma işlemini gerçekleştirebilir mi?"
+Q|Soru 5
+Yazdığınız genel algoritmanın, bir alıcının ilan bulup satın alma işlemini gerçekleştirip gerçekleştiremeyeceğini değerlendiriniz. Eksik gördüğünüz noktalar var mı?
+H3|Bu Bölümün Sonunda
+Bu aşamada amacımız henüz kusursuz bir algoritma oluşturmak değil; problemi anlaşılabilir ve uygulanabilir adımlara dönüştürmek.
+Bir sonraki kısımda bu adımları çalıştırmak için sistemin hangi verilere ihtiyaç duyduğunu keşfedeceğiz.

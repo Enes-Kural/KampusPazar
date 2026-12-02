@@ -1,0 +1,26 @@
+Kampüs Pazar — 6. Bölüm: 4. Kısım Cevap 1 — İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölümün Çözümü: İşlemleri, Karşılaştırmaları ve Kararları Belirleyelim (Cevap 1)
+H2|Matematiksel İşlemler ve Yeni Değişkenler
+LEAD|İlk üç bölümde Problem → Genel çözüm fikri → Algoritma → Veriler → Değişkenler aşamalarından geçtik. Şimdi bilgisayarın bu veriler üzerinde ne yapacağını belirleyelim.
+H3|1. Hangi matematiksel işlemleri yapacağız?
+Öncelikle toplam tutarın nasıl oluştuğuna bakalım. Elimizde ilanFiyati, indirimOrani, teslimatUcreti gibi veriler var. Problem bize iki yeni durum söylüyor: Alıcıya indirim uygulanabilir ve sipariş ücretsiz teslimat limitinin altındaysa teslimat ücreti eklenir. Bu nedenle bazı yeni işlemlere ihtiyacımız var.
+İndirim hesabı
+Örneğin: İlan fiyatı 400 TL, indirim oranı %10.
+İndirim tutarı: 400 × 0.10 = 40 TL.
+İndirimli fiyat: 400 - 40 = 360 TL.
+Burada kullandığımız işlemler: çarpma ve çıkarma.
+H3|2. Yeni değişkenler
+Değişken → Tür → Anlamı
+indirimOrani → Sayı → Uygulanacak indirim oranı
+indirimTutari → Sayı → Hesaplanan indirim tutarı
+indirimliFiyat → Sayı → İndirim uygulanmış ilan fiyatı
+ucretsizTeslimatLimiti → Sayı → Ücretsiz teslimat sınırı
+teslimatUcreti → Sayı → Eklenen teslimat ücreti
+toplamTutar → Sayı → Nihai ödenecek tutar
+H3|3. Toplam tutar hesabı
+Teslimat ücreti şu kurala göre belirlenir: araToplam < ucretsizTeslimatLimiti ise teslimatUcreti = sabit ücret; değilse teslimatUcreti = 0.
+toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+Örnek: 400 - 40 + 25 = 385 TL (sipariş limitin altındaysa). Limit aşılıyorsa 400 - 40 + 0 = 360 TL.
+H3|Bu Bölümün Devamı
+İkinci ve üçüncü cevap dosyalarında karşılaştırmaları, karar dallarını, başarılı/başarısız durumları ve ayrıntılı algoritmayı göreceğiz.

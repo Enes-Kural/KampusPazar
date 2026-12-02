@@ -1,0 +1,27 @@
+Kampüs Pazar — 6. Bölüm: 5. Kısım Soru — Döngüler ve Algoritmayı Geliştirme
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 5. Kısım: Döngüler ve Algoritmayı Geliştirme
+H2|Beşinci Kısım — Döngüler: Soru Seti
+LEAD|Bu kısımda Kampüs Pazar algoritmasına döngüleri ekliyoruz: tekrar gerektiren durumları (örneğin tükenmiş ilan seçimi) bir koşul sağlanana kadar tekrarlayan yapıyı inceliyoruz.
+H3|1. Döngü Kavramı
+Bazı durumlarda bir işlemi birden fazla kez tekrarlamamız gerekir. Kampüs Pazar'da hangi durum tekrar gerektirir?
+Q|Soru 1
+Kampüs Pazar'da hangi durumlar tekrar gerektirir? Bir örnek veriniz ve bu durumda aynı işlemin neden tekrarlanması gerektiğini açıklayınız.
+H3|2. Döngünün Koşulu
+Bir döngü mutlaka bir koşula sahip olmalıdır; aksi hâlde işlem sonsuza kadar tekrarlanır. Kampüs Pazar'daki ilan seçim döngüsünün koşulu ne olmalıdır?
+Q|Soru 2
+Kampüs Pazar'daki ilan seçim döngüsünün devam koşulunu ve bitiş koşulunu (hangi durumda döngüden çıkılır) yazınız.
+H3|3. Döngülü Ayrıntılı Algoritma
+Döngüleri de ekleyerek Kampüs Pazar'ın ayrıntılı algoritmasını baştan sona yazınız.
+Q|Soru 3
+Döngü yapısını kullanarak Kampüs Pazar'ın ayrıntılı algoritmasını adım adım yazınız.
+H3|4. Üç Temel Kontrol Yapısı
+Artık algoritmada üç temel kontrol yapısı vardır: Karar, Döngü ve Sonlandırma. Her birini Kampüs Pazar'dan birer örnekle açıklayınız.
+Q|Soru 4
+Karar, Döngü ve Sonlandırma kavramlarını Kampüs Pazar'dan birer örnekle açıklayınız.
+H3|5. Algoritmanın Dallanması
+Kampüs Pazar algoritmasındaki ana akışın hangi noktalarda farklı yollara ayrıldığını (dallanma) gösteriniz.
+Q|Soru 5
+Kampüs Pazar algoritmasındaki dallanma noktalarını ve her dallanmada izlenen yolları gösteriniz.
+H3|Bu Bölümün Sonunda
+Bu kısımdan sonra elimizde döngü ve karar yapılarıyla zenginleştirilmiş ayrıntılı bir algoritma vardır. Bir sonraki kısımda bu algoritmayı farklı senaryolarla sınayacağız.

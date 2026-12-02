@@ -1,0 +1,51 @@
+Kampüs Pazar — 2. Dx: Algoritmanın Adımları
+---META---
+H1|Uygulama: Kampüs Pazar — 2. Bölüm: Problemi Parçala ve Algoritma (D) Cevapları
+H2|D. Algoritmanın Adımlarını Oluşturalım — Cevaplar
+LEAD|Kampüs Pazar çözümünü başlangıçtan sona kadar izlenebilir, açık ve belirli adımlara dönüştürüyoruz.
+H3|20. Bir algoritmanın başlangıç noktası, girdileri, işlemleri ve bitiş koşulu ne anlama gelir?
+Bir algoritmayı oluştururken dört temel unsuru belirlememiz gerekir:
+Başlangıç noktası: Algoritmanın hangi olayla çalışmaya başlayacağını belirtir. Kampüs Pazar'da başlangıç, alıcının ilan arama işlemini başlatmasıdır.
+Girdiler: İşlem sırasında ihtiyaç duyulan bilgileri ifade eder: kategori, kampüs, fiyat aralığı, ilan numarası, ödeme bilgisi.
+İşlemler: Girdiler üzerinde gerçekleştirilen kontrolleri ve hesaplamaları kapsar: stok kontrolü, indirim hesabı, teslimat hesabı, ödeme.
+Bitiş koşulu: Algoritmanın hangi noktada tamamlanacağını belirtir: sipariş oluşturulduğunda veya işlem reddedildiğinde sona erer.
+H3|21. İlan arama algoritmasını başlangıçtan sona kadar hangi adımlarla ifade edebiliriz?
+1. Başla.
+2. Kategori bilgisini al.
+3. Kampüs bilgisini al.
+4. Fiyat aralığını al.
+5. Veritabanında uygun ilanları ara.
+6. Uygun ilan bulundu mu? (ilanMevcut)
+7. Bulunmadıysa "uygun ilan yok" uyarısı ver ve bitir.
+8. Bulunduysa ilanları listele.
+9. Alıcı bir ilan seçsin.
+10. Bitir (satın alma algoritmasına geç).
+H3|22. Satın alma algoritmasını başlangıçtan sona kadar hangi adımlarla ifade edebiliriz?
+1. Başla.
+2. Seçilen ilanın stok kontrolünü yap (stokVar).
+3. stokVar == false ise "ilan tükenmiş" uyarısı ver, başka ilan iste.
+4. İndirim hakkını kontrol et (indirimHakki).
+5. indirimTutari = ilanFiyati * indirimOrani (hakkı yoksa 0).
+6. Teslimat limitini kontrol et (araToplam < ucretsizTeslimatLimiti).
+7. teslimatUcreti'ni belirle (limit altındaysa sabit ücret, değilse 0).
+8. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+9. Ödemeyi al (odemeBasarili).
+10. odemeBasarili == false ise hatayı bildir ve bitir.
+11. Siparişi oluştur.
+12. Stoğu bir azalt; ilan durumunu güncelle.
+13. Alıcıya bilgi ver.
+14. Bitir.
+H3|23. Algoritmada her adımın açık ve anlaşılır olması neden önemlidir?
+Adımlar açık olmazsa bilgisayar ne yapacağını bilemez. Örneğin "stoğu kontrol et" ifadesi belirsizdir: hangi stoğu, nasıl kontrol edeceğiz? Daha açık ifade: "seçilen ilanın stokVar değerini kontrol et". Açık, sıralı, anlaşılır ve uygulanabilir adımlar algoritmayı güvenilir yapar.
+H3|24. İlan arama ve satın alma algoritmalarını tek bir sistemin parçaları hâline nasıl getirebiliriz?
+İki algoritmayı ardışık olarak bağlarız: ilan arama algoritması, "alıcı bir ilan seçsin" adımında biter; satın alma algoritması, "seçilen ilanın stok kontrolünü yap" adımıyla başlar. Ortak değişkenler (ilanNo, stokVar, ilanFiyati) iki algoritmada da aynı anlama gelir. Böylece tek başlangıç noktası olan bütünleşik bir sistem elde ederiz.
+H3|25. Algoritmanın gereksinimlerin tamamını karşıladığını nasıl kontrol edebiliriz?
+Algoritmayı baştan sona okuyup şu kontrol listesini uygularız:
+Problemde istenen her işlem algoritmada var mı?
+Her karar noktası (ilan var mı, stokta mı, ödeme başarılı mı) ele alındı mı?
+Başarılı sonuç tanımımıza ulaşılıyor mu?
+Hata durumlarında (stok yok, ödeme başarısız) işlem doğru sonlanıyor mu?
+Kayıt güncellemeleri (stok, sipariş) tanımlı mı?
+Bu kontroller, algoritmanın eksiksiz olduğunu doğrular.
+H3|D Bölümünün Genel Değerlendirmesi
+Kampüs Pazar algoritması; başlangıç noktası, girdiler, işlemler ve bitiş koşulu net biçimde tanımlanmış adımlardan oluşur. Arama ve satın alma algoritmaları tek bir sistemde birleştirilir ve kontrol listesiyle eksiksizliği doğrulanır.

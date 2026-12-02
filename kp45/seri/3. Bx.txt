@@ -1,0 +1,24 @@
+Kampüs Pazar — 3. Bx: Verileri Gruplandırma
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Bölüm: Veriyi ve Değişkenleri Keşfedelim (B) Cevapları
+H2|B. Verileri Gruplandıralım — Cevaplar
+LEAD|Kampüs Pazar'daki verileri amaçlarına göre gruplandırıyoruz.
+H3|5. Kampüs Pazar'da kullanacağımız verileri amaçlarına göre hangi gruplara ayırabiliriz?
+Kampüs Pazar'da çok sayıda bilgi kullanıyoruz. Bu bilgileri gelişigüzel bir arada tutmak yerine, ne amaçla kullanıldıklarına göre gruplandırabiliriz:
+Alıcı bilgileri: Alıcı adı, alıcı numarası, öğrenci/kampüs kartı bilgisi, indirim hakkı.
+İlan bilgileri: İlan numarası, başlık, açıklama, kategori, kampüs, satıcı bilgisi.
+Stok bilgileri: Stok adedi, stok durumu (var/yok), satıldı bilgisi.
+Ücret bilgileri: İlan fiyatı, indirim oranı, indirim tutarı, teslimat ücreti, ücretsiz teslimat limiti, toplam tutar.
+Ödeme ve sipariş bilgileri: Ödeme durumu, sipariş numarası, sipariş durumu, işlem tarihi.
+H3|6. Gruplar birbirinden neden ayrılmalıdır?
+Çünkü her grup farklı bir amaca hizmet eder. Örneğin ücret bilgileri hesaplama yapmak için kullanılır; stok bilgileri satış kontrolü için kullanılır; ödeme bilgileri siparişin tamamlanması için kullanılır. Bilgiler ayrı tutulduğunda:
+Hangi bilginin nerede kullanılacağı açık olur.
+Karışıklık ve hata azalır.
+Bir alandaki değişiklik diğer alanları bozmaz.
+H3|7. Bazı bilgileri tek bir kayıt altında ilişkilendirmek, bazılarını ayrı tutmak neden önemlidir?
+Bir ilanın bilgileri (başlık, fiyat, stok) o ilana ait tek bir kayıt altında toplanır; böylece ilan tanımlandığında bütün bilgilerine ulaşılır. Öte yandan alıcı bilgileri ve ödeme bilgileri ayrı tutulur; çünkü bir alıcı birden fazla sipariş verebilir, bir ilan birçok kez aranabilir.
+Örneğin sipariş kaydında alıcı numarası ve ilan numarası tutulur; bu sayede iki kayıt birbirine bağlanır ama birbirine karışmaz.
+H3|8. Alıcının bilgileri ile satın aldığı ilanın bilgileri arasındaki ilişkiyi nasıl kurabiliriz?
+İlişki, sipariş kaydı üzerinden kurulur. Sipariş kaydında hem alıcı numarası hem de ilan numarası bulunur. Bu sayede bir siparişe bakıldığında hangi alıcının hangi ilanı aldığı anlaşılır. Örneğin siparisNo = 501, aliciNo = 12, ilanNo = 34 kaydı, alıcı 12'nin ilan 34'ü satın aldığını gösterir.
+H3|B Bölümünün Genel Değerlendirmesi
+Kampüs Pazar verileri; alıcı, ilan, stok, ücret ve ödeme/sipariş gruplarına ayrılır. Bilgileri gruplandırmak, ilişkileri net kurmak ve her grup için açık sorumluluk tanımlamak, sistemin doğru çalışmasını sağlar.

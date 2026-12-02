@@ -1,0 +1,18 @@
+Kampüs Pazar — 6. Bölüm: 1. Kısım Cevap — Problemi Tanı
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 1. Kısım Çözüm: Problemi Tanı
+H2|Birinci Kısım Cevap Seti — Problemi Tanıma
+LEAD|Birinci kısım sorularının detaylı cevapları.
+H3|Soru 1 Cevabı: Problem Nedir?
+Kampüs Pazar'ın çözmeye çalıştığı temel problem şudur: Öğrenciler ihtiyaç duymadıkları eşyalarını (kitap, bisiklet, elektronik vb.) satmak, ihtiyaç duydukları eşyaları da uygun fiyata almak ister. Ancak bugün bu süreç dağınıktır: ilanlar sosyal medya, duyuru panoları ve mesaj grupları arasında paylaşılır; tek bir yerde toplanmaz. Aynı ürünün stok ve satış durumu takip edilmediği için satılmış ürün hâlâ ilanda görünebilir veya aynı ürün iki kişiye satılabilir.
+H3|Soru 2 Cevabı: Neden Böyle Bir Sisteme İhtiyaç Var?
+Sistem olmasaydı alıcı, aradığı ürünü bulmak için birçok farklı kaynağı tek tek kontrol etmek zorunda kalırdı. Satıcı ise ilanını sürekli yeniden paylaşmak ve "satıldı mı?" sorularıyla uğraşmak zorunda olurdu. Ayrıca güven sorunu ortaya çıkardı: ilanın hâlâ geçerli olup olmadığı bilinemez, fiyat ve teslimat hesabı belirsiz olurdu. Sistem; ilanları tek yerde toplar, aramayı kolaylaştırır, stok durumunu güncel tutar ve alışverişi güvenli bir sipariş akışına bağlar.
+H3|Soru 3 Cevabı: Sistemin Amacı
+Sistemin temel amacı; kampüs içinde ikinci el eşya ilanlarının toplanması, kategori/kampüs/fiyata göre aranması, seçilmesi, ücretinin (indirim ve teslimat dahil) doğru hesaplanması, ödemenin alınması, siparişin oluşturulması ve stok kayıtlarının güncel tutulmasıdır. Kısacası sistem, kampüs içi ikinci el alışverişi düzenli, güvenilir ve kolay hâle getirmelidir.
+H3|Soru 4 Cevabı: Başarılı Sonuç Nedir?
+Bir işlem başarılıdır diyebilmemiz için şunlar gerçekleşmiş olmalıdır: (1) Alıcı istediği kategoride ve fiyat aralığında bir ilanı bulmuştur. (2) Seçilen ilanın stokta olduğu doğrulanmıştır. (3) İndirim ve teslimat ücretiyle birlikte toplam tutar doğru hesaplanmıştır. (4) Ödeme başarıyla alınmıştır. (5) Sipariş oluşturulmuş ve stok veritabanında bir adet düşülmüştür.
+H3|Soru 5 Cevabı: Genel Çözüm Fikrimiz
+Kampüs içindeki ilanları tek bir sistemde toplarız. Alıcı kategori, kampüs ve fiyat aralığına göre arama yapar. Uygun ilanı seçer, stok kontrolü yapılır, ücret hesaplanır (indirim ve teslimat dahil), ödeme alınır ve ödeme başarılıysa sipariş oluşturulup stoğu düşülür. Tüm bu süreç boyunca stok ve satış durumu güncel tutulur.
+H3|Bu Bölümün Sonunda
+Bu aşamada henüz "nasıl kodlarız?" sorusunu sormadık. Sadece problemi tanıdık, neden çözüm gerektiğini anladık, sistemin amacını ve başarılı sonucu belirledik, genel çözüm fikrimizi oluşturduk.
+Bir sonraki kısımda bu genel fikri ayrıntılandırıp problemi küçük parçalara ve adımlara ayıracağız.

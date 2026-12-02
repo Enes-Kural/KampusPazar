@@ -1,0 +1,30 @@
+Kampüs Pazar — 6. Bölüm: 7. Kısım Cevap — Doğrulama Matrisi ve Test Planı
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 7. Kısım Çözüm: Doğrulama Matrisi ve Test Planı
+H2|Yedinci Kısım Cevap Seti — 8 Senaryonun Doğrulama Matrisi
+LEAD|Tüm test senaryolarının beklenen kararlarını ve veritabanı sonuçlarını tek tabloda özetliyoruz.
+H3|Soru 1 Cevabı: 8 Senaryonun Doğrulama Matrisi
+Senaryo | Başlangıç Durumu | Kontrol | Beklenen Karar | Veritabanı Sonucu
+1. Stoktaki ilan seçildi | stokVar = true | stokVar == true | Kabul et, işleme devam | Sipariş oluşur, stok 1 azalır
+2. İlan yok | ilanMevcut = false | ilanMevcut == false | Reddet, dur | Kayıt oluşmaz
+3. Stok yok | stokVar = false | stokVar == false | Uyar, tekrar iste (döngü) | Durum değişmez, stok düşmez
+4. Geçersiz ilan kaydı | kayıt yok | kontrol başarısız | Reddet, logla | Kayıt oluşmaz
+5. Limit altı sipariş | araToplam < limit | araToplam < ucretsizTeslimatLimiti | Teslimat ücretini ekle | Toplam tutar artar
+6. Ödeme başarılı | odemeBasarili = true | odemeBasarili == true | Siparişi kes | Sipariş oluşur, stok düşer
+7. Ödeme başarısız | odemeBasarili = false | odemeBasarili == false | Siparişi kesme | Sipariş oluşmaz, stok aynı kalır
+8. İptal / iade | sipariş iptal | iptal durumu | Stoğu geri yükle | Stok +1, ilan yeniden yayına girer
+H3|Soru 2 Cevabı: Başlangıç Durumları ve Kontroller
+Senaryo 1: başlangıç ilan mevcut ve stokta; kontrol stokVar == true.
+Senaryo 2: başlangıçta aranan kriterlere uygun ilan yok; kontrol ilanMevcut == false.
+Senaryo 3: başlangıçta seçilen ilan tükenmiş; kontrol stokVar == false.
+Senaryo 4: başlangıçta ilan numarası veritabanında yok; kontrol kayıt varlığı.
+Senaryo 5: başlangıçta ara toplam limitin altında; kontrol araToplam < ucretsizTeslimatLimiti.
+Senaryo 6: başlangıçta ödeme bekleniyor; kontrol odemeBasarili == true.
+Senaryo 7: başlangıçta ödeme bekleniyor; kontrol odemeBasarili == false.
+Senaryo 8: başlangıçta iptal talebi; kontrol iptal durumu.
+H3|Soru 3 Cevabı: Beklenen Sonuçlar
+1: Sipariş oluşur, stok düşer. 2: "Uygun ilan yok" uyarısı, işlem durur. 3: "İlan tükenmiş" uyarısı, yeni seçim istenir. 4: Uyarı, kayıt oluşmaz. 5: Teslimat ücreti faturaya eklenir. 6: Sipariş oluşur, stok düşer. 7: Sipariş oluşmaz, stok aynı kalır. 8: Stok geri yüklenir, ilan yeniden yayına girer.
+H3|Soru 4 Cevabı: Veritabanı Değişimleri
+1: stok -1, yeni sipariş kaydı. 2: hiçbir kayıt açılmaz. 3: stok ve sipariş kaydı değişmez. 4: hiçbir kayıt oluşturulmaz, durum loglanır. 5: toplam tutar kaydı güncellenir. 6: yeni sipariş kaydı, stok -1. 7: sipariş kaydı açılmaz, stok aynı. 8: stok +1, ilan durumu yayında olarak güncellenir.
+H3|Bu Bölümün Sonunda
+Doğrulama matrisi sayesinde sistemin her durumda ne yapması gerektiği açıkça bellidir. Son dosyada sistemden kazandığımız üç tasarım ilkesini ve genel değerlendirmeyi göreceğiz.

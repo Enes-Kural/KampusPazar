@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "GÜ Kampüs Pazar",
+    "slug": "gumushane-kampus-pazar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "kampuspazar",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tr.edu.gumushane.kampuspazar",
+      "infoPlist": {
+        "NSCameraUsageDescription": "El yazısı ders notu sayfalarını çekip PDF olarak yüklemek için kamera izni gerekir.",
+        "NSPhotoLibraryUsageDescription": "Ders notu fotoğraflarını seçmek için galeri izni gerekir."
+      }
+    },
+    "android": {
+      "package": "tr.edu.gumushane.kampuspazar",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ders notu fotoğraflarını yüklemek için galeri erişimi gerekir.",
+          "cameraPermission": "El yazısı notlarını çekmek için kamera erişimi gerekir."
+        }
+      ],
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

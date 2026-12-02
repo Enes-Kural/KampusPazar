@@ -1,0 +1,58 @@
+Kampüs Pazar — 5. Bölüm: Döngüler ve Genel Algoritma
+---META---
+H1|Uygulama: Kampüs Pazar — 5. Bölüm: Döngüler ve Algoritmanın Tamamlanması
+H2|Tekrar Gerektiren Durumlar İçin Döngü Kullanmak ve Tüm Parçaları Birleştirmek
+LEAD|Beşinci adımda Kampüs Pazar algoritmasına döngüleri ekliyor, tüm parçaları birleştiriyor ve ayrıntılı algoritmayı oluşturuyoruz.
+H3|1. Döngü Kavramı
+Bazı durumlarda bir işlemi birden fazla kez tekrarlamamız gerekir. Kampüs Pazar'da buna örnek:
+Alıcı, stoğu tükenmiş bir ilanı seçmiştir. Sistem "Bu ilan tükenmiş, başka bir ilan seçiniz" uyarısı verir. Alıcı yine tükenmiş bir ilan seçerse bu uyarı tekrar verilir.
+Burada aynı işlem (ilan seçimi ve stok kontrolü) bir koşul sağlanana kadar tekrarlanır.
+Bu yapıya DÖNGÜ denir.
+H3|2. Döngünün Koşulu Şarttır
+Bir döngü mutlaka bir koşula sahip olmalıdır; aksi hâlde işlem sonsuza kadar tekrarlanır.
+Kampüs Pazar'daki koltuk/ilan seçim döngüsünün koşulu şudur:
+stokVar == false olduğu sürece seçim devam eder.
+Döngü bitiş koşulu ise:
+stokVar == true olmasıdır.
+Yani: alıcı stokta olan bir ilan seçene kadar işlem tekrarlanır; stokta olan seçildiğinde döngüden çıkılır.
+H3|3. Ayrıntılı Kampüs Pazar Algoritması
+Şimdi tüm parçaları birleştirip ayrıntılı algoritmayı yazalım:
+1. Başla.
+2. Kategori, kampüs ve fiyat aralığını al.
+3. Veritabanında uygun ilanı ara.
+4. İlan bulunamadıysa (ilanMevcut == false): "Uygun ilan yok" uyarısı ver ve bitir.
+5. İlanı seç.
+6. stokVar == false olduğu sürece:
+   a. "İlan tükenmiş, başka ilan seçiniz" uyarısını ver.
+   b. Yeni ilan seçimi al.
+   c. Yeni ilanın stok kontrolünü yap.
+7. stokVar == true olduğunda döngüden çık.
+8. İndirim hakkı var mı? (indirimHakki)
+   - Evet: indirimTutari = ilanFiyati * indirimOrani.
+   - Hayır: indirimTutari = 0.
+9. Ara toplam ücretsiz teslimat limitinin altında mı? (araToplam < ucretsizTeslimatLimiti)
+   - Evet: teslimatUcreti = sabit teslimat ücreti.
+   - Hayır: teslimatUcreti = 0.
+10. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+11. Ödemeyi al.
+12. Ödeme başarılı mı? (odemeBasarili)
+    - Evet: siparişi oluştur, stoğu bir azalt, alıcıya bilgi ver.
+    - Hayır: siparişi oluşturma, stoğu düşme, hatayı bildir.
+13. Bitir.
+H3|4. Algoritmanın Dallanmasını Görselleştirelim
+Ana akış şu şekildedir:
+İlan ara → İlan var mı? → Hayır → Bitir
+→ Evet → İlan seç
+İlan seç → Stokta mı? → Hayır → Başka ilan seç (döngü)
+→ Evet → Döngüden çık
+İndirim hakkı var mı? → Evet → İndirimi uygula / Hayır → İndirim yok
+Limitin altında mı? → Evet → Teslimat ücreti ekle / Hayır → Teslimat ücretsiz
+Ödeme başarılı mı? → Hayır → Siparişi kesme / Evet → Siparişi oluştur ve stoğu düş
+H3|5. Üç Temel Kontrol Yapısını Gördük
+Artık Kampüs Pazar problemi üzerinde üç temel kontrol yapısını görmüş olduk:
+Karar: Koşula göre farklı yola git (ilan var mı? indirim var mı? ödeme başarılı mı?).
+Döngü: Koşul sağlanmadığı sürece işlemi tekrarla (stokta olan ilan seçilene kadar döngü).
+Sonlandırma: Artık devam edilemeyecekse veya işlem başarıyla tamamlandıysa algoritmayı bitir.
+H3|6. Bu Bölümün Sonunda
+Elimizde artık yalnızca kaba bir algoritma değil; döngüler ve kararlarla zenginleştirilmiş, gerçek hayattaki sisteme yakın, ayrıntılı bir algoritma vardır.
+Sonraki adımda bu algoritmayı farklı senaryolarla sınayarak doğruluğunu kontrol edeceğiz.

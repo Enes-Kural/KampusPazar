@@ -1,0 +1,30 @@
+Kampüs Pazar — 1. aa Soru (Ana Soru Seti)
+---META---
+H1|Uygulama: Kampüs Pazar — Ana Soru Seti
+H2|Kampüs Pazar Sistemi: Öğrenci İlan Panosu — Soru Seti
+LEAD|Bir üniversite kampüsünde öğrencilerin ikinci el eşya satışı yapabildiği, diğer öğrencilerin de bu ilanları arayıp satın alabildiği bir ilan pano sistemi geliştirmek istiyoruz. Kampüs Pazar'daki ilanlar kategori, kampüs ve fiyat aralığına göre aranır; seçilen ilanın stoğu kontrol edilir; ücret, indirim ve teslimat kurallarına göre hesaplanır; ödeme alındıktan sonra sipariş oluşturulur ve stok güncellenir.
+H3|Sistemin Genel Tanımı
+Bir alıcı sisteme girdiğinde kategori, kampüs ve fiyat aralığı belirleyerek ilan arar. Sistem veritabanında uygun ilan olup olmadığını kontrol eder. İlan varsa alıcı bir ilan seçer; seçilen ilanın stokta olup olmadığı doğrulanır. Stokta olan ilan seçildikten sonra indirim hakkı ve ücretsiz teslimat limiti kontrol edilerek toplam tutar hesaplanır. Ödeme alınır; ödeme başarılıysa sipariş oluşturulur, stok bir azaltılır ve alıcı bilgilendirilir.
+H3|Sistemin Dikkat Etmesi Gereken Kurallar
+Sistem, aynı ilanın iki kez satılmasını önlemelidir; stokta olmayan ilan satılmamalıdır. Aranan kriterlere uygun ilan yoksa alıcı bilgilendirilmeli ve işlem güvenle sonlandırılmalıdır. İndirim hakkı (öğrenci, kampüs kartı, ilk alışveriş) doğrulanmalı, ücretsiz teslimat limiti kontrol edilmeli ve ödeme başarısız olduğunda sipariş oluşturulmamalı, stok düşülmemelidir. Beklenmeyen bir hata durumunda sistem kayıt tutarlılığını korumalıdır.
+H3|Bizden İstenenler
+A|1. Bölüm — Problemi Tanı:
+Bu sistem hangi gerçek hayat problemini çözmeye çalışıyor? Neden böyle bir sisteme ihtiyaç var? Sistemin temel amacı nedir? Sistem başarılı çalıştığında ortaya çıkmasını istediğimiz sonuç nedir? Genel çözüm fikrimiz nedir?
+A|2. Bölüm — Problemi Parçala ve Algoritmayı Oluştur:
+Büyük problemi hangi parçalara ayırabiliriz? Sistemin gerçekleştirmesi gereken işlemler nelerdir? İşlemler hangi sırayla yapılmalıdır? Sistemin başlangıçtan sona kadar izleyeceği adımlar nelerdir? Hangi durumlarda normal akıştan farklı bir yol izlenmelidir?
+A|3. Bölüm — Veri ve Değişkenleri Keşfet:
+Bu işlemleri gerçekleştirmek için hangi bilgilere ihtiyacımız var? Bu bilgileri nasıl gruplandırabiliriz? Her bilgi için hangi değişken adlarını kullanabiliriz? Değişkenler hangi tür bilgileri taşıyacaktır: sayı, metin veya doğru/yanlış? Algoritmayı yeniden incelediğimizde eksik olduğunu düşündüğümüz bir veri var mı?
+A|4. Bölüm — İşlemler, Karşılaştırmalar ve Kararlar:
+Sistemde hangi matematiksel işlemler yapılmalıdır? Hangi durumlarda karşılaştırma yapılmalıdır? Hangi koşullarda sistem farklı yollara ayrılmalıdır? Her kararın sonucunda ne yapılmalıdır? Başarılı bir ilan satın alma işleminin şartları nelerdir? Hangi durumlarda sipariş oluşturulmamalıdır?
+A|5. Bölüm — Son Olarak (Senaryolar):
+Aşağıdaki durumların her birinde sistemin nasıl davranması gerektiğini düşünün:
+1. Aranan kategoride yayında olan bir ilan vardır ve alıcı satın alma talebinde bulunur.
+2. Seçilen kategori ve kampüste hiçbir ilan bulunmamaktadır (ilanMevcut == false).
+3. Alıcının seçmek istediği ilanın stoğu tükenmiştir (stokVar == false).
+4. Alıcı stokta olan bir ilan seçer ve indirim hakkı vardır; sipariş ücretsiz teslimat limitinin altındadır.
+5. Ödeme aşamasında ödeme başarısız olur (odemeBasarili == false).
+6. Ödeme başarıyla gerçekleşir (odemeBasarili == true).
+7. Satın alma işlemi tamamlandıktan sonra ilanın stok ve satış durumu güncellenmelidir.
+8. Beklenmeyen bir hata (bağlantı kopması, geçersiz girdi vb.) oluşur.
+H3|Amacımız
+Amacımız henüz kod yazmak değil. Önce gerçek hayattaki bu sistemi bilgisayarın anlayabileceği şekilde düşünmek, parçalamak ve çözümünü oluşturmaktır.

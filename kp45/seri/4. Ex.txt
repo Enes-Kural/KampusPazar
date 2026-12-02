@@ -1,0 +1,34 @@
+Kampüs Pazar — 4. Ex: Tamamlanmaması Gereken Durumlar
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölüm: İşlemler, Karşılaştırmalar ve Kararlar (E) Cevapları
+H2|E. İşlemin Tamamlanmaması Gereken Durumları Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'da hangi durumlarda satın alma işleminin tamamlanmaması gerektiğini belirliyoruz.
+H3|19. Hangi durumlarda satın alma işlemi tamamlanmamalıdır?
+Satın alma işlemi, gerekli koşullar sağlanmadığında veya sistem işlemi güvenli biçimde kaydedemediğinde tamamlanmamalıdır:
+Aranan kriterlere uygun ilan bulunamadıysa (ilanMevcut == false).
+Seçilen ilanın stoğu tükenmişse (stokVar == false).
+İlan stokta görünüyorsa ancak kayıt doğrulanamıyorsa (geçersiz ilan).
+Ödeme başarısız olduysa (odemeBasarili == false).
+Sipariş kaydı oluşturulamıyorsa veya stok güncellenemiyorsa.
+Örneğin stokta ürün bulunmadığında sistem siparişi oluşturmamalı ve yeni bir kayıt açmamalıdır.
+H3|20. Ödeme başarısız olduğunda stok ve ilan kayıtları nasıl korunmalıdır?
+odemeBasarili == false olduğunda:
+Sipariş oluşturulmaz.
+Stok adedi değişmez (düşülmez).
+İlan "satıldı" olarak işaretlenmez.
+Ödeme durumu kaydedilir ve kullanıcıya hata mesajı gösterilir.
+Böylece başarısız bir ödeme, sistemin stok ve ilan kayıtlarını bozmaz; ürün başka bir alıcıya satılabilir durumda kalır.
+H3|21. İşlem tamamlanamadığında kullanıcıya bilgi vermek ve kayıtları tutarlı bırakmak neden önemlidir?
+Kullanıcıya bilgi verilmezse neden işlemin tamamlanmadığını bilemez ve doğru adımı atamaz (örneğin başka ilan seçmek). Kayıtlar tutarlı bırakılmazsa sistem gerçek dünyayı yanlış yansıtır: satılmamış ürün satılmış görünebilir veya tükenmiş ürün satılabilir görünür. Her iki durum da güveni ve doğruluğu bozar.
+H3|22. Hesaplamaları, karşılaştırmaları ve kararları birlikte kullanarak algoritmanın doğru çalıştığını nasıl sınayabiliriz?
+Farklı senaryolar hazırlayıp her birinde algoritmayı adım adım takip ederiz:
+İlan var, stok var, ödeme başarılı → sipariş oluşur, stok düşer.
+İlan yok → uyarı, işlem durur.
+Stok yok → uyarı, başka ilan istenir (döngü).
+İndirim hakkı var → indirim uygulanır.
+Limit altı sipariş → teslimat ücreti eklenir.
+Ödeme başarısız → sipariş oluşmaz, stok değişmez.
+Ödeme başarılı → sipariş oluşur, stok düşer.
+Her senaryoda hem ekran mesajını hem de kayıt değişimlerini (stok, sipariş) kontrol ederiz. Beklenenlerle gerçekleşenler aynıysa algoritma doğru çalışıyor demektir.
+H3|E Bölümünün Genel Değerlendirmesi
+Satın alma işlemi; ilan yoksa, stok tükenmişse veya ödeme başarısızsa tamamlanmamalıdır. Bu durumlarda kayıtlar korunmalı ve kullanıcıya açıklayıcı bilgi verilmelidir. Algoritmanın doğruluğu farklı senaryolarla sınanır.

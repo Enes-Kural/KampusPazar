@@ -1,0 +1,32 @@
+Kampüs Pazar — 6. Bölüm: 4. Kısım Soru — İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 4. Kısım: İşlemleri, Karşılaştırmaları ve Kararları Belirleyelim
+H2|Dördüncü Kısım — İşlemler, Karşılaştırmalar ve Kararlar: Soru Seti
+LEAD|İlk üç kısımda problemi tanıdık, parçaladık, algoritmayı kurduk, verileri ve değişkenleri belirledik. Şimdi sistemin bu verilerle ne yapacağını belirleyeceğiz: "Sistem hangi işlemleri yapacak, hangi durumları karşılaştıracak ve sonuçlara göre nasıl karar verecek?"
+H3|1. Hangi Matematiksel İşlemler Yapılmalı?
+Elimizdeki verilere bakalım: ilan fiyatı, indirim, teslimat ücreti, toplam tutar gibi bilgiler için hangi hesaplamalara ihtiyaç duyabiliriz?
+Q|Soru 1
+Kampüs Pazar'da ilan fiyatı, indirim ve teslimat ücreti kullanılarak yapılması gereken matematiksel işlemleri belirleyiniz.
+H3|2. Hangi Durumları Karşılaştırmamız Gerekiyor?
+Sistemin bazı bilgileri yalnızca bilmesi yeterli değildir; bazı durumları birbirleriyle karşılaştırması gerekir.
+Q|Soru 2
+Kampüs Pazar'da sistemin yapması gereken karşılaştırmaları (ilan var mı, stokta mı, indirim hakkı var mı, limit aşıldı mı, ödeme başarılı mı) belirleyiniz.
+H3|3. Karşılaştırmaların Sonucu Ne Olabilir?
+Bir karşılaştırmanın sonucunda genellikle iki durum ortaya çıkar: Doğru veya Yanlış. Her karşılaştırma için bu iki sonucu düşünelim.
+Q|Soru 3
+Belirlediğiniz karşılaştırmaların her biri için Doğru ve Yanlış sonuçlarının ne anlama geldiğini açıklayınız.
+H3|4. Karar Noktalarını Belirleyelim
+Karşılaştırmaların sonucu sistemin davranışını nasıl değiştirir? Her karar noktası için koşulu, doğru ve yanlış durumlarında yapılacak işlemleri belirleyelim.
+Q|Soru 4
+Kampüs Pazar'daki karar noktalarını belirleyiniz. Her nokta için koşulu, koşul doğruyken ve yanlışken yapılacak işlemleri yazınız.
+H3|5. Başarılı ve Başarısız Durumları Belirleyelim
+Sistem hangi durumlarda siparişi oluşturabilir, hangi durumlarda oluşturamaz? Açıkça yazalım.
+Q|Soru 5
+Kampüs Pazar'da bir siparişin oluşturulabilmesi için hangi şartlar sağlanmalıdır? Hangi durumlarda sipariş oluşturulmamalıdır?
+H3|6. Algoritmayı Yeniden Düzenleyelim
+İkinci kısımdaki basit algoritmaya işlemleri, karşılaştırmaları ve kararları yerleştirip daha ayrıntılı hâle getirelim.
+Q|Soru 6
+İkinci kısımda oluşturduğunuz genel algoritmaya işlemleri, karşılaştırmaları ve kararları ekleyerek algoritmayı yeniden yazınız.
+H3|Bu Bölümün Sonunda
+Bu kısım sonunda elimizde yalnızca bir algoritma değil; VERİLER → İŞLEMLER → KARŞILAŞTIRMALAR → DOĞRU/YANLIŞ → KARARLAR → SONUÇ şeklinde çalışan daha ayrıntılı bir sistem modeli olmalıdır.
+Bir sonraki kısımda algoritmayı farklı senaryolarla sınayacağız.

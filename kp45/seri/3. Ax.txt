@@ -1,0 +1,41 @@
+Kampüs Pazar — 3. Ax: İhtiyaç Duyduğumuz Veriler
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Bölüm: Veriyi ve Değişkenleri Keşfedelim (A) Cevapları
+H2|A. İhtiyaç Duyduğumuz Verileri Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'ın hangi bilgilere ihtiyaç duyduğunu belirliyoruz.
+H3|1. İlan arama işlemini gerçekleştirmek için hangi bilgilere ihtiyacımız vardır?
+Bir alıcının ilan aramasını gerçekleştirmek için öncelikle neyi aradığını bilmemiz gerekir. Bunun için şu bilgilere ihtiyaç duyarız:
+Kategori: Hangi ürün türü aranıyor (kitap, elektronik, spor vb.).
+Kampüs: Hangi kampüste arama yapılıyor.
+Fiyat aralığı: Alıcının ödemek istediği alt ve üst fiyat sınırı.
+Bu bilgilerden bazıları doğrudan kullanıcıdan alınır. Sistem, aranan kriterlere uygun yayındaki ilanları listelemek için bu bilgileri kullanır.
+H3|2. Satın alma işlemini gerçekleştirmek ve toplam ücreti hesaplamak için hangi ek bilgilere ihtiyaç duyarız?
+Satın alma işleminde yalnızca arama kriterlerini bilmek yeterli değildir. Şu ek bilgilere ihtiyaç duyarız:
+İlan numarası: Seçilen ilanı tanımlar.
+İlan fiyatı: Ürünün baz fiyatını gösterir.
+Stok durumu: İlanın stokta olup olmadığını gösterir (stokVar).
+İndirim hakkı: Alıcının öğrenci/kampüs kartı/ilk alışveriş indirimine sahip olup olmadığını gösterir (indirimHakki).
+İndirim oranı: Uygulanacak indirimi belirler (indirimOrani).
+Ücretsiz teslimat limiti: Siparişin ücretsiz teslimat sınırını belirler (ucretsizTeslimatLimiti).
+Teslimat ücreti: Limitin altında kalındığında eklenecek ücreti belirler (teslimatUcreti).
+Ödeme durumu: Ödemenin başarılı olup olmadığını gösterir (odemeBasarili).
+Burada önemli bir ayrım vardır: Toplam tutar ve teslimat ücreti doğrudan kaydedilen bilgiler değildir; ilan fiyatı, indirim oranı ve teslimat limiti kullanılarak hesaplanır.
+H3|3. İlanların yayın durumunu, stok adedini ve satış durumunu takip etmek için hangi bilgilere ihtiyaç vardır?
+İlan durumunu takip etmek için:
+İlan numarası (ilanNo).
+İlanın yayında/satışta olup olmadığı (ilanYayinda).
+Stok adedi (stokAdedi) veya stok durumu (stokVar).
+Satılmış ürünler için satış/sipariş kaydı.
+Bir ilanın yayında olması ile stokta olması ayrı bilgilerdir: bir ilan yayında görünebilir ancak stoğu tükenmiş olabilir. Sistem her iki durumu da ayrı takip etmelidir.
+H3|4. Bir satın alma işlemini doğru takip etmek için hangi bilgilerin kayıt altında tutulması gerekir?
+Bir satın alma işleminde şu bilgiler kayıt altında tutulmalıdır:
+Alıcı bilgisi (aliciAdi, aliciNo).
+Seçilen ilan numarası (ilanNo).
+İlan fiyatı ve hesaplanan indirim/teslimat bilgileri.
+Toplam tutar (toplamTutar).
+Ödeme durumu (odemeBasarili).
+Sipariş numarası ve sipariş durumu.
+İşlem tarihi.
+Bunlara ek olarak her siparişe ait benzersiz bir sipariş numarası kullanmak yararlı olur; çünkü aynı alıcı birden fazla sipariş verebilir.
+H3|A Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'ın ihtiyaç duyduğu bilgiler; arama kriterleri (kategori, kampüs, fiyat aralığı), ilan bilgileri (ilanNo, ilanFiyati, stokVar), alıcı bilgileri, ücret bilgileri (indirim, teslimat) ve ödeme/sipariş bilgileridir. Bazı bilgiler kullanıcıdan alınır; bazıları hesaplanır; bazıları sistem kayıtlarından elde edilir.

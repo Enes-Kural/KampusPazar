@@ -1,0 +1,43 @@
+Kampüs Pazar — 1. Dx: Başarılı Sonuç
+---META---
+H1|Uygulama: Kampüs Pazar — 1. Bölüm: Problemi Tanı (D) Cevapları
+H2|D. Başarılı Sonucu Tanımlayalım — Cevaplar
+LEAD|Kampüs Pazar'da başarılı sonucun ne olduğunu ve sistemin hangi durumlarda doğru davranması gerektiğini tanımlıyoruz.
+H3|15. Bir ilanın başarılı şekilde satın alınmış sayılması için hangi koşullar sağlanmalıdır?
+Bir ilanın başarılı şekilde satın alınmış sayılması için şu koşullar sağlanmalıdır:
+Alıcı, aradığı kategori, kampüs ve fiyat aralığına uygun bir ilan bulmuştur.
+Seçilen ilanın stokta olduğu doğrulanmıştır (stokVar == true).
+İndirim ve teslimat kuralları uygulanarak toplam tutar doğru hesaplanmıştır.
+Ödeme başarıyla gerçekleşmiştir (odemeBasarili == true).
+Sipariş oluşturulmuş ve stok adedi bir azaltılmıştır.
+Alıcı ve satıcı işlem hakkında bilgilendirilmiştir.
+Bu koşullardan biri sağlanmazsa ilan satılmış sayılmamalıdır.
+H3|16. Bir siparişin başarılı şekilde oluşturulmuş sayılması için hangi işlemler tamamlanmalıdır?
+Bir siparişin başarılı oluşturulmuş sayılması için:
+Alıcının seçtiği ilan stokta doğrulanmış olmalıdır.
+Toplam tutar (indirim ve teslimat dahil) hesaplanmış olmalıdır.
+Ödeme işlemi başarıyla tamamlanmış olmalıdır.
+Sipariş kaydı oluşturulmuş olmalıdır.
+Stok adedi bir azaltılmış ve ilanın satış durumu güncellenmiş olmalıdır.
+Temel mantık: sipariş, ödeme başarılı olduktan sonra oluşturulmalıdır; ödeme alınmadan sipariş kesilmemelidir.
+H3|17. Satın alma işleminden sonra sistemde hangi bilgiler güncellenmelidir?
+Satın alma işlemi tamamlandıktan sonra şu bilgiler güncellenmelidir:
+Stok adedi: satın alınan ürünün stoğu bir azaltılır.
+İlan durumu: stok adedi sıfırlandıysa ilan "satıldı" olarak işaretlenir.
+Sipariş kaydı: yeni sipariş kaydı oluşturulur.
+Ödeme kaydı: ödemenin başarılı olduğu kaydedilir.
+Satıcı bilgisi: satıcının ilanı satılmış olarak güncellenir.
+Temel mantık: sistem gerçek dünyadaki durumu yansıtmalıdır; satılan ürün artık satılabilir durumda olmamalıdır.
+H3|18. Aynı ilanın birden fazla alıcıya satılmasını önlemek neden önemlidir?
+Aynı ilan iki kez satılırsa alıcılardan biri veya ikisi ürünü alamayacaktır; güven kaybolur ve kayıtlar tutarsız hâle gelir. Beklenmedik durumlar (aynı anda iki alıcının aynı ilanı satın almak istemesi) yaşanabilir.
+Bu sorunu önlemek için sistem her satın alma talebinde stok kontrolü yapmalı ve stok adedi güncel tutulmalıdır. Stok adedi sıfır olan ilan satışa kapatılmalıdır. Temel mantık: stok kontrolü olmadan aynı ürün birden fazla kez satılabilir.
+H3|19. Sistem hatalı veya eksik bilgilerle karşılaştığında doğru davranış nasıl olmalıdır?
+Sistem hatalı veya eksik bilgilerle karşılaştığında:
+İşlemi başarılıymış gibi tamamlamamalıdır.
+Kullanıcıya anlaşılır bir hata/uyarı mesajı göstermelidir.
+Geçersiz ilan numarası, tükenmiş stok veya başarısız ödeme gibi durumlarda sipariş oluşturmamalıdır.
+Stok ve sipariş kayıtlarını tutarlı bırakmalıdır.
+Hatalı durumu loglayarak incelemeye açmalıdır.
+Örneğin ödeme başarısız olduğunda stok düşülmemeli; ilan bulunamadığında sipariş oluşturulmamalıdır. Temel mantık: sistem, bilmediği bir bilgiyi biliyormuş gibi kabul etmemelidir.
+H3|D Bölümünün Genel Değerlendirmesi
+Başarılı sonuç, ilanın bulunması, stok kontrolü, ücret hesabı, ödeme ve sipariş adımlarının tamamının doğru ve tutarlı biçimde tamamlanmasıdır. Sistemin başarısı; kayıtların gerçek dünyadaki durumu doğru temsil etmesine bağlıdır.

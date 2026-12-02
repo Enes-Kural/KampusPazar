@@ -1,0 +1,8 @@
+.data/
+.next/
+node_modules/
+.expo/
+.env.local
+**/.env
+**/.env.*
+*.tsbuildinfo

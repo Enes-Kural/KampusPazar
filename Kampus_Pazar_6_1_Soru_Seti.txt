@@ -1,0 +1,16 @@
+Kampüs Pazar — 6.1. Soru Seti
+---META---
+H1|Uygulama: Kampüs Pazar — 6.1. Soru Seti
+H2|6.1. Önce Sistemin Büyük Resmini Kuralım — Büyük Resim Mimarisi Soru Seti
+LEAD|Büyük resim akış mimarisi ve genel kontrol soruları.
+
+Q|Soru 1 (Sistemin Görevi)
+Kampüs Pazar sisteminde ilan arama, ilan seçimi ve sipariş oluşturma süreçlerini tek bir büyük resim mimarisinde toplamanın amacı nedir?
+Q|Soru 2 (Ortak Başlangıç Noktası)
+Kategori, kampüs ve fiyat aralığı sorgusunun tüm akışın ortak başlangıç noktası olması sisteme nasıl bir avantaj sağlar?
+Q|Soru 3 (Satın Alma Yolu)
+İlan mevcut olduğunda sistemin izleyeceği ilan seçim ve ücret hesaplama yolu hangi adımları izlemelidir?
+Q|Soru 4 (Ödeme ve Sipariş Yolu)
+Cüzdan ödeme aşaması ile veritabanında stok düşme adımları büyük resim akışında nasıl konumlandırılmalıdır?
+Q|Soru 5 (Sözde Kod Entegrasyonu)
+Sistemin genel işleyişini, ilan yoksa durma ve ödeme başarısızsa iptal etme kurallarını içeren yalın sözde kod nasıl yazılmalıdır?

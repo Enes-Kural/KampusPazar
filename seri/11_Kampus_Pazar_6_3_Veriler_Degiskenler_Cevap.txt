@@ -1,0 +1,46 @@
+Kampüs Pazar — 6. Bölüm: 3. Kısım Cevap — Verileri ve Değişkenleri Keşfedelim
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 3. Kısım Çözüm: Verileri ve Değişkenleri Keşfedelim
+H2|Üçüncü Kısım Cevap Seti — Veriler ve Değişkenler
+LEAD|İkinci kısımda oluşturduğumuz algoritmaya geri dönüp "bu işlemleri gerçekleştirmek için sistemin hangi bilgilere ihtiyacı var?" sorusunu cevaplıyoruz.
+H3|Soru 1 Cevabı: Sistemin İhtiyaç Duyduğu Bilgiler
+Kampüs Pazar'ın ihtiyaç duyduğu temel bilgiler: alıcının arama kriterleri (kategori, kampüs, fiyat aralığı), ilan numarası ve başlığı, ilan fiyatı, ürünün stokta olup olmadığı, alıcının indirim hakkı, indirim oranı ve tutarı, ücretsiz teslimat limiti, teslimat ücreti, ödemenin başarılı olup olmadığı ve sipariş durumu. Ayrıca satıcı ve alıcı bilgileri de gerekir.
+H3|Soru 2 Cevabı: Bilgileri Gruplandırma
+Gruplar ve içerdikleri bilgiler:
+Alıcı → Alıcı adı, öğrenci/kampüs kartı bilgisi, indirim hakkı.
+İlan → İlan numarası, başlık, açıklama, kategori, kampüs.
+Satıcı → Satıcı adı, iletişim bilgisi.
+Ücret → İlan fiyatı, indirim oranı, indirim tutarı, teslimat ücreti, toplam tutar.
+Stok → Stok adedi, stok durumu (var/yok).
+Ödeme → Ödeme durumu (başarılı/başarısız), sipariş durumu.
+Bu gruplandırma, bir satın alma işleminin Alıcı + İlan + Satıcı + Ücret + Stok + Ödeme bilgilerinin bir araya gelmesiyle oluştuğunu gösterir.
+H3|Soru 3 Cevabı: Anlamlı Değişken Adları
+Bilgi → Değişken adı:
+İlan numarası → ilanNo
+İlan başlığı → ilanBasligi
+Kategori → kategori
+Kampüs → kampüs
+İlan fiyatı → ilanFiyati
+Stok durumu → stokVar
+İndirim hakkı → indirimHakki
+İndirim oranı → indirimOrani
+İndirim tutarı → indirimTutari
+Ücretsiz teslimat limiti → ucretsizTeslimatLimiti
+Teslimat ücreti → teslimatUcreti
+Toplam tutar → toplamTutar
+Ödeme durumu → odemeBasarili
+İyi değişken adı önemlidir çünkü x = 850 ifadesinin neyi temsil ettiğini anlayamayız, ama ilanFiyati = 850 ifadesinden ne olduğu açıkça görülür. Anlamlı ad, programın okunmasını ve anlaşılmasını kolaylaştırır.
+H3|Soru 4 Cevabı: Veri Türleri
+Metin: ilanBasligi = "Bisiklet", kategori = "Spor", kampüs = "Merkez Kampüs".
+Sayı: ilanNo = 101, ilanFiyati = 850, indirimOrani = 0.10, indirimTutari = 85, ucretsizTeslimatLimiti = 200, teslimatUcreti = 25, toplamTutar = 790.
+Doğru/Yanlış: stokVar = true, indirimHakki = true, odemeBasarili = true.
+H3|Soru 5 Cevabı: Algoritmayı Değişkenlerle İnceleme
+İlan arama → kategori, kampüs, fiyat aralığı değişkenlerine ihtiyaç duyar.
+Uygun ilanın bulunması → ilanMevcut durumuna ihtiyaç duyar.
+İlan seçme → ilanNo ve stokVar değişkenlerine ihtiyaç duyar.
+Ücret hesaplama → ilanFiyati, indirimOrani, indirimTutari, teslimatUcreti, ucretsizTeslimatLimiti değişkenlerine ihtiyaç duyar.
+Ödeme → odemeBasarili değişkenini takip eder.
+Sipariş oluşturma → önceki adımlarda elde edilen bilgilerin birleşimini gerektirir.
+Önemli fark: algoritmayı düşündükçe ihtiyaç duyduğumuz verileri daha iyi görürüz; ilk seferde kusursuz bir liste oluşturmak zorunda değiliz.
+H3|Bu Bölümün Sonunda
+Elimizde algoritma, algoritmanın ihtiyaç duyduğu veriler ve bu verileri temsil eden değişkenler var. Ancak örneğin "toplam tutar nasıl hesaplanır?" sorusunu henüz incelemedik. Bir sonraki kısımda veriler üzerinde işlemleri, karşılaştırmaları ve kararları belirleyeceğiz.

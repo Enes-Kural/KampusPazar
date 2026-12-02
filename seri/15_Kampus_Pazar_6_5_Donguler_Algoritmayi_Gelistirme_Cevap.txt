@@ -1,0 +1,40 @@
+Kampüs Pazar — 6. Bölüm: 5. Kısım Cevap — Döngüler ve Algoritmayı Geliştirme
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 5. Kısım Çözüm: Döngüler ve Algoritmayı Geliştirme
+H2|Beşinci Kısım Cevap Seti — Döngüler
+LEAD|Kampüs Pazar algoritmasına döngüleri ekliyor ve tekrar gerektiren durumları koşullu yapılarla çözüyoruz.
+H3|Soru 1 Cevabı: Döngü Kavramı
+Kampüs Pazar'da tekrar gerektiren durum, alıcının tükenmiş (stokVar == false) bir ilanı seçmesidir. Sistem "Bu ilan tükenmiş, başka bir ilan seçiniz" uyarısını verir; alıcı yine tükenmiş bir ilan seçerse uyarı tekrar verilir. Aynı işlem (ilan seçimi ve stok kontrolü), stokta olan bir ilan seçilene kadar tekrarlanır. Bu yapıya döngü denir.
+H3|Soru 2 Cevabı: Döngünün Koşulu
+Devam koşulu: stokVar == false olduğu sürece ilan seçim işlemi tekrarlanır (While stokVar == false döngüsü).
+Bitiş koşulu: stokVar == true olduğunda döngüden çıkılır ve ücret hesaplama adımlarına geçilir.
+Döngünün mutlaka bir koşulu olmalıdır; aksi hâlde işlem sonsuza kadar tekrarlanır.
+H3|Soru 3 Cevabı: Döngülü Ayrıntılı Algoritma
+1. Başla.
+2. Kategori, kampüs ve fiyat aralığını al.
+3. Veritabanında ilan ara.
+4. ilanMevcut == false ise: "Uygun ilan yok" uyarısı ver ve bitir.
+5. While stokVar == false döngüsü:
+   a. İlan seçimini al.
+   b. stokVar = veritabanindanKontrolEt(ilanNo).
+   c. stokVar == false ise "İlan tükenmiş, başka ilan seçiniz" uyarısını ver.
+6. stokVar == true olunca döngüden çık.
+7. indirimHakki == true ise: indirimTutari = ilanFiyati * indirimOrani; değilse indirimTutari = 0.
+8. araToplam < ucretsizTeslimatLimiti ise: teslimatUcreti = sabit ücret; değilse teslimatUcreti = 0.
+9. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+10. Ödemeyi al.
+11. odemeBasarili == true ise: siparişi oluştur, stoğu bir azalt, bilgi ver; değilse hatayı bildir ve bitir.
+12. Bitir.
+H3|Soru 4 Cevabı: Üç Temel Kontrol Yapısı
+Karar: Koşula göre farklı yola gitmek. Örnek: ilanMevcut == false ise işlemi sonlandır.
+Döngü: Koşul sağlanmadığı sürece işlemi tekrarlamak. Örnek: stokta olan ilan seçilene kadar ilan seçimini tekrarla.
+Sonlandırma: Artık devam edilemeyecekse veya işlem başarıyla tamamlandıysa algoritmayı bitirmek. Örnek: "Uygun ilan yok" uyarısından sonra veya sipariş oluşturulduktan sonra Bitir.
+H3|Soru 5 Cevabı: Algoritmanın Dallanması
+Ana akış ve dallanmalar:
+İlan ara → İlan var mı? → Hayır → Bitir; Evet → İlan seç.
+İlan seç → Stokta mı? → Hayır → Başka ilan seç (döngü); Evet → Döngüden çık.
+İndirim hakkı var mı? → Evet → İndirimi uygula; Hayır → İndirim yok (0).
+Ara toplam limitin altında mı? → Evet → Teslimat ücreti ekle; Hayır → Teslimat ücretsiz.
+Ödeme başarılı mı? → Evet → Siparişi oluştur ve stoğu düş; Hayır → Siparişi kesme, stoğu düşme.
+H3|Bu Bölümün Sonunda
+Elimizde karar, döngü ve sonlandırma yapılarıyla zenginleştirilmiş ayrıntılı bir algoritma var. Bir sonraki kısımda bu algoritmayı farklı senaryolarla sınayarak doğruluğunu test edeceğiz.

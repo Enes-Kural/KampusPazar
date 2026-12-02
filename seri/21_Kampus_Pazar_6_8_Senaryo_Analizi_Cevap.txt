@@ -1,0 +1,23 @@
+Kampüs Pazar — 6. Bölüm: 8. Kısım Cevap — Senaryo ve Durum Analizleri
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 8. Kısım Çözüm: Senaryo ve Durum Analizleri
+H2|Sekizinci Kısım Cevap Seti — 8 Senaryonun Detaylı Çözümleri
+LEAD|Kampüs Pazar ilan panosunun 8 kritik senaryodaki algoritmik davranışlarının detaylı çözümleri.
+H3|Senaryo 1: Yayındaki İlan ve Satın Alma Talebi
+Sistem kategori, kampüs ve fiyat aralığı bilgilerini alır. Veritabanında sorgulama yaparak ilanMevcut == true olduğunu doğrular. Ardından alıcıyı ilan detay ekranına yönlendirir ve stokta olan ilanın seçilmesini bekler. Kontrol sırası: ilan mevcut → stok kontrolü → ücret hesabı → ödeme → sipariş.
+H3|Senaryo 2: Uygun İlan Bulunamaması
+Veritabanı sorgusu sonucunda aranan kriterlere uygun ilan bulunamaz (ilanMevcut == false). Sistem kullanıcıya "Aradığınız kritere uygun ilan bulunamamıştır" uyarısını sunar. Hiçbir stok veya sipariş kaydı açılmadan işlem güvenle sonlandırılır; kaynaklar boşa kullanılmaz.
+H3|Senaryo 3: Seçilen İlanın Tükenmesi ve Döngü Yönetimi
+Alıcının seçtiği ilan kontrol edilir ve stoğun tükendiği tespit edilir (stokVar == false). Sistem "Seçtiğiniz ilan tükenmiştir, lütfen başka bir ilan seçiniz" uyarısını verir. While stokVar == false döngüsü aktif tutularak kullanıcıdan stokta olan bir ilan seçene kadar yeni ilan numarası alınır. stokVar == true olunca döngüden çıkılır; stok hiç düşülmez.
+H3|Senaryo 4: İndirim ve Teslimat Ücreti Hesaplama Akışı
+Stokta olan ilan seçildiğinde (stokVar == true) baz ilan fiyatı okunur. Alıcının indirim hakkı doğrulandığında indirimTutari = ilanFiyati * indirimOrani uygulanır (örnek: 400 * 0.10 = 40 TL). Sipariş ücretsiz teslimat limitinin altında kaldığı için teslimatUcreti sabit birim ücret (25 TL) olarak eklenir. Nihai tutar toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti formülüyle ekrana basılır.
+H3|Senaryo 5: Ödemenin Başarısız Olması ve Sipariş İptali
+Sistem ödeme onayını alamaz (odemeBasarili == false). Sipariş oluşturulmaz, stok düşürülmez ve veritabanı kayıtları aynen korunur. Kullanıcıya hata mesajı gösterilir. Böylece başarısız ödemede ürün başka bir alıcıya satılabilir durumda kalır; veri tutarlılığı sağlanır.
+H3|Senaryo 6: Ödemenin Başarılı Olması
+Ödeme onaylandığında (odemeBasarili == true) sistem sırasıyla: siparişi oluşturur, veritabanında stok adedini bir azaltır, alıcıya ve satıcıya bilgilendirme gönderir. Sipariş numarası oluşturulur ve işlem tamamlanır. Böylece alıcı ürünü satın almış, satıcı satışı gerçekleştirmiş olur.
+H3|Senaryo 7: Stok ve Satış Durumunun Güncellenmesi
+Satın alma işlemi başarıyla tamamlandıktan sonra seçilen ilanın stok adedi bir azaltılır; stok adedi sıfırsa ilan "satıldı" veya "tükendi" olarak işaretlenir. Sipariş kaydı oluşturulur ve ilanın durumu yeniden yayın için güncellenir. Böylece aynı ürünün iki kez satılması engellenir.
+H3|Senaryo 8: Beklenmeyen Hata Durumu
+Bağlantı kopması, geçersiz girdi vb. durumlarda sistem şu önlemleri alır: işlem yarıda kaldıysa sipariş oluşturulmaz ve stok düşülmez; hatalı işlem loglanır; kritik adımlarda (ödeme öncesi/sonrası) kontrol noktaları tutulur. Böylece kayıt tutarlılığı ve güvenlik korunur; kullanıcıya anlaşılır hata mesajları gösterilir.
+H3|Bu Bölümün Sonunda
+8 senaryonun tümünde sistem; ilan yoksa durur, stok yoksa döngüyle başka ilan ister, ödeme başarısızsa sipariş/stok korur ve beklenmeyen hatada tutarlılığı sağlar. Son dosyada üç tasarım ilkesini ve genel değerlendirmeyi göreceğiz.

@@ -1,0 +1,25 @@
+Kampüs Pazar — 6. Bölüm: 6. Kısım Cevap — Algoritmayı Senaryolarla Sına
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 6. Kısım Çözüm: Algoritmayı Farklı Senaryolarla Sınayalım
+H2|Altıncı Kısım Cevap Seti — Test ve Senaryo Analizi
+LEAD|Oluşturduğumuz algoritmayı 8 senaryoyla sınıyor ve her durumda sistemin davranışını, kararlarını ve veritabanı sonuçlarını belirliyoruz.
+H3|Soru 1 Cevabı: İlan Var / Stok Var / Ödeme Başarılı
+Sistem şu adımları izler: kategori, kampüs ve fiyat aralığı alınır; veritabanında ilan bulunur (ilanMevcut == true); ilan seçilir; stok kontrolü yapılır (stokVar == true); indirim ve teslimat ücreti hesaplanıp toplamTutar bulunur; ödeme alınır (odemeBasarili == true); sipariş oluşturulur, stok bir azaltılır ve alıcıya bilgi verilir. Sonuç: başarılı sipariş.
+H3|Soru 2 Cevabı: Uygun İlan Bulunamaması
+Veritabanı sorgusu sonucunda aranan kriterlere uygun ilan bulunamaz (ilanMevcut == false). Sistem "Aradığınız kritere uygun ilan bulunamamıştır" uyarısını gösterir. Hiçbir stok veya sipariş kaydı açılmadan işlem güvenle sonlandırılır. Kaynaklar boşa kullanılmaz.
+H3|Soru 3 Cevabı: Seçilen İlanın Tükenmesi
+Alıcının seçtiği ilan kontrol edilir ve stoğun tükendiği tespit edilir (stokVar == false). Sistem "Seçtiğiniz ilan tükenmiştir, lütfen başka bir ilan seçiniz" uyarısı verir. While stokVar == false döngüsü aktif kalır; kullanıcıdan stokta olan bir ilan seçene kadar yeni ilan numarası alınır. stokVar == true olunca döngüden çıkılır. Stok hiç düşülmez.
+H3|Soru 4 Cevabı: İndirim ve Teslimat Hesaplama
+Örnek: ilanFiyati = 400 TL, indirimOrani = 0.10, araToplam = 150 TL, ucretsizTeslimatLimiti = 200 TL.
+İndirim hakkı var (indirimHakki == true) → indirimTutari = 400 * 0.10 = 40 TL.
+Ara toplam limitin altında (150 < 200) → teslimatUcreti = 25 TL.
+toplamTutar = 400 - 40 + 25 = 385 TL.
+Eğer araToplam = 250 TL olsaydı limit aşılacağı için teslimatUcreti = 0, toplamTutar = 400 - 40 + 0 = 360 TL olurdu.
+H3|Soru 5 Cevabı: Ödeme Başarısızlığı
+Ödeme aşamasında cüzdan veya banka hatası nedeniyle ödeme başarısız olur (odemeBasarili == false). Sistem siparişi oluşturmaz, stok düşürmez ve hatayı bildirir. Veritabanında stok ve sipariş kayıtları aynen korunur. Böylece başarısız ödemede ürün başka bir alıcıya satılabilir durumda kalır.
+H3|Soru 6 Cevabı: Ödeme Başarılı
+Ödeme onaylandığında (odemeBasarili == true) sistem sırasıyla şunları yapar: siparişi oluşturur, veritabanında stok adedini bir azaltır, alıcıya ve satıcıya bilgilendirme gönderir, işlemi tamamlar. İlan satıldı olarak işaretlenir.
+H3|Soru 7 Cevabı: Test Sorularının Önemi
+Sadece ekranda "Başarılı" yazması sistemin doğru çalıştığını göstermez; ekranda hata yazarken bile stok yanlışlıkla düşülmüş veya sipariş kesilmiş olabilir. Bu yüzden 4 temel soru sorarız: (1) Başlangıç durumu neydi? (2) Hangi kontroller çalıştı? (3) Beklenen sonuç neydi? (4) Veritabanı gerçekten değişti mi? Bu sorular hem kararları hem de arka plandaki veritabanı kayıt değişimlerini denetler.
+H3|Bu Bölümün Sonunda
+Senaryo testlerinin ardından sistemin beklenen davranışlarını ve veritabanı sonuçlarını özetleyen doğrulama matrisini bir sonraki dosyada göreceğiz.

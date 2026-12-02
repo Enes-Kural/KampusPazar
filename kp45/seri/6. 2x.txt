@@ -1,0 +1,35 @@
+Kampüs Pazar — 6. 2x: Değişkenleri, İşlemleri ve Kararları Birleştirelim
+---META---
+H1|Uygulama: Kampüs Pazar — Değişkenleri, İşlemleri ve Kararları Birleştirelim
+H2|Üç Kavram Arasındaki İlişki
+LEAD|Algoritmanın genel akışını kurduk; şimdi değişkenleri, işlemleri ve kararları bu akışa yerleştiriyoruz.
+H3|A. Önce üç kavram arasındaki ilişkiyi görelim
+Kampüs Pazar'da ilanFiyati = 400, indirimOrani = 0.10, araToplam = 150, ucretsizTeslimatLimiti = 200 olduğunu düşünelim.
+Dikkat edelim: İndirim tutarını hesaplamak (400 * 0.10 = 40) bir işlemdir. Bu tutarın sıfırdan büyük olup olmadığını veya siparişin limitin altında olup olmadığını (150 < 200) kontrol etmek bir karşılaştırmadır. Karşılaştırmanın sonucuna göre teslimat ücreti eklemek veya indirimi uygulamak ise bir karardır. Bunlar birbirini tamamlayan, ancak birbirinden farklı üç adımdır.
+H3|B. Değişkenleri işlem sırasına yerleştirelim
+Algoritmada kullandığımız her değişkenin bir görevi vardır. Önce hangi bilgileri saklayacağımızı, hangilerini hesaplayacağımızı ve hangilerini karar vermek için kullanacağımızı ayıralım:
+Değişken → Görevi
+ilanNo → İşlem yapılan ilanı tanımlar.
+stokVar → İlanın stokta olup olmadığını belirtir.
+ilanFiyati → İlanın baz fiyatını saklar.
+indirimHakki → Alıcının indirim hakkını belirtir.
+indirimOrani → İndirim oranını saklar.
+indirimTutari → Hesaplanan indirimi saklar.
+ucretsizTeslimatLimiti → Ücretsiz teslimat sınırını saklar.
+teslimatUcreti → Teslimat ücretini saklar.
+toplamTutar → Nihai ödenecek tutarı saklar.
+odemeBasarili → Ödemenin doğrulanıp doğrulanmadığını belirtir.
+siparisNo → Oluşturulan siparişi tanımlar.
+Bir ayrıntıya dikkat: Bu değişkenlerin hepsi aynı şekilde kullanılmaz. ilanNo kullanıcıdan alınır; toplamTutar hesaplanır; stokVar kayıtlar incelenerek belirlenir; odemeBasarili ise ödeme işleminin sonucundan elde edilir. Değişkenler yalnızca bilgi saklamak için değil, algoritmanın farklı aşamalarında bilgi taşımak için de kullanılır.
+H3|C. İşlemleri ve kararları birleştirelim
+Sıralı akış şöyledir:
+1. İlan seç → stokVar kontrolü.
+2. stokVar == false ise "ilan tükenmiş" uyarısı, başka ilan iste (döngü).
+3. indirimHakki == true ise indirimTutari = ilanFiyati * indirimOrani; değilse 0.
+4. araToplam < ucretsizTeslimatLimiti ise teslimatUcreti = sabit ücret; değilse 0.
+5. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+6. Ödemeyi al.
+7. odemeBasarili == false ise siparişi kesme, stoğu düşme.
+8. odemeBasarili == true ise siparişi oluştur, stoğu bir azalt.
+H3|D. Bu birleştirmenin anlamı
+Değişkenler (stokVar, indirimTutari, teslimatUcreti, toplamTutar, odemeBasarili), işlemler (çarpma, çıkarma, toplama) ve kararlar (koşullar) artık tek bir algoritmada tutarlı biçimde akar. Algoritmayı farklı senaryolarla sınayarak doğruluğunu kontrol edeceğiz.

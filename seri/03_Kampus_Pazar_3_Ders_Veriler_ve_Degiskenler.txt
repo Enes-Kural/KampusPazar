@@ -1,0 +1,69 @@
+Kampüs Pazar — 3. Ders: Veriler ve Değişkenler
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Ders: Veriler ve Değişkenler
+H2|Gerçek Dünyadaki Bilgileri Bilgisayarın Kullanabileceği Verilere Dönüştürmek
+LEAD|Üçüncü derste algoritmamızın hangi bilgilere ihtiyaç duyduğunu keşfediyor ve bu bilgileri değişkenlerle temsil ediyoruz.
+H3|1. Sistemin İhtiyaç Duyduğu Bilgiler
+Kampüs Pazar'daki algoritmamıza geri dönelim: her adım için sistemin hangi bilgilere ihtiyacı var?
+Alıcının arama kriterlerini bilmeliyiz (kategori, kampüs, fiyat aralığı).
+İlanı tanımlamak için ilan numarası, başlık, açıklama, satıcı bilgisi gerekir.
+İlanın fiyatını bilmeliyiz.
+Ürünün stokta olup olmadığını bilmeliyiz (stokVar).
+Alıcının indirim hakkı olup olmadığını bilmeliyiz (öğrenci, kampüs kartı, ilk alışveriş).
+İndirim oranını ve indirim tutarını bilmeliyiz.
+Ücretsiz teslimat limitini ve teslimat ücretini bilmeliyiz.
+Ödemenin başarılı olup olmadığını takip etmeliyiz.
+H3|2. Bilgileri Gruplandıralım
+Bilgileri daha düzenli düşünmek için gruplandırabiliriz:
+Gruplar ve içerdikleri bilgiler:
+Alıcı → Alıcı adı, öğrenci/kampüs kartı bilgisi, indirim hakkı
+İlan → İlan numarası, başlık, açıklama, kategori, kampüs
+Satıcı → Satıcı adı, iletişim bilgisi
+Ücret → İlan fiyatı, indirim oranı, indirim tutarı, teslimat ücreti, toplam tutar
+Stok → Stok adedi, stok durumu (var/yok)
+Ödeme → Ödeme durumu (başarılı/başarısız), sipariş durumu
+Bu gruplandırma bize sistemin yalnızca "bir ürün"den ibaret olmadığını gösterir; bir satın alma işlemi; Alıcı + İlan + Satıcı + Ücret + Stok + Ödeme bilgilerinin bir araya gelmesiyle oluşur.
+H3|3. Her Bilgi İçin Anlamlı Bir Değişken
+Şimdi bu bilgileri bilgisayar ortamında temsil etmek için onlara isim verelim:
+Bilgi → Değişken → Veri türü
+İlan numarası → ilanNo → Sayı
+İlan başlığı → ilanBasligi → Metin
+Kategori → kategori → Metin
+Kampüs → kampüs → Metin
+İlan fiyatı → ilanFiyati → Sayı
+Stok durumu → stokVar → Doğru/Yanlış
+İndirim hakkı → indirimHakki → Doğru/Yanlış
+İndirim oranı → indirimOrani → Sayı
+İndirim tutarı → indirimTutari → Sayı
+Ücretsiz teslimat limiti → ucretsizTeslimatLimiti → Sayı
+Teslimat ücreti → teslimatUcreti → Sayı
+Toplam tutar → toplamTutar → Sayı
+Ödeme durumu → odemeBasarili → Doğru/Yanlış
+H3|4. İyi Değişken Adı Neden Önemlidir?
+Değişken isimlerinin anlamlı olması çok önemlidir. Örneğin:
+x = 850
+dediğimizde bu sayının neyi temsil ettiğini ilk bakışta anlayamayız.
+Bunun yerine:
+ilanFiyati = 850
+dediğimizde değişkenin neyi temsil ettiği açıkça görülür.
+İyi bir değişken adı, programın okunmasını ve anlaşılmasını kolaylaştırır.
+H3|5. Üç Temel Veri Türü
+Şimdilik üç temel veri türü kullanıyoruz:
+Metin: Bir ürünün adı, kategori adı veya açıklama gibi metinsel bilgiler. Örnek: ilanBasligi = "Bisiklet"
+Sayı: Fiyat, stok adedi, indirim oranı gibi sayısal bilgiler. Örnek: ilanFiyati = 850
+Doğru/Yanlış: Bir durumun doğru veya yanlış olduğunu temsil eden bilgiler. Örnek: stokVar = true (ürün stokta anlamına gelir)
+H3|6. Algoritmayı Değişkenlerle Birlikte Düşünelim
+Algoritmadaki her adımın hangi değişkenlere ihtiyaç duyduğunu kontrol edelim:
+İlan arama → kategori, kampüs, fiyat aralığı değişkenlerine ihtiyaç duyar.
+İlan seçme → ilanNo, stokVar değişkenlerine ihtiyaç duyar.
+Ücret hesaplama → ilanFiyati, indirimOrani, teslimatUcreti değişkenlerine ihtiyaç duyar.
+Ödeme → odemeBasarili değişkenini takip eder.
+Sipariş oluşturma → önceki adımlarda elde edilen bilgilerin bir araya gelmesini gerektirir.
+Önemli bir fark ediyoruz: algoritmayı düşündükçe ihtiyaç duyduğumuz verileri daha iyi görüyoruz. İlk seferde kusursuz bir veri listesi oluşturmak zorunda değiliz.
+H3|7. Bu Derste Nereye Geldik?
+Şu anda elimizde:
+Problemi çözmek için bir algoritma.
+Algoritmanın ihtiyaç duyduğu veriler.
+Bu verileri temsil eden değişkenler.
+Ancak henüz sistemin bütün ayrıntılarını çözmedik. Örneğin elimizde toplamTutar değişkeni var ama henüz "toplam tutar nasıl hesaplanıyor?" sorusunu incelemedik.
+Bir sonraki derste veriler üzerinde işlem yapmayı, karşılaştırmayı ve karar vermeyi öğreneceğiz.

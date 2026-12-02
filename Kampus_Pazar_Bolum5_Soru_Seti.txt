@@ -1,0 +1,22 @@
+Kampüs Pazar — 5. Bölüm Soru Seti
+---META---
+H1|Uygulama: Kampüs Pazar — 5. Bölüm Soru Seti
+H2|Bölüm 5: Son Olarak — Senaryo ve Durum Analizleri Soru Kurgusu (8 Kapsamlı Senaryo Sorusu)
+LEAD|Kampüs Pazar ilan panosunun 8 kritik senaryodaki davranışını sorgulayan soru seti.
+
+Q|Soru / Senaryo 1
+Aranan kategoride yayında olan bir ilan vardır ve alıcı satın alma talebinde bulunur. Sistem başlangıçtan ilan seçimine nasıl bir yol izlemelidir?
+Q|Soru / Senaryo 2
+Seçilen kategori ve kampüste hiçbir ilan bulunmamaktadır (ilanMevcut == false). Sistem nasıl bir davranış sergilemeli ve işlemleri nasıl durdurmalıdır?
+Q|Soru / Senaryo 3
+Alıcının seçmek istediği ilanın stoğu tükenmiştir (stokVar == false). Sistem kullanıcıyı nasıl yönlendirmeli ve döngü yapısını nasıl çalıştırmalıdır?
+Q|Soru / Senaryo 4
+Alıcı stokta olan bir ilan seçer, indirim hakkı (öğrenci / ilk alışveriş) vardır ve sipariş ücretsiz teslimat limitinin altındadır. Matematiksel ücret hesaplama adımları nasıl çalışmalıdır?
+Q|Soru / Senaryo 5
+Ödeme aşamasında cüzdan veya banka hatası nedeniyle ödeme başarısız olur (odemeBasarili == false). Sistem veritabanı ve stok durumunu nasıl korumalıdır?
+Q|Soru / Senaryo 6
+Ödeme başarıyla gerçekleşir (odemeBasarili == true). Sistem sipariş oluşturma, stok düşme ve bilgilendirme adımlarını nasıl tamamlamalıdır?
+Q|Soru / Senaryo 7
+Satın alma işlemi başarıyla tamamlandıktan sonra seçilen ilanın stok ve satış durumu sistem kayıtlarında nasıl güncellenmelidir?
+Q|Soru / Senaryo 8
+Kullanıcı veya sistem düzeyinde beklenmeyen bir hata (bağlantı kopması, geçersiz girdi vb.) oluştuğunda sistem kayıt tutarlılığını ve güvenliği nasıl sağlamalıdır?

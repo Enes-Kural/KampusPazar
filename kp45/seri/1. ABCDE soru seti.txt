@@ -1,0 +1,36 @@
+Kampüs Pazar — 1. ABCDE Soru Seti: Problemi Tanı
+---META---
+H1|Uygulama: Kampüs Pazar — Bölüm: Problemi Tanı (ABCDE Soru Seti)
+H2|1. Bölüm — Problemi Tanı: Ayrıntılı Soru Seti
+LEAD|Bu bölümde henüz algoritma oluşturmuyoruz; değişkenleri, işlemleri ve kararları düşünmüyoruz. Önce Kampüs Pazar sisteminin çözmeye çalıştığı problemi tanıyoruz.
+H3|A. Gerçek Hayattaki Problemi Anlayalım
+Q|1. Kampüs içindeki ikinci el alışverişinde günlük hayatta hangi sorunlarla karşılaşılabilir?
+Q|2. İlanların takibi neden önemlidir? Satılmış bir ürünün hâlâ ilanda görünmesi ne gibi sorunlara yol açabilir?
+Q|3. Bir ilanın gerçekten stokta olup olmadığının bilinmemesi veya yanlış takip edilmesi ne gibi sorunlara yol açabilir?
+Q|4. Alıcı ve satıcı arasındaki fiyat, indirim ve teslimat bilgilerinin kaydedilmemesi hangi problemlere neden olabilir?
+Q|5. Ücretin elle hesaplanması veya yanlış hesaplanması ne gibi sonuçlar doğurabilir?
+H3|B. Sisteme Neden İhtiyaç Duyulduğunu Anlayalım
+Q|6. Bu işlemleri yalnızca insan gücüyle yürütmek hangi zorlukları ortaya çıkarabilir?
+Q|7. İlanların ve stok durumunun sürekli takip edilmesi neden gereklidir?
+Q|8. Her ilanın stok ve satış bilgilerinin kaydedilmesi neden önemlidir?
+Q|9. Ücret hesaplama ve ödeme takibinin sistem tarafından yapılması hangi hataları azaltabilir?
+H3|C. Sistemin Amacını Belirleyelim
+Q|10. Geliştireceğimiz sistem hangi temel görevleri yerine getirmelidir?
+Q|11. Sistem ilan ararken hangi bilgileri veya koşulları kontrol etmelidir?
+Q|12. Sistem satın alma işleminde hangi adımları gerçekleştirmelidir?
+Q|13. Sistem toplam tutarı belirlerken nelere dikkat etmelidir?
+Q|14. Sistemin doğru çalıştığını söyleyebilmemiz için hangi özelliklere sahip olması gerekir?
+H3|D. Başarılı Sonucu Tanımlayalım
+Q|15. Bir ilanın başarılı şekilde satın alınmış sayılması için hangi koşullar sağlanmalıdır?
+Q|16. Bir siparişin başarılı şekilde oluşturulmuş sayılması için hangi işlemler tamamlanmalıdır?
+Q|17. Satın alma işleminden sonra sistemde hangi bilgiler güncellenmelidir?
+Q|18. Aynı ilanın birden fazla alıcıya satılmasını önlemek neden önemlidir?
+Q|19. Sistem hatalı veya eksik bilgilerle karşılaştığında doğru davranış nasıl olmalıdır?
+H3|E. Genel Çözüm Fikrimizi Oluşturalım
+Q|20. Bu problemi çözmek için genel olarak nasıl bir sistem tasarlayabiliriz?
+Q|21. Alıcının ilan aramasından siparişin tamamlanmasına kadar hangi ana aşamaları takip etmeliyiz?
+Q|22. Sistem hangi durumlarda bir işlemi kabul etmeli, hangi durumlarda reddetmelidir?
+Q|23. İlan arama, stok kontrolü, ücret hesaplama, ödeme ve sipariş oluşturma işlemlerini nasıl bir bütün hâline getirebiliriz?
+Q|24. Henüz kod yazmadan, bu sistemin çalışma mantığını birkaç cümleyle nasıl açıklayabiliriz?
+H3|Bu Bölümün Sonunda
+Bu beş bölümün cevapları bize Kampüs Pazar'ın hangi gerçek hayat problemini çözdüğünü, neden gerekli olduğunu, amacını, başarılı sonucu ve genel çözüm fikrini verir.

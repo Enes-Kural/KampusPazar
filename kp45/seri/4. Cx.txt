@@ -1,0 +1,29 @@
+Kampüs Pazar — 4. Cx: Karar Noktaları
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölüm: İşlemler, Karşılaştırmalar ve Kararlar (C) Cevapları
+H2|C. Karar Noktalarını Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'da hangi işlemlerin koşula bağlı olduğunu ve kararların akışı nasıl değiştirdiğini belirliyoruz.
+H3|11. Kampüs Pazar'da hangi işlemler bir koşula bağlı olarak gerçekleştirilmelidir?
+Kampüs Pazar'daki her işlem koşula bağlı değildir. Bazı işlemler belirli bir sırayla gerçekleştirilirken bazıları ancak belirli koşullar sağlandığında yapılmalıdır.
+Koşula bağlı işlemler şunlardır:
+Uygun ilan bulunduysa ilan seçimine geçilmesi.
+Seçilen ilan stoktaysa ücret hesabına geçilmesi.
+Alıcının indirim hakkı varsa indirimin uygulanması.
+Ödeme başarılıysa siparişin oluşturulması ve stoğun düşülmesi.
+Gerekli bilgiler eksikse işlemin durdurulması ve kullanıcıya bilgi verilmesi.
+H3|12. Uygun ilanın bulunması veya bulunmaması algoritmanın akışını nasıl değiştirir?
+ilanMevcut == true ise sistem ilan seçimine geçer, stok kontrolü ve ücret hesabına devam eder.
+ilanMevcut == false ise sistem "Uygun ilan yok" uyarısı verir ve işlemi sonlandırır; hiçbir stok veya sipariş kaydı açılmaz.
+Yani ilan var/yok kontrolü, akışın devam edip etmeyeceğini belirleyen ilk karar noktasıdır.
+H3|13. Seçilen ilanın stoğu tükenmişse sistem nasıl karar vermelidir?
+stokVar == false ise sistem "İlan tükenmiş, başka bir ilan seçiniz" uyarısını verir ve stokta olan bir ilan seçilene kadar yeni ilan seçimi ister (döngü). stokVar == true olunca döngüden çıkar ve ücret hesabına geçer.
+Bu süreçte stok düşülmez; hiçbir kayıt değişmez.
+H3|14. Ödeme başarılı veya başarısız olduğunda algoritmanın hangi adımları değişmelidir?
+odemeBasarili == true ise: sipariş oluşturulur, stok bir azaltılır, ilan durumu güncellenir ve alıcı bilgilendirilir.
+odemeBasarili == false ise: sipariş oluşturulmaz, stok düşülmez, ödeme kaydı tutulur ve kullanıcıya hata mesajı gösterilir.
+Yani ödeme sonucu, sipariş oluşturma ve stok güncelleme adımlarını belirler.
+H3|15. Bir kararın sonucunda hangi işlemlerin yapılacağını önceden belirlemek neden önemlidir?
+Kararlar önceden belirlenmezse sistem her durumda aynı işlemi yapar ve hata oluşur. Örneğin ödeme başarısız olduğu hâlde siparişi oluşturursa tutarsız kayıtlar ortaya çıkar. Her karar noktasında "koşul doğruysa ne yap, yanlışsa ne yap" açıkça tanımlanmalıdır.
+Bu sayede sistem tahmin edilebilir ve güvenilir çalışır.
+H3|C Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'ın karar noktaları: ilan var mı, stokta mı, indirim hakkı var mı, limit aşıldı mı, ödeme başarılı mı. Her kararın iki yolu (doğru/yanlış) ve bu yollarda yapılacak işlemler tanımlanmalıdır.

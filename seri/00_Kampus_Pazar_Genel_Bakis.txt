@@ -1,0 +1,36 @@
+Kampüs Pazar — Genel Bakış ve Yol Haritası
+---META---
+H1|Uygulama: Kampüs Pazar — Genel Bakış ve Yol Haritası
+H2|Önce Problemi Tanıyalım: Öğrenci İlan Pano Sistemi (Kampüs Pazar)
+LEAD|Bu dosya dizisinin ilk adımı: Kampüs Pazar sisteminin büyük resmini görmek, problemi tanımak ve 5 bölümlük çözüm yol haritamızı çıkarmak.
+H3|1. Kampüs Pazar Sistemi Nedir?
+Kampüs Pazar; üniversite kampüsü içinde öğrencilerin ikinci el eşya ilanı verebildiği, diğer öğrencilerin de bu ilanları arayıp satın alabildiği bir ilan pano sistemidir.
+Kitap, bisiklet, elektronik, kırtasiye, ev eşyası ve benzeri ürünler kampüs içinde alıcı ile satıcı arasında güvenle el değiştirir.
+Sistem bir ilan panosu, bir stok altyapısı, bir ücret hesaplama düzeni ve bir sipariş/ödeme akışından oluşur.
+H3|2. Problem Nedir?
+Öğrenciler ihtiyaç duymadıkları eşyalarını satmak, kampüste ihtiyaç duydukları eşyaları da uygun fiyata almak ister. Ancak bugün bu süreç şu sorunlarla karşı karşıyadır:
+İlanlar dağınıktır; sosyal medya, duyuru panoları ve mesaj grupları arasında paylaşılmıştır ve tek bir yerde toplanmaz.
+Aranan ilanı bulmak zordur; kategori, kampüs ve fiyat bilgisine göre düzenli bir arama yapılamaz.
+Satıcı ile alıcı arasında güven sorunu vardır; ilanın hâlâ geçerli olup olmadığı, ürünün satılıp satılmadığı bilinemez.
+Stok ve satış durumu takip edilmez; aynı ürün iki kişiye satılabilir veya satılmış ürün hâlâ ilanda görünür.
+Ücret, indirim ve teslimat hesabı belirsizdir; alıcı ödeyeceği toplam tutarı baştan bilemez.
+H3|3. Neden Böyle Bir Sisteme İhtiyaç Var?
+Bu sistem olmasaydı alıcı, aradığı ürünü bulmak için onlarca farklı kaynağı tek tek kontrol etmek zorunda kalırdı. Satıcı ise ilanını sürekli yeniden paylaşmak ve "satıldı mı?" sorularıyla uğraşmak zorunda olurdu.
+Sistem; ilanları tek bir yerde toplar, aramayı kolaylaştırır, stok durumunu güncel tutar, ücreti şeffaf hesaplar ve alışverişi güvenli bir sipariş akışına bağlar.
+H3|4. Sistemin Amacı ve Başarılı Sonuç
+Sistemin amacı; kampüs içinde ikinci el eşya ilanlarının toplanması, aranması, seçilmesi, ücretinin hesaplanması, ödemenin alınması ve siparişin oluşturulmasıdır.
+Bir işlem başarılıdır diyebilmemiz için şunlar gerçekleşmiş olmalıdır:
+Alıcı, istediği kategoride ve fiyat aralığında bir ilanı bulmuştur.
+Seçilen ilan stokta bulunmuştur.
+İndirim ve teslimat ücretiyle birlikte toplam tutar doğru hesaplanmıştır.
+Ödeme başarıyla alınmıştır.
+Sipariş oluşturulmuş ve stok veritabanında bir adet düşülmüştür.
+H3|5. Yol Haritamız: 5 Bölüm
+A|Bölüm 1 — Problemi Tanı: Problemin ne olduğunu, sistemin amacını, başarılı sonucu ve genel çözüm fikrini belirleriz.
+A|Bölüm 2 — Problemi Parçala ve Algoritmayı Oluştur: Büyük problemi küçük parçalara ayırır, işlemleri sıralar ve genel algoritmayı kurarız.
+A|Bölüm 3 — Verileri ve Değişkenleri Belirle: Sistemin hangi bilgilere ihtiyaç duyduğunu keşfeder, bu bilgileri anlamlı değişkenlerle temsil ederiz.
+A|Bölüm 4 — İşlemleri, Karşılaştırmaları ve Kararları Belirle: Hangi hesaplamaların yapılacağını, hangi durumların karşılaştırılacağını ve kararların nasıl verileceğini belirleriz.
+A|Bölüm 5 — Döngülerle Algoritmayı Geliştir ve Senaryolarla Sına: Tekrar gerektiren durumları döngülerle çözer, algoritmayı ayrıntılandırır ve farklı senaryolarla test ederiz.
+H3|6. Bu Dizideki Dosya Düzeni
+Seri sırayla ilerler: önce genel bakış, sonra ders özetleri (1-4), sonra 5 bölümün her biri için soru ve cevap dosyaları, en sonda genel değerlendirme.
+Her dosya bir önceki dosyanın üzerine kurulur; sona geldiğimizde elimizde gerçek hayattaki bir problemi bilgisayarın anlayabileceği modele dönüştüren eksiksiz bir yapı olacaktır.

@@ -1,0 +1,17 @@
+Kampüs Pazar — 6. Bölüm: 1. Kısım Soru — Problemi Tanı
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 1. Kısım: Problemi Tanı (Soru Seti)
+H2|1. Bölüm — Problemi Tanı: Sorular
+LEAD|Bu bölümde henüz algoritma oluşturmuyoruz. Henüz değişkenleri, veri türlerini, işlemleri, karşılaştırmaları veya kararları düşünmüyoruz. Önce yalnızca problemi anlamaya çalışıyoruz.
+H3|1. Problem Nedir?
+Q|Kampüs Pazar'ın çözmeye çalıştığı temel problem nedir? Kendi cümlelerimizle açıklayalım.
+H3|2. Neden Böyle Bir Sisteme İhtiyaç Var?
+Q|Kampüs içinde ikinci el alışveriş yapmak için neden böyle bir sisteme ihtiyaç duyuyoruz? Bu sistem olmasaydı alıcı ve satıcı açısından ne gibi zorluklar ortaya çıkabilirdi?
+H3|3. Sistemin Amacı Nedir?
+Q|Bu sistemin gerçekleştirmesini istediğimiz temel amaç nedir? Sistem genel olarak ne yapmalıdır?
+H3|4. Başarılı Sonuç Nedir?
+Q|Bir alıcının ilan satın alma işleminin başarıyla tamamlandığını düşündüğümüzde, işlemin sonunda ne gerçekleşmiş olmalıdır?
+H3|5. Genel Çözüm Fikrimiz Nedir?
+Q|Henüz adımları tek tek sıralamıyoruz. Sadece şu soruya cevap veriyoruz: "Bu problemi genel olarak nasıl çözebiliriz?" Kendi çözüm fikrimizi birkaç cümleyle açıklayalım.
+H3|Bu Bölümün Amacı
+Bu aşamada henüz "nasıl kodlarız?" sorusunu sormuyoruz. Önce problemi tanıyoruz, neden bu probleme çözüm gerektiğini anlıyoruz, sistemin amacını ve başarılı sonucu belirliyoruz, genel çözüm fikrimizi oluşturuyoruz. Bir sonraki kısımda bu genel fikri ayrıntılandırıp problemi küçük parçalara ve adımlara ayıracağız.

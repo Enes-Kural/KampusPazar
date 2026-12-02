@@ -1,0 +1,34 @@
+Kampüs Pazar — 4. ABCDE Soru Seti: İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölüm: İşlemler, Karşılaştırmalar ve Kararlar (ABCDE Soru Seti)
+H2|4. Bölüm — İşlemler, Karşılaştırmalar ve Kararlar: Ayrıntılı Soru Seti
+LEAD|Bölümün amacı: Kampüs Pazar'da hangi matematiksel işlemlerin yapılacağını, hangi değerlerin karşılaştırılacağını, hangi koşullarda karar verileceğini ve bu kararların algoritmanın akışını nasıl değiştireceğini belirleyebilmek. Ayrıca başarılı satın alma işleminin koşullarını tanımlayabilmek.
+H3|A. Matematiksel İşlemleri Belirleyelim
+Q|1. Kampüs Pazar'da hangi bilgileri hesaplamak zorundayız?
+Q|2. Bir ilanın indirimli fiyatı nasıl hesaplanabilir?
+Q|3. Toplam tutarı hesaplamak için hangi matematiksel işlemlere ihtiyaç duyabiliriz?
+Q|4. İndirim hakkı ve teslimat limiti biliniyorsa toplam tutar nasıl hesaplanır?
+Q|5. Matematiksel işlemlerin doğru sonuç vermesi için hangi verilerin doğru ve eksiksiz olması gerekir?
+H3|B. Karşılaştırmaları Belirleyelim
+Q|6. Aranan kritere uygun ilan olup olmadığını belirlemek için hangi değerleri karşılaştırmalıyız?
+Q|7. Seçilen ilanın stokta olup olmadığını nasıl kontrol edebiliriz?
+Q|8. Alıcının indirim hakkı olup olmadığını nasıl değerlendirebiliriz?
+Q|9. Sipariş tutarını ücretsiz teslimat limitiyle hangi amaçla karşılaştırabiliriz?
+Q|10. Bir karşılaştırmanın sonucunun doğru olması için karşılaştırılan değerlerin hangi özelliklere sahip olması gerekir?
+H3|C. Karar Noktalarını Belirleyelim
+Q|11. Kampüs Pazar'da hangi işlemler bir koşula bağlı olarak gerçekleştirilmelidir?
+Q|12. Uygun ilanın bulunması veya bulunmaması algoritmanın akışını nasıl değiştirir?
+Q|13. Seçilen ilanın stoğunun tükenmiş olması durumunda sistem nasıl karar vermelidir?
+Q|14. Ödeme başarılı veya başarısız olduğunda algoritmanın hangi adımları değişmelidir?
+Q|15. Bir kararın sonucunda hangi işlemlerin yapılacağını önceden belirlemek neden önemlidir?
+H3|D. Başarılı Satın Alma Koşullarını Belirleyelim
+Q|16. Bir ilan satın alma işleminin başarılı sayılması için hangi koşullar sağlanmalıdır?
+Q|17. Sipariş kabul edildiğinde hangi kayıtlar oluşturulmalı veya güncellenmelidir?
+Q|18. Başarılı bir siparişin koşullarını ayrı ayrı tanımlamak neden önemlidir?
+H3|E. İşlemin Tamamlanmaması Gereken Durumları Belirleyelim
+Q|19. Hangi durumlarda satın alma işlemi tamamlanmamalıdır?
+Q|20. Ödeme başarısız olduğunda stok ve ilan kayıtları nasıl korunmalıdır?
+Q|21. Bir işlem tamamlanamadığında kullanıcıya bilgi vermek ve sistem kayıtlarını tutarlı bırakmak neden önemlidir?
+Q|22. Belirlediğimiz hesaplamaları, karşılaştırmaları ve kararları birlikte kullanarak algoritmanın doğru çalıştığını nasıl sınayabiliriz?
+H3|Bölümün Sonunda Ulaşmak İstediğimiz Sonuç
+Kampüs Pazar'ın hangi işlemleri yapacağını, hangi durumları karşılaştıracağını, hangi kararları vereceğini ve başarılı/başarısız durumları nasıl ayırt edeceğini açıklayabilmek.

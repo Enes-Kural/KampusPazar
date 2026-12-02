@@ -1,0 +1,49 @@
+Kampüs Pazar — 1. Ders: Problemin Özü
+---META---
+H1|Uygulama: Kampüs Pazar — 1. Ders: Problemin Özü
+H2|Programlama Kod Yazmadan Önce Başlar: Önce Problemi Tanımalıyız
+LEAD|İlk derste Kampüs Pazar projesine gerçek hayattaki problemden bakıyoruz; henüz kod, değişken veya algoritma yok. Önce sorunu anlamalıyız.
+H3|1. Gerçek Hayattaki Problem
+Kampüs içinde öğrenciler; kitaplarını, bisikletlerini, elektronik eşyalarını satmak ister. Başka öğrenciler de bu eşyaları uygun fiyata satın almak ister.
+Ancak bugün satıcı ilanını nereye koyacağını, alıcı ise ilanı nerede arayacağını tam bilememektedir.
+İlanlar dağınıktır; bir ürünün hâlâ satılıp satılmadığı bilinmez; fiyat, indirim ve teslimat hesabı belirsizdir.
+İşte bizim çözmeye çalıştığımız problem budur: kampüs içi ikinci el alışverişini düzenli, güvenilir ve kolay hâle getirmek.
+H3|2. Programlama Nerede Başlar?
+Birçok kişi programlamanın kod yazmakla başladığını sanır. Fakat gerçekte tam tersidir:
+Önce problemi tam olarak anlamalıyız.
+Sonra bu problemi nasıl çözeceğimizi düşünmeliyiz.
+En sonunda bu çözümü bir programlama diliyle ifade ederiz.
+LEAD|Yani yol haritamız şudur: PROBLEM → ÇÖZÜM FİKRİ → ALGORİTMA → PROGRAM
+H3|3. Kampüs Pazar İçin Problemi Anlama
+Kampüs Pazar'da bize sorulacak ilk soru şudur: "Kampüs Pazar'ın çözmeye çalıştığı temel problem nedir?"
+Cevabı kendi cümlelerimizle açıklayabilmeliyiz:
+Öğrencilerin ihtiyaç duyduğu/duymadığı eşyalar için dağınık olan alışveriş sürecini tek bir sistemde toplamak.
+Aranan ürünü kategori, kampüs ve fiyat aralığına göre hızlıca bulmak.
+Ürünün satış durumunu ve stok bilgisini güncel tutmak.
+Alıcının ödeyeceği toplam tutarı şeffaf şekilde hesaplamak.
+Ödemeyi güvenli alıp siparişi oluşturmak.
+H3|4. Sistem Neden Gerekli?
+Sistem olmasaydı ne olurdu diye düşünelim:
+Alıcı, aradığı ürünü bulmak için birçok farklı yeri tek tek kontrol etmek zorunda kalırdı.
+Satıcı, ilanının görülmesi için sürekli paylaşım yapmak zorunda olurdu.
+Aynı ürün iki kişiye satılabilir; satılmış ürün hâlâ ilanda görünebilirdi.
+Fiyat ve teslimat ücreti net olmadığı için alıcı ve satıcı arasında anlaşmazlık çıkabilirdi.
+Yani sistem; düzeni, güveni ve şeffaflığı sağlamak için gereklidir.
+H3|5. Sistemin Amacı
+Sistemin temel amacı; ilanların toplanması, aranması, seçilmesi, ücretinin hesaplanması, ödemenin alınması ve siparişin oluşturulmasıdır.
+Genel olarak sistem şunu yapmalıdır: bir öğrenci sisteme girer, aradığı ürünü bulur, satın alır ve işlem güvenle tamamlanır.
+H3|6. Başarılı Sonuç Nedir?
+Bir alışveriş işlemi başarılıdır diyebilmemiz için işlem sonunda şunlar gerçekleşmiş olmalıdır:
+Uygun ilan bulunmuş ve seçilmiştir.
+Ürün stokta olduğu doğrulanmıştır.
+Toplam tutar doğru hesaplanmıştır.
+Ödeme başarıyla gerçekleşmiştir.
+Sipariş oluşturulmuş ve stok bir adet azaltılmıştır.
+H3|7. Genel Çözüm Fikrimiz
+Henüz adım adım bir plan yapmıyoruz; yalnızca genel fikrimizi söylüyoruz:
+Kampüs içindeki ilanları tek bir sistemde toplayacağız. Alıcı arama yapacak, uygun ilanı seçecek, ücreti hesaplanacak, ödeme alınacak ve sipariş oluşturulacak. Tüm bu süreç boyunca stok ve satış durumu güncel tutulacak.
+H3|8. Bu Derste Nereye Geldik?
+İlk derste Kampüs Pazar'ın ne olduğunu, hangi problemi çözdüğünü, neden gerekli olduğunu, amacını ve başarılı sonucunu belirledik.
+Henüz tek satır kod yazmadık. Ama artık biliyoruz ki:
+Programlama kod yazmaktan önce başlar. Önce problemi tam olarak anlamalıyız.
+Bir sonraki derste bu problemi küçük parçalara ayıracağız.

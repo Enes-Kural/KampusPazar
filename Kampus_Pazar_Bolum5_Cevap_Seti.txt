@@ -1,0 +1,22 @@
+Kampüs Pazar — 5. Bölüm Çözüm Rehberi
+---META---
+H1|Uygulama: Kampüs Pazar — 5. Bölüm Çözüm Rehberi
+H2|Bölüm 5: Son Olarak — Senaryo ve Durum Analizleri Çözüm ve Cevap Seti (8 Detaylı Senaryo Analizi)
+LEAD|Kampüs Pazar ilan panosunun 8 kritik senaryodaki algoritmik davranışlarının detaylı çözümleri.
+
+A|Senaryo 1: Yayındaki İlan ve Satın Alma Talebi
+Sistem Davranışı: Sistem kategori, kampüs ve fiyat aralığı bilgilerini alır. Veritabanında sorgulama yaparak ilanMevcut = true olduğunu doğrular. Ardından alıcıyı ilan detay ekranına yönlendirir ve stokta olan ilanın seçilmesini bekler.
+A|Senaryo 2: Uygun İlan Bulunamaması Durumu
+Sistem Davranışı: Veritabanı sorgusu sonucunda aranan kriterlere uygun ilan bulunamaz (ilanMevcut == false). Sistem kullanıcıya "Aradığınız kritere uygun ilan bulunamamıştır" uyarısını sunar. Hiçbir stok veya sipariş kaydı açılmadan işlem güvenle sonlandırılır.
+A|Senaryo 3: Seçilen İlanın Tükenmesi ve Döngü Yönetimi
+Sistem Davranışı: Alıcının seçtiği ilan kontrol edilir ve stoğun tükendiği tespit edilir (stokVar == false). Sistem "Seçtiğiniz ilan tükenmiştir, lütfen başka bir ilan seçiniz" uyarısını verir. While döngüsü aktif tutularak kullanıcıdan stokta olan bir ilan seçene kadar yeni ilan numarası alınır.
+A|Senaryo 4: İndirim ve Teslimat Ücreti Hesaplama Akışı
+Sistem Davranışı: Stokta olan ilan seçildiğinde (stokVar == true), baz ilan fiyatı okunur. Alıcının indirim hakkı doğrulandığında indirimTutari = ilanFiyati * indirimOrani uygulanır. Sipariş ücretsiz teslimat limitinin altında kaldığı için teslimatUcreti sabit birim ücret olarak eklenir. Nihai tutar toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti formülüyle ekrana basılır.
+A|Senaryo 5: Ödemenin Başarısız Olması ve Sipariş İptali
+Sistem Davranışı: Cüzdan veya banka ödeme onayını vermez (odemeBasarili == false). Sistem sipariş oluşturma işlemini iptal eder, "Ödeme başarısız, sipariş oluşturulamadı" uyarısını verir. Seçilen ilanın stoğu düşülmez ve yayında tutulmaya devam eder.
+A|Senaryo 6: Ödemenin Başarılı Olması ve Sipariş Oluşturma
+Sistem Davranışı: Ödeme onaylanır (odemeBasarili == true). Sistem sipariş numarası ve dijital fişi oluşturur. Seçilen ilanın stok adedi 1 azaltılır, satıcıya bildirim gönderilir ve sipariş detayları alıcıya gösterilerek işlem tamamlanır.
+A|Senaryo 7: Stok Durumu ve Satış Kaydının Güncellenmesi
+Sistem Davranışı: Sipariş kesildikten sonra ilgili ilanın stok adedi 1 azaltılır, satış kaydı alıcının kimliği ve teslimat noktasıyla eşleştirilir. Stok sıfıra düşerse ilan "tükendi" olarak işaretlenir. Veritabanındaki doluluk durumu anlık olarak güncellenir.
+A|Senaryo 8: Hata Yönetimi ve Veri Tutarlılığının Korunması (Fail-Safe)
+Sistem Davranışı: İşlemin herhangi bir aşamasında (ağ kopması, geçersiz ilan numarası vb.) hata oluşursa sistem önceki adımlara ait geçici verileri temizler (Rollback). Ödenmeyen siparişler panele kaydedilmez, stok haksız yere düşülmez ve kullanıcıya açıklayıcı mesaj basılır.

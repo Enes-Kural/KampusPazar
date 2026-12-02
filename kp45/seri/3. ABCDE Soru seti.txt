@@ -1,0 +1,34 @@
+Kampüs Pazar — 3. ABCDE Soru Seti: Veriyi ve Değişkenleri Keşfedelim
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Bölüm: Veriyi ve Değişkenleri Keşfedelim (ABCDE Soru Seti)
+H2|3. Bölüm — Veriyi ve Değişkenleri Keşfedelim: Ayrıntılı Soru Seti
+LEAD|Bu bölümün amacı: Kampüs Pazar sisteminin çalışabilmesi için ihtiyaç duyduğu bilgileri belirlemek, bu bilgileri gruplandırmak, uygun değişken adları seçmek ve değişkenlerin taşıyacağı veri türlerini anlamak.
+H3|A. İhtiyaç Duyduğumuz Verileri Belirleyelim
+Q|1. Kampüs Pazar sisteminin ilan arama işlemini gerçekleştirebilmesi için hangi bilgilere ihtiyacımız vardır?
+Q|2. Satın alma işlemini gerçekleştirebilmek ve toplam ücreti hesaplayabilmek için hangi ek bilgilere ihtiyaç duyarız?
+Q|3. İlanların yayın durumunu, stok adedini ve satış durumunu takip edebilmek için hangi bilgilere ihtiyaç vardır?
+Q|4. Bir satın alma işlemini doğru biçimde takip edebilmek için hangi bilgilerin kayıt altında tutulması gerekir?
+H3|B. Verileri Gruplandıralım
+Q|5. Kampüs Pazar'da kullanacağımız verileri amaçlarına göre hangi gruplara ayırabiliriz?
+Q|6. Alıcı bilgileri, ilan bilgileri, stok bilgileri, ücret bilgileri ve ödeme bilgileri birbirinden neden ayrılmalıdır?
+Q|7. Bazı bilgileri tek bir kayıt altında ilişkilendirmek, bazılarını ise ayrı tutmak neden önemlidir?
+Q|8. Alıcının bilgileri ile satın aldığı ilanın bilgileri arasındaki ilişkiyi nasıl kurabiliriz?
+H3|C. Değişken Adlarını Belirleyelim
+Q|9. Belirlediğimiz her veri için hangi değişken adlarını kullanabiliriz?
+Q|10. ilanNo, stokVar, ilanFiyati ve odemeBasarili gibi değişken adları hangi bilgileri ifade eder?
+Q|11. Değişken adlarının açık, anlaşılır ve tutarlı olması neden önemlidir?
+Q|12. Birden fazla ilana ait bilgileri saklamamız gerektiğinde, tek bir değişken kullanmak yeterli olur mu? Neden?
+H3|D. Veri Türlerini Belirleyelim
+Q|13. Kampüs Pazar'daki hangi bilgiler metin türünde, hangileri sayısal türde tutulabilir?
+Q|14. İlan numarası, ilan fiyatı, stok adedi ve teslimat ücreti aynı veri türünde mi tutulmalıdır? Neden?
+Q|15. Bir ilanın stokta olup olmadığı veya ödemenin başarılı olup olmadığı hangi veri türüyle ifade edilebilir?
+Q|16. Bir verinin görünüşüne bakarak veri türünü belirlemek neden yanıltıcı olabilir? Örneğin "101" değeri bir ilan numarası olduğunda nasıl değerlendirilmelidir?
+H3|E. Eksik Verileri ve Değişkenleri Kontrol Edelim
+Q|17. Oluşturduğumuz ilan arama ve satın alma algoritmalarını yeniden incelediğimizde, işlemleri gerçekleştirmek için eksik bıraktığımız herhangi bir veri var mı?
+Q|18. Toplam tutarı hesaplamak için hangi değişkenlere ihtiyaç duyarız? Yalnızca ilan fiyatı bilgisi yeterli midir?
+Q|19. Ödeme işleminin sonucunu, ilanın satış durumunu ve stok adedini birbirinden ayrı bilgiler olarak tutmak neden önemlidir?
+Q|20. İlanın stok adedini ayrı bir değişkende saklamak mı, yoksa satışlardan hesaplamak mı daha uygun olur? Bu karar hangi koşullara bağlıdır?
+Q|21. Sistem aynı anda birden fazla ilana ait bilgileri saklayacaksa, değişkenlerin yanında liste, tablo veya veri tabanı gibi yapılara neden ihtiyaç duyabiliriz?
+Q|22. Belirlediğimiz verileri, değişken adlarını ve veri türlerini algoritmanın bütün adımlarını karşılayacak şekilde nasıl kontrol edebiliriz?
+H3|Bölümün Sonunda Ulaşmak İstediğimiz Sonuç
+Kampüs Pazar'ın hangi bilgilere ihtiyaç duyduğunu, bu bilgilerin nasıl gruplandırılacağını, hangi değişken adlarıyla ifade edilebileceğini ve hangi veri türlerinde tutulabileceğini açıklayabilmek. Ayrıca tek bir değişken ile birden fazla kaydı saklamak için kullanılan veri yapıları arasındaki farkı kavramak.

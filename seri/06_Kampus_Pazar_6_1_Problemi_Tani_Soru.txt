@@ -1,0 +1,28 @@
+Kampüs Pazar — 6. Bölüm: 1. Kısım Soru — Problemi Tanı
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 1. Kısım: Problemi Tanı
+H2|Birinci Kısım — Önce Problemi Tanıyalım: Soru Seti
+LEAD|Bu bölümde henüz algoritma oluşturmuyoruz. Değişkenleri, işlemleri veya kararları düşünmüyoruz. Önce yalnızca problemi anlamaya çalışıyoruz.
+H3|1. Problem Nedir?
+Kampüs Pazar'ın çözmeye çalıştığı temel problem nedir? Kendi cümlelerimizle açıklayalım.
+Q|Soru 1
+Kampüs Pazar sisteminin çözmeye çalıştığı temel problem nedir? Öğrencilerin karşılaştığı zorlukları göz önünde bulundurarak açıklayınız.
+H3|2. Neden Böyle Bir Sisteme İhtiyaç Var?
+Kampüs içinde ikinci el alışverişi yapmak için neden böyle bir sisteme ihtiyaç duyuyoruz? Bu sistem olmasaydı alıcı ve satıcı açısından ne gibi zorluklar ortaya çıkabilirdi?
+Q|Soru 2
+Kampüs içi ikinci el alışverişinde sistem olmasaydı alıcı ve satıcı hangi zorluklarla karşılaşırdı? Açıklayınız.
+H3|3. Sistemin Amacı
+Bu sistemin gerçekleştirmesini istediğimiz temel amaç nedir? Sistem genel olarak ne yapmalıdır?
+Q|Soru 3
+Kampüs Pazar sisteminin gerçekleştirmesini istediğimiz temel amaç nedir?
+H3|4. Başarılı Sonuç Nedir?
+Bir alıcının ilan alma işleminin başarıyla tamamlandığını düşündüğümüzde, işlemin sonunda ne gerçekleşmiş olmalıdır?
+Q|Soru 4
+Kampüs Pazar'da bir satın alma işleminin başarıyla tamamlandığı sayılabilmesi için işlem sonunda hangi adımların gerçekleşmiş olması gerekir?
+H3|5. Genel Çözüm Fikrimiz
+Henüz adımları tek tek sıralamıyoruz. Şu soruya cevap veriyoruz: "Bu problemi genel olarak nasıl çözebiliriz?"
+Q|Soru 5
+Kampüs Pazar'ın genel çözüm fikrini kendi cümlelerinizle birkaç cümleyle açıklayınız.
+H3|6. Bu Bölümün Amacı
+Bu aşamada henüz "nasıl kodlarız?" sorusunu sormuyoruz. Önce problemi tanıyoruz, bu probleme neden çözüm gerektiğini anlıyoruz, sistemin amacını ve başarılı sonucu belirliyoruz, genel çözüm fikrimizi oluşturuyoruz.
+Bir sonraki kısımda bu genel fikri daha ayrıntılı hâle getirip problemi küçük parçalara ve adımlara ayıracağız.

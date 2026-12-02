@@ -1,0 +1,38 @@
+Kampüs Pazar — 2. Ax: Problemi Parçalara Ayıralım
+---META---
+H1|Uygulama: Kampüs Pazar — 2. Bölüm: Problemi Parçala ve Algoritma (A) Cevapları
+H2|A. Problemi Parçalara Ayıralım — Cevaplar
+LEAD|Kampüs Pazar'ın büyük problemini yönetilebilir alt problemlere ayırıyoruz.
+H3|1. Kampüs Pazar'ın çözmesi gereken temel problemler nelerdir?
+Kampüs Pazar ilk bakışta tek bir problem gibi görünür: Öğrencilerin ikinci el eşya alıp satmasını sağlamak. Ancak bu görevi yerine getirebilmek için sistemin birden fazla problemi çözmesi gerekir:
+İlan yönetimi: İlanların açılması, yayınlanması ve satışa kapatılması.
+İlan arama: Kategori, kampüs ve fiyat aralığına göre uygun ilanları listelemek.
+Stok yönetimi: Her ürünün stok adedini takip etmek ve tükenen ilanı satışa kapatmak.
+Ücret hesaplama: İndirim ve teslimat kurallarıyla toplam tutarı belirlemek.
+Ödeme işlemini yönetme: Ödeme girişimini ve sonucunu kaydetmek, başarısız ödemelerde uygun süreci izlemek.
+Sipariş yönetimi: Ödeme başarılıysa siparişi oluşturmak, stoğu düşmek ve ilan durumunu güncellemek.
+H3|2. Alt problemler neden ayrı ayrı ele alınabilir?
+İlan yönetimi, stok yönetimi, ücret hesaplama, ödeme ve sipariş oluşturma farklı amaçlara sahip olduğu için ayrı ayrı incelenebilir. Örneğin ücret hesaplama, yalnızca fiyat ve kurallarla ilgilenir; ilanın görsel tasarımıyla ilgilenmez. Her alt problemi ayrı ele almak, problemi daha anlaşılır ve yönetilebilir hâle getirir.
+H3|3. Alt problemler birbirinden bağımsız mıdır?
+Hayır, bazı alt problemler diğerlerinin sonuçlarına ihtiyaç duyar. Örneğin:
+Sipariş oluşturmak için ödemenin başarılı olması gerekir.
+Stok güncellemek için siparişin oluşturulması gerekir.
+Ücret hesaplamak için ilan fiyatı ve indirim bilgisi gerekir.
+Bu bağımlılıklar, işlemlerin sırasını da belirler: hesapla → öde → sipariş oluştur → stok güncelle.
+H3|4. Sistemi parçalamadan doğrudan çözmeye çalışırsak ne gibi zorluklar yaşarız?
+Parçalamadan doğrudan çözmeye çalışırsak:
+Problemin neresinden başlayacağımızı bilemeyiz.
+İşlemler arasındaki bağımlılıkları gözden kaçırabiliriz.
+Hata durumlarını (stok yok, ödeme başarısız) unutabiliriz.
+Algoritmayı anlamak ve kontrol etmek zorlaşır.
+Küçük bir değişiklik bütün yapıyı etkiler.
+Bu nedenle büyük problemi önce küçük parçalara ayırmak gerekir.
+H3|5. Alt problemleri hangi ölçütlere göre gruplandırabiliriz?
+Alt problemleri şu ölçütlere göre gruplandırabiliriz:
+Süreç türü: arama, satın alma, ödeme, sipariş gibi.
+Veri türü: ilan bilgileri, stok bilgileri, ücret bilgileri gibi.
+Karar türü: stok kontrolü, indirim kontrolü, ödeme kontrolü gibi.
+Bağımlılık: hangi işlem hangi işlemin sonucuna ihtiyaç duyuyor.
+Bu gruplandırma sayesinde her alt problem ayrı ayrı incelenebilir ve daha sonra tek bir algoritmada birleştirilebilir.
+H3|A Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'ın büyük problemi; ilan yönetimi, arama, stok, ücret, ödeme ve sipariş gibi alt problemlere ayrılır. Bu parçalar birbirine bağımlıdır ve bu bağımlılık işlem sırasını belirler. Parçalama yapılmazsa problem çözülemez hâle gelir.

@@ -1,0 +1,76 @@
+Kampüs Pazar — 3. Kontrol Testi
+---META---
+H1|3. Bölüm Değerlendirme Testi — Kampüs Pazar (Veriyi ve Değişkenleri Keşfedelim)
+H2|Soru Sayısı: 10 • Her Soru: 5 Seçenek • Her Soruda Yalnızca 1 Doğru Cevap
+H3|Soru 1
+Bir alıcı kampüste ikinci el bisiklet aramak istiyor. Sistem, ilan aramasını yapacak ve uygun ilanları listeleyecektir. Aşağıdaki bilgilerden hangisi bu işlemi gerçekleştirmek için en uygun bilgileri içerir?
+A) Kategori, kampüs ve fiyat aralığı
+B) Alıcının adı ve yalnızca ilan fiyatı
+C) Satıcının adresi ve günlük toplam gelir
+D) Yalnızca ilan başlığı ve satıcı telefonu
+E) Geçmiş aylara ait satış raporları
+H3|Soru 2
+Bir ilanın satılıp satılmadığını bilmemek veya yanlış takip etmek hangi soruna yol açabilir?
+A) Hiçbir sorun oluşmaz; ilanlar her zaman günceldir.
+B) Satılmış bir ürün hâlâ ilanda görünebilir veya aynı ürün iki kez satılabilir.
+C) Yalnızca satıcının iletişim bilgisi güncellenir.
+D) Sistemin renk teması değişir.
+E) Alıcının öğrenci kartı geçersiz olur.
+H3|Soru 3
+Aşağıdakilerden hangisi kampüs, kategori, fiyat aralığı, ilan numarası gibi bilgileri düzenli tutmak için en uygun yaklaşımdır?
+A) Bütün bilgileri tek bir değişkende saklamak
+B) Bilgileri hiç kaydetmemek
+C) Bilgileri amaçlarına göre gruplamak (alıcı, ilan, stok, ücret, ödeme)
+D) Her işlemde tüm bilgileri yeniden yazmak
+E) Bilgileri yalnızca ekranda göstermek
+H3|Soru 4
+"stokVar" değişkeni hangi tür bilgi taşır?
+A) Metin
+B) Sayı (tam sayı)
+C) Sayı (ondalıklı)
+D) Doğru/Yanlış (Boolean)
+E) Tarih
+H3|Soru 5
+Aşağıdaki değişken adlarından hangisi "alıcının ödeyeceği nihai tutarı" en iyi ifade eder?
+A) x
+B) sayi1
+C) toplamTutar
+D) alan
+E) deger
+H3|Soru 6
+Bir ilanın fiyatı 400 TL, indirim oranı %10 ve teslimat ücreti 25 TL'dir. Alıcının indirim hakkı vardır. Toplam tutar kaç TL'dir?
+A) 400
+B) 425
+C) 385
+D) 360
+E) 365
+H3|Soru 7
+Ücretsiz teslimat limiti 200 TL'dir. Sipariş tutarı 150 TL olduğunda sistem nasıl davranmalıdır?
+A) Sipariş ücretsiz teslim edilir; teslimat ücreti 0 olur.
+B) Sipariş limitin altında olduğu için teslimat ücreti eklenir.
+C) Sipariş iptal edilir.
+D) İlan yayından kaldırılır.
+E) Satıcıya ek ücret yansıtılır.
+H3|Soru 8
+Sistem, aynı ilanın iki kez satılmasını nasıl önler?
+A) Her satışta ilan fiyatını artırarak
+B) Her alıcıya farklı indirim uygulayarak
+C) Satış öncesinde stok kontrolü yapıp satış sonrasında stok adedini azaltarak
+D) İlanları yalnızca hafta sonları yayınlayarak
+E) Alıcı sayısını sınırlayarak
+H3|Soru 9
+Ödeme başarısız olduğunda sistem aşağıdakilerden hangisini yapmalıdır?
+A) Siparişi oluşturmalı ve stoğu düşmelidir.
+B) Siparişi oluşturmamalı ve stoğu düşmemelidir.
+C) Stoğu iki katına çıkarmalıdır.
+D) İlanı otomatik silmelidir.
+E) Satıcıyı değiştirmelidir.
+H3|Soru 10
+Kampüs Pazar'da yüzlerce ilanın bilgisi saklanacaktır. Tek bir değişken yerine hangi yapı kullanılmalıdır?
+A) Tek bir sabit değer
+B) Liste, tablo veya veri tabanı
+C) Yalnızca bir metin değişkeni
+D) Hiçbir yapı gerekmez
+E) Yalnızca bir doğru/yanlış değişkeni
+H3|Cevaplar
+1-A, 2-B, 3-C, 4-D, 5-C, 6-C, 7-B, 8-C, 9-B, 10-B.

@@ -1,0 +1,70 @@
+Kampüs Pazar — Soru Seti
+---META---
+H1|Uygulama: Kampüs Pazar — Soru Seti
+H2|Bölüm 4: İşlemler, Karşılaştırmalar, Kararlar ve Döngüler ABCDE Soru Kurgusu (25 Soru)
+LEAD|Öğrenci ilan panosunda fiyat, indirim ve teslimat hesaplarının matematiksel kurgusu; ilan, stok, alıcı ve ödeme kısıtlarının kıyaslanması.
+
+H3|A. Matematiksel İşlemleri Belirleyelim
+LEAD|İlan fiyatı, indirimler ve teslimat maliyeti hesaplarının matematiksel kurgusu.
+Q|Soru 1
+Kampüs Pazar ilan panosunda ilan fiyatı, indirim ve teslimat maliyeti optimizasyonunu sağlayabilmek için hangi matematiksel hesaplamaları yapmak zorundayız?
+Q|Soru 2
+İndirim hakkı bulunan bir alıcının ilan baz fiyatı üzerinden faydalanacağı indirim tutarı ve indirimli net ilan fiyatı matematiksel olarak nasıl hesaplanır?
+Q|Soru 3
+Satıcının belirlediği teslimat ücreti ile ücretsiz teslimat limiti arasındaki fark üzerinden ek teslimat ücreti hangi aritmetik işlemle bulunur?
+Q|Soru 4
+İlan fiyatı, hesaplanan indirim tutarı ve teslimat ücreti bir araya getirildiğinde nihai toplam ödenecek tutar (toplamTutar) hangi matematiksel formülle hesaplanır?
+Q|Soru 5
+Matematiksel işlemlerin doğru sonuç vermesi için hangi girdi verilerinin (ilanFiyati, teslimatUcreti vb.) hatasız ve güncel olması gerekir?
+
+H3|B. Karşılaştırmaları Belirleyelim
+LEAD|İlan, stok, indirim, teslimat ve ödeme onay kısıtlarının kıyaslanması.
+Q|Soru 6
+Alıcının aradığı kategori, kampüs ve fiyat aralığı için uygun ilan olup olmadığını belirlemek adına hangi değerleri karşılaştırmalıyız?
+Q|Soru 7
+Seçilmek istenen ilanın stokta olup olmadığını kontrol etmek amacıyla stokVar değişkeni hangi mantıksal operatörle kıyaslanmalıdır?
+Q|Soru 8
+Alıcının indirim hakkına (ilk alışveriş, kampüs kartı, öğrenci indirimi vb.) sahip olup olmadığını tespit etmek için hangi koşul ifadesi değerlendirilmelidir?
+Q|Soru 9
+Sipariş tutarının ücretsiz teslimat limitini aşıp aşmadığını belirlemek için hangi karşılaştırma operatörü kullanılmalıdır?
+Q|Soru 10
+Ödeme işleminin cüzdan veya banka tarafından onaylanıp onaylanmadığını kontrol etmek için odemeBasarili mantıksal değişkeni nasıl karşılaştırılmalıdır?
+
+H3|C. Karar Noktalarını Belirleyelim
+LEAD|Sistemin farklı durumlar karşısında alacağı kararlar ve yönlendirme mantığı.
+Q|Soru 11
+Kampüs Pazar sisteminde hangi işlemler doğrudan koşullu ifadelere (IF / ELSE) ve karar noktalarına bağlı olarak gerçekleştirilmelidir?
+Q|Soru 12
+Aranan kriterlere uygun ilan bulunması (ilanMevcut == true) veya bulunmaması (ilanMevcut == false) algoritmanın akışını nasıl değiştirir?
+Q|Soru 13
+Alıcının seçtiği ilanın stokta olmaması durumunda karar motoru nasıl bir alternatif yönlendirme veya döngü adımı izlemelidir?
+Q|Soru 14
+Ödeme başarılı veya başarısız olduğunda algoritmanın sipariş oluşturma ve stok düşme adımları nasıl dallanır?
+Q|Soru 15
+Bir karar noktasında hangi işlemlerin yapılacağını önceden mantıksal olarak tasarlamak yazılımın kararlılığı ve finansal tutarlılığı için neden hayati önem taşır?
+
+H3|D. Döngü Yapılarını ve Başarılı İşlem Koşullarını Belirleyelim
+LEAD|İlan seçim döngüleri (While) ve işlem başarı kriterleri.
+Q|Soru 16
+Alıcının stokta olan bir ilan bulana kadar aynı adımı tekrar etmesini sağlayan döngü yapısı (While Loop) hangi koşul altında çalışmalıdır?
+Q|Soru 17
+İlan seçim döngüsünde alıcı stokta olmayan bir ilan seçtiğinde sistem döngüyü nasıl devam ettirmelidir?
+Q|Soru 18
+Alıcı stokta olan bir ilan seçtiğinde (stokVar == true) döngüden çıkış işlemi nasıl gerçekleşir?
+Q|Soru 19
+İlan seçim döngüsünün sonsuz döngüye (Infinite Loop) girmesini engellemek için hangi kontroller sağlanmalıdır?
+Q|Soru 20
+Döngü mekanizmasının alışveriş kullanıcı deneyimine (UX) ve sistem kaynak kullanımına katkısı nedir?
+
+H3|E. İşlemin Tamamlanmaması Gereken Durumları ve Güvenliği Belirleyelim
+LEAD|Hata durumlarında sipariş iptali, stok koruma ve güvenli durdurma protokolleri.
+Q|Soru 21
+Hangi durumlarda Kampüs Pazar satın alma işlemi kesinlikle tamamlanmamalı ve sonlandırılmalıdır?
+Q|Soru 22
+Seçilen ilan stokta olmadığında veya ödeme işlemi başarısız gerçekleştiğinde veritabanı stok durumu nasıl korunmalıdır?
+Q|Soru 23
+Ödeme başarısız olduğunda sipariş oluşturma işleminin iptal edilmesi ve stokun düşülmemesi neden kritik bir zorunluluktur?
+Q|Soru 24
+İşlem tamamlanamadığında kullanıcıya açıklayıcı hata mesajı sunmak ve sistem kayıtlarını tutarlı (Consistent) tutmak neden gereklidir?
+Q|Soru 25
+Belirlediğimiz tüm matematiksel hesaplamaları, karşılaştırmaları, kararları ve döngü yapılarını birlikte kullanarak Kampüs Pazar sisteminin kusursuz çalıştığını nasıl doğrulayabiliriz?

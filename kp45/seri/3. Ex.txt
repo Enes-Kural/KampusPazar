@@ -1,0 +1,44 @@
+Kampüs Pazar — 3. Ex: Eksik Veriler ve Değişkenler
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Bölüm: Veriyi ve Değişkenleri Keşfedelim (E) Cevapları
+H2|E. Eksik Verileri ve Değişkenleri Kontrol Edelim — Cevaplar
+LEAD|Kampüs Pazar algoritmasını yeniden inceliyor, eksik veri veya değişken olup olmadığını kontrol ediyoruz.
+H3|17. Algoritmayı incelediğimizde eksik bıraktığımız veri var mı?
+Algoritmayı baştan sona yeniden incelediğimizde bazı ek bilgilere ihtiyaç duyduğumuzu görürüz:
+İlan aramada: kategori, kampüs ve fiyat aralığı gerekir.
+İlan seçiminde: ilanNo ve stokVar bilgisi gerekir.
+Ücret hesaplamada: ilanFiyati, indirimOrani, teslimatUcreti, ucretsizTeslimatLimiti gerekir.
+Ödemede: ödenecek toplam tutar ve ödeme sonucu gerekir.
+Siparişte: alıcı bilgisi, sipariş numarası ve stok güncelleme bilgisi gerekir.
+Ayrıca her siparişe ait benzersiz bir siparisNo kullanmak yararlı olur. Bir ayrıntı daha: bazı bilgiler başlangıçta bilinmez; örneğin sipariş numarası sipariş oluşturulurken atanır.
+H3|18. Toplam tutarı hesaplamak için hangi değişkenlere ihtiyaç duyarız?
+Toplam tutar için yalnızca ilan fiyatı yeterli değildir. Gerekli değişkenler:
+ilanFiyati (baz fiyat).
+indirimOrani / indirimTutari (indirim varsa).
+ucretsizTeslimatLimiti ve teslimatUcreti (teslimat kuralı).
+toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+Örneğin ilanFiyati = 400, indirimOrani = 0.10 → indirimTutari = 40; ara toplam 150, limit 200 olduğu için teslimatUcreti = 25; toplamTutar = 400 - 40 + 25 = 385 TL.
+H3|19. Ödeme sonucu, satış durumu ve stok adedi ayrı bilgiler olarak neden tutulmalıdır?
+Çünkü üçü farklı durumları gösterir:
+Bir ödeme başarısız olabilir ama ilan kaydı değişmez.
+Bir ilan satılmış olabilir (stok 0) ama ödeme kaydı henüz oluşmamış olabilir.
+Stok adedi güncellenebilir ama ödeme bilgisi ayrı takip edilmelidir.
+Bu üç bilgi ayrı tutulursa sistem her durumu doğru yansıtır; örneğin başarısız ödemede stok düşürülmez.
+H3|20. Stok adedini ayrı değişkende saklamak mı, satışlardan hesaplamak mı daha uygun?
+Her iki yaklaşım da kullanılabilir:
+Ayrı değişken (stokAdedi): her satışta bir azaltılır; hızlı kontrol sağlar ama her işlemde güncel tutulmalıdır.
+Satışlardan hesaplamak: başlangıç stoğundan satış sayısını çıkarır; ek işlem gerektirir.
+Kampüs Pazar gibi satış hızı yüksek sistemlerde stokAdedi ayrı tutmak ve her satışta güncellemek, kontrolü hızlı ve güvenilir yapar.
+H3|21. Birden fazla ilana ait bilgileri saklamak için neden veri yapılarına ihtiyaç vardır?
+Tek bir değişken tek bir değeri saklar. Kampüs Pazar'da yüzlerce ilan vardır; her ilanın başlığı, fiyatı, stoğu, satıcısı kayıtlı olmalıdır.
+Bu nedenle liste (sıralı ilanlar), tablo (satırlar/sütunlar) veya veritabanı (kalıcı kayıtlar) gibi yapılar kullanılır. Örneğin ilanlar tablosunda her satır bir ilanı temsil eder. Bu yapılar sayesinde arama ve güncelleme yapılabilir.
+H3|22. Verileri, değişken adlarını ve veri türlerini algoritmanın adımlarına göre nasıl kontrol ederiz?
+Algoritmanın her adımını tek tek geçeriz ve "bu adım hangi veriyi kullanıyor, bu veri tanımlandı mı?" diye sorarız:
+İlan ara → kategori, kampüs, minFiyat, maxFiyat tanımlı mı?
+Stok kontrolü → stokVar tanımlı mı?
+Ücret hesabı → ilanFiyati, indirimOrani, teslimatUcreti tanımlı mı?
+Ödeme → toplamTutar, odemeBasarili tanımlı mı?
+Sipariş → siparisNo, stokAdedi güncellemesi tanımlı mı?
+Böylece eksiksiz bir veri ve değişken listesi elde ederiz.
+H3|E Bölümünün Genel Değerlendirmesi
+Kampüs Pazar algoritmasının bütün adımlarını karşılayan veri ve değişken listesini tamamladık. Toplam tutar hesabı, stok takibi, ödeme takibi ve sipariş kaydı için gerekli tüm bilgiler tanımlandı.

@@ -1,0 +1,71 @@
+Kampüs Pazar — 2. Bx: Sistemin Gerçekleştireceği İşlemler
+---META---
+H1|Uygulama: Kampüs Pazar — 2. Bölüm: Problemi Parçala ve Algoritma (B) Cevapları
+H2|B. Sistemin Gerçekleştireceği İşlemleri Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'ın hangi işleri yapması gerektiğini belirliyoruz; henüz bu işlerin sırasını kararlaştırmıyoruz.
+H3|6. Bir alıcı ilan aradığında sistemin gerçekleştirmesi gereken işlemler nelerdir?
+Alıcı ilan aradığında sistemin temel görevi, arama kriterlerine uygun ilanları bulmaktır. Bunun için şu işlemler yapılır:
+Alıcıdan kategori bilgisini almak.
+Alıcıdan kampüs bilgisini almak.
+Alıcıdan fiyat aralığını almak.
+Veritabanında bu kriterlere uygun, yayında olan ilanları aramak.
+Sonuç yoksa "uygun ilan yok" uyarısı hazırlamak.
+Sonuç varsa ilanları alıcıya listelemek.
+H3|7. İlan seçildiğinde hangi bilgilerin alınması, hangi kontrollerin yapılması gerekir?
+Alıcı bir ilan seçtiğinde sistem şunları yapmalıdır:
+Seçilen ilan numarasını almak.
+İlanın gerçekten yayında olup olmadığını kontrol etmek.
+İlanın stokta olup olmadığını kontrol etmek (stokVar).
+Stokta değilse alıcıya "ilan tükenmiş" uyarısı verip başka ilan istemek.
+Stoktaysa satın alma işlemine devam etmek.
+H3|8. Sistemin stok durumunu takip edebilmesi için hangi işlemleri gerçekleştirmesi gerekir?
+Stok takibi için şu işlemler gereklidir:
+Her satışta stok adedini bir azaltmak.
+Stok adedi sıfırlandığında ilanı "satıldı" olarak işaretlemek.
+Yeni ilan açıldığında stok adedini oluşturmak.
+İptal/iade durumunda stoğu geri yüklemek (stok +1, ilan yeniden yayına almak).
+Stok bilgisini her işlemden sonra güncel tutmak.
+H3|9. Bir alıcı satın alma işlemi yapmak istediğinde sistem hangi işlemleri yapmalıdır?
+Satın alma işleminde sistem şu işlemleri yapmalıdır:
+Seçilen ilanın stok kontrolünü yapmak.
+İndirim hakkını kontrol etmek.
+İndirim tutarını hesaplamak.
+Ücretsiz teslimat limitini kontrol etmek.
+Teslimat ücretini belirlemek.
+Toplam tutarı hesaplamak.
+Ödeme işlemini başlatmak.
+Ödeme sonucunu kaydetmek.
+Ödeme başarılıysa siparişi oluşturmak; başarısızsa hatayı bildirmek.
+H3|10. İndirim ve teslimat ücretini belirlemek için hangi işlemler gereklidir?
+İndirim için:
+Alıcının indirim hakkı olup olmadığını kontrol etmek (indirimHakki).
+Varsa indirim tutarını hesaplamak: indirimTutari = ilanFiyati * indirimOrani.
+Yoksa indirim tutarını sıfır kabul etmek.
+Teslimat için:
+Sipariş tutarını ücretsiz teslimat limitiyle karşılaştırmak (araToplam < ucretsizTeslimatLimiti).
+Limitin altındaysa teslimat ücretini eklemek; aşılıyorsa ücretsiz kabul etmek.
+Toplam tutarı hesaplamak: toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+H3|11. Ödeme işleminin sonucunu yönetmek için sistem hangi işlemleri gerçekleştirmelidir?
+Ödeme işleminde sistem:
+Ödeme talebini başlatmak ve ödenecek tutarı iletmek.
+Ödemenin sonucunu beklemek.
+Sonucu değerlendirmek: odemeBasarili == true veya false.
+Başarılıysa ödeme kaydını oluşturmak.
+Başarısızsa ödemeyi kaydetmek, sipariş oluşturmamak ve stoğu düşmemek.
+H3|12. Satın alma işlemi tamamlandığında hangi kayıtlar ve bilgiler güncellenmelidir?
+İşlem tamamlandığında:
+Sipariş kaydı oluşturulur.
+Stok adedi bir azaltılır.
+İlan durumu güncellenir (stok 0 ise satıldı olarak işaretlenir).
+Ödeme kaydı güncellenir.
+Alıcı ve satıcı bilgilendirilir.
+H3|13. Sistem hatalı veya beklenmeyen bilgilerle karşılaştığında hangi işlemleri yapabilmelidir?
+Sistem şu işlemleri yapabilmelidir:
+İşlemi durdurmak ve kullanıcıya anlaşılır hata mesajı göstermek.
+Geçersiz ilan numarasını reddetmek (kayıt oluşturmamak).
+Tükenmiş stoğu reddetmek (stok düşürmemek).
+Başarısız ödemede sipariş oluşturmamak.
+Hatalı durumu loglamak.
+Kayıt tutarlılığını korumak.
+H3|B Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'ın gerçekleştirmesi gereken işlemler; arama, stok kontrolü, ücret hesaplama, ödeme yönetimi ve sipariş/stok güncelleme olarak gruplanır. Bu işlemlerin hangi sırayla yapılacağı bir sonraki adımda (C bölümünde) ele alınır.

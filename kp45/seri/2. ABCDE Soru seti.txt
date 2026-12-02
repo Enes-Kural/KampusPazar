@@ -1,0 +1,48 @@
+Kampüs Pazar — 2. ABCDE Soru Seti: Problemi Parçala ve Algoritma
+---META---
+H1|Uygulama: Kampüs Pazar — 2. Bölüm: Problemi Parçala ve Algoritmayı Oluştur (ABCDE Soru Seti)
+H2|2. Bölüm — Problemi Parçala ve Algoritmayı Oluştur: Ayrıntılı Soru Seti
+LEAD|Bu bölümün amacı: Kampüs Pazar'ın büyük problemini ayrı ayrı ele alabileceğimiz daha küçük problemlere dönüştürmek ve çözümü adım adım algoritmaya çevirmek.
+H3|A. Problemi Parçalara Ayıralım
+Q|1. Kampüs Pazar sisteminin çözmesi gereken temel problemler nelerdir?
+Q|2. İlan arama, stok yönetimi, ücret hesaplama, ödeme ve sipariş oluşturma neden ayrı alt problemler olarak ele alınabilir?
+Q|3. Bu alt problemler birbirinden tamamen bağımsız mıdır, yoksa bazıları diğerlerinin sonuçlarına ihtiyaç duyar mı? Örneklerle açıklayalım.
+Q|4. Sistemi alt problemlere ayırmadan doğrudan çözmeye çalışırsak ne gibi zorluklarla karşılaşabiliriz?
+Q|5. Alt problemleri belirledikten sonra bunları hangi ölçütlere göre gruplandırabiliriz?
+H3|B. Sistemin Gerçekleştireceği İşlemleri Belirleyelim
+Q|6. Bir alıcı ilan aradığında sistemin gerçekleştirmesi gereken işlemler nelerdir?
+Q|7. İlan seçildiğinde hangi bilgilerin alınması, hangi kontrollerin yapılması gerekir?
+Q|8. Sistemin stok durumunu takip edebilmesi için hangi işlemleri gerçekleştirmesi gerekir?
+Q|9. Bir alıcı satın alma işlemi yapmak istediğinde sistem hangi işlemleri yapmalıdır?
+Q|10. İndirim ve teslimat ücretini belirlemek için hangi işlemler gereklidir?
+Q|11. Ödeme işleminin başarılı veya başarısız olmasını yönetmek için sistem hangi işlemleri gerçekleştirmelidir?
+Q|12. Satın alma işlemi tamamlandığında hangi kayıtlar ve bilgiler güncellenmelidir?
+Q|13. Sistem hatalı, eksik veya beklenmeyen bilgilerle karşılaştığında hangi işlemleri yapabilmelidir?
+H3|C. İşlemlerin Sırasını Belirleyelim
+Q|14. Bir işlemin diğerinden önce yapılması gerektiğine nasıl karar verebiliriz?
+Q|15. İlan arama, kategori/kampüs/fiyat seçimi, stok kontrolü ve sipariş oluşturma hangi sırayla yapılmalıdır? Neden?
+Q|16. Stok kontrolü yapılmadan önce hangi işlemler tamamlanmış olmalıdır?
+Q|17. Ödeme sonucu kesinleşmeden siparişin oluşturulması veya stok düşülmesi hangi sorunlara yol açabilir?
+Q|18. Bir işlemin sonucunu bilmeden sonraki işleme geçmek hangi durumlarda hataya neden olabilir?
+Q|19. Bazı işlemlerin sırası değiştirilebilir mi? Değiştirilebilen ve değiştirilemeyen işlemlere örnek verelim.
+H3|D. Algoritmanın Adımlarını Oluşturalım
+Q|20. Bir algoritmanın başlangıç noktası, girdileri, işlemleri ve bitiş koşulu ne anlama gelir?
+Q|21. İlan arama algoritmasını başlangıçtan sona kadar hangi adımlarla ifade edebiliriz?
+Q|22. Satın alma algoritmasını başlangıçtan sona kadar hangi adımlarla ifade edebiliriz?
+Q|23. Algoritmada her adımın açık ve anlaşılır olması neden önemlidir?
+Q|24. İlan arama ve satın alma algoritmalarını ayrı ayrı oluşturduktan sonra bunları tek bir sistemin parçaları hâline nasıl getirebiliriz?
+Q|25. Oluşturduğumuz algoritmanın başlangıçtaki problem ve gereksinimlerin tamamını karşıladığını nasıl kontrol edebiliriz?
+H3|E. Alternatif Yolları ve Hata Durumlarını Belirleyelim
+Q|26. İlan aramada algoritmanın normal akışından ayrılmasına neden olabilecek durumlar nelerdir?
+Q|27. Aranan kriterlere uygun ilan yoksa algoritmanın hangi adımları atlanmalı ve işlem nasıl sonuçlanmalıdır?
+Q|28. Seçilen ilanın stoğu tükenmişse sistem nasıl davranmalıdır?
+Q|29. Ödeme başarısız olduğunda normal akış nasıl değişmelidir? Hangi işlemler tamamlanmamalıdır?
+Q|30. Sistem, kullanıcıya hata bildirmek, işlemi yeniden denemek ve işlemi tamamen sonlandırmak arasında nasıl karar vermelidir?
+Q|31. Beklenmeyen bir hata oluştuğunda sistemin kayıtlarını ve stok durumunu tutarlı tutmak için hangi önlemler alınmalıdır?
+Q|32. Normal ve alternatif yolları birlikte ele aldığımızda algoritmanın güvenilir olduğunu nasıl sınayabiliriz?
+H3|2. Bölümün Sonunda Ulaşmak İstediğimiz Sonuç
+A: Problemi yönetilebilir alt problemlere ayırmış olacağız.
+B: Sistemin gerçekleştirmesi gereken işlemleri belirlemiş olacağız.
+C: İşlemlerin sırasını ve bu sıranın nedenlerini açıklayabileceğiz.
+D: Çözümü başlangıçtan sona kadar izlenebilir bir algoritmaya dönüştürebileceğiz.
+E: Normal akıştan ayrılan durumları ve hata yollarını belirlemiş olacağız.

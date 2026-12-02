@@ -1,0 +1,18 @@
+Kampüs Pazar — 3. Sonuç: Hedef Değerlendirmesi
+---META---
+H1|3. Bölüm Sonucu — Kampüs Pazar: Hedeflerimize Ne Ölçüde Ulaştık?
+H2|Veriyi ve Değişkenleri Keşfedelim — Hedef Değerlendirmesi
+LEAD|Kampüs Pazar'ın 3. bölümünde belirlenen hedeflerin ne kadarının gerçekleştiğini değerlendiriyoruz.
+H3|Hedef Tablosu
+A|Sistemin ihtiyaç duyduğu bilgileri belirlemek → Ulaştık: Kategori, kampüs, fiyat aralığı, ilan numarası, ilan fiyatı, stok durumu, indirim, teslimat ve ödeme bilgilerini belirledik.
+A|Bilgileri gruplandırmak → Ulaştık: Alıcı, ilan, stok, ücret ve ödeme/sipariş bilgilerini ayırdık.
+A|Değişken adlarını belirlemek → Ulaştık: ilanNo, stokVar, ilanFiyati, indirimTutari, teslimatUcreti, toplamTutar, odemeBasarili gibi anlamlı adlar oluşturduk.
+A|Veri türlerini belirlemek → Büyük ölçüde ulaştık: Metin, sayısal ve mantıksal (doğru/yanlış) türleri inceledik.
+A|Tek değişken ile çok sayıda kaydı saklama arasındaki farkı kavramak → Büyük ölçüde ulaştık: Değişken, liste, tablo ve veri tabanı arasındaki ihtiyacı örneklerle açıkladık.
+H3|Peki, eksik kalan bir şey var mı?
+Anlatım açısından hedefe ulaştık; öğrenmenin gerçekten gerçekleştiğini ise henüz sınamadık. Örneğin bir kişi stokVar değişkeninin neden doğru/yanlış türünde tutulduğunu açıklayabiliyor mu? İlanın yayında olması ile stokta olması arasındaki farkı kendi cümleleriyle ifade edebiliyor mu? Tek bir değişkenin neden çok sayıda ilanın bilgisini yönetmek için yetersiz kalacağını yeni bir örnekte gösterebiliyor mu?
+Bunları yapabiliyorsa yalnızca tanımları öğrenmemiş, arkasındaki mantığı da kavramış demektir.
+H3|Kontrol Soruları
+Bilgileri doğru belirleyip gruplandırabiliyor muyuz?
+Değişken adlarını ve veri türlerini nedenleriyle seçebiliyor muyuz?
+Tekil değişkenlerle çok sayıda kaydı yöneten veri yapıları arasındaki farkı açıklayabiliyor muyuz?

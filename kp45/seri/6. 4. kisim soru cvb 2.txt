@@ -1,0 +1,29 @@
+Kampüs Pazar — 6. Bölüm: 4. Kısım Cevap 2 — İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölümün Çözümü: İşlemleri, Karşılaştırmaları ve Kararları Belirleyelim (Cevap 2)
+H2|Karşılaştırmalar ve Karar Dalları
+LEAD|İlk üç bölümde problemi tanıdık, algoritmayı oluşturduk, gerekli verileri ve değişkenleri belirledik. Şimdi bu algoritmaya işlemleri, karşılaştırmaları ve kararları ekliyoruz.
+H3|1. Matematiksel işlemleri belirleyelim
+Toplam tutarı hesaplarken bazı işlemler yapmamız gerekir:
+İndirim: İlan fiyatı 400 TL ve indirim oranı %10 ise: İndirim tutarı = 400 × 0.10 = 40 TL; indirimli fiyat = 400 - 40 = 360 TL.
+Teslimat: Sipariş tutarı ücretsiz teslimat limitinin altındaysa (150 < 200) teslimat ücreti 25 TL eklenir; aşılıyorsa 0.
+Toplam: toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+H3|2. Karşılaştırmaları belirleyelim
+Sistem şu durumları kontrol etmelidir:
+Aranan kritere uygun ilan mevcut mu? (ilanMevcut == true)
+Seçilen ilan stokta mı? (stokVar == true)
+Alıcının indirim hakkı var mı? (indirimHakki == true)
+Sipariş teslimat limitinin altında mı? (araToplam < ucretsizTeslimatLimiti)
+Ödeme başarılı mı? (odemeBasarili == true)
+Bu karşılaştırmaların sonucu Doğru / Yanlış olacaktır.
+H3|3. Karar dallarını belirleyelim
+Karar 1 — İlan mevcut mu? Koşul: ilanMevcut. Doğru → İlan seçimine geç. Yanlış → "Uygun ilan yok" uyarısı, işlemi sonlandır.
+Karar 2 — Seçilen ilan stokta mı? Koşul: stokVar. Doğru → Ücret hesabına geç. Yanlış → "İlan tükenmiş" uyarısı, stokta olan ilan seçilene kadar tekrar iste (döngü).
+Karar 3 — İndirim hakkı var mı? Koşul: indirimHakki. Doğru → indirimTutari = ilanFiyati * indirimOrani. Yanlış → indirimTutari = 0.
+Karar 4 — Sipariş limitin altında mı? Koşul: araToplam < ucretsizTeslimatLimiti. Doğru → teslimatUcreti = sabit ücret. Yanlış → teslimatUcreti = 0.
+Karar 5 — Ödeme başarılı mı? Koşul: odemeBasarili. Doğru → Siparişi oluştur, stoğu düş. Yanlış → Siparişi kesme, stoğu düşme, hatayı bildir.
+H3|4. Başarılı ve başarısız durumlar
+Sipariş oluşturulabilmesi için: ilanMevcut == true, stokVar == true ve odemeBasarili == true olmalıdır.
+Sipariş oluşturulmamalıdır: ilanMevcut == false, stokVar == false veya odemeBasarili == false ise. Bu durumlarda stok kaydı değiştirilmemeli ve sipariş kaydı açılmamalıdır.
+H3|Bu Bölümün Devamı
+Üçüncü cevap dosyasında döngü yapısı ve ayrıntılı algoritmayı bir bütün olarak göreceğiz.

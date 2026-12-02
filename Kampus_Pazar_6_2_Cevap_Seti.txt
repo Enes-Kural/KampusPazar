@@ -1,0 +1,16 @@
+Kampüs Pazar — 6.2. Çözüm Rehberi
+---META---
+H1|Uygulama: Kampüs Pazar — 6.2. Çözüm Rehberi
+H2|6.2. Değişkenleri, İşlemleri ve Kararları Birleştirelim — Detaylı Cevaplar
+LEAD|Karar tabloları ve entegrasyon çözümleri.
+
+A|Soru 1 Cevabı: Üçlü Entegrasyon İlişkisi
+1. Değişkenler: ilanFiyati = 400 TL, araToplam = 150 TL, ucretsizTeslimatLimiti = 200 TL. 2. İşlem: limit farkı 200 - 150 = 50 TL olduğu için teslimatUcreti = 25 TL eklenir. 3. Karar: araToplam < ucretsizTeslimatLimiti (150 < 200) koşulu Doğru/True üretir ve teslimat ücreti faturaya yansıtılır.
+A|Soru 2 Cevabı: Değişken Görev Dağılımı
+• ilanMevcut (Boolean): Uygun ilanın varlığını belirtir. • ilanNo (Integer) ve stokVar (Boolean): İlan tanımı ve stok durum kontrolü. • ilanFiyati, indirimOrani, indirimTutari (Float): İlan fiyatı ve indirim değişkenleri. • teslimatUcreti, ucretsizTeslimatLimiti (Float): Teslimat maliyet değişkenleri. • toplamTutar (Float) ve odemeBasarili (Boolean): Nihai ücret ve ödeme onay değişkeni.
+A|Soru 3 Cevabı: İlan Seçim Sözde Kod Adımları
+1. Alıcıdan ilanNo seçimini al. 2. stokVar = veritabanindanKontrolEt(ilanNo). 3. While stokVar == false döngüsü: Ekrana "Seçilen ilan tükenmiş, lütfen başka ilan seçiniz" uyarısını bas. Alıcıdan yeni ilanNo al ve tekrar stokVar değerini kontrol et. 4. stokVar == true olduğunda döngüden çık ve ücret adımlarına geç.
+A|Soru 4 Cevabı: Ücret ve Ödeme Sözde Kod Adımları
+1. IF indirimHakki == true THEN indirimTutari = ilanFiyati * indirimOrani ELSE indirimTutari = 0. 2. IF araToplam < ucretsizTeslimatLimiti THEN teslimatUcreti = sabitTeslimatUcreti ELSE teslimatUcreti = 0. 3. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti. 4. IF odemeBasarili == true THEN siparisiOlustur(), stokuDus() ELSE hatayiBildir().
+A|Soru 5 Cevabı: Mantıksal Karar Karşılaştırma Tablosu
+• Kontrol: İlan Arama | Koşul: ilanMevcut == false | Adım: İşlemi sonlandır. • Kontrol: Stok Durumu | Koşul: stokVar == false | Adım: Döngüde kal, yeni ilan iste. • Kontrol: İndirim Hakkı | Koşul: indirimHakki == true | Adım: İndirim tutarını düş. • Kontrol: Teslimat Sınırı | Koşul: araToplam < ucretsizTeslimatLimiti | Adım: Teslimat ücretini ekle. • Kontrol: Ödeme Onayı | Koşul: odemeBasarili == true | Adım: Sipariş kes, stoğu düş.

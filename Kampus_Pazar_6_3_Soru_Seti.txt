@@ -1,0 +1,16 @@
+Kampüs Pazar — 6.3. Soru Seti
+---META---
+H1|Uygulama: Kampüs Pazar — 6.3. Soru Seti
+H2|6.3. Algoritmayı Farklı Senaryolarla Sınayalım — Test Planı ve Sınama Soru Seti
+LEAD|8 senaryolu test planı ve doğrulama soruları.
+
+Q|Soru 1 (Test Yöntemi)
+Algoritmayı 8 farklı senaryo ile sınarken sorulacak 4 temel soru (başlangıç durumu, kontroller, beklenen sonuç, veritabanı değişimi) neden gereklidir?
+Q|Soru 2 (Senaryo 1-4 Testleri)
+İlan var/yok, stok var/yok ve eksik kayıt durumlarında sistemin beklenen davranışları ve veritabanı kayıt değişimleri nasıl olmalıdır?
+Q|Soru 3 (Senaryo 5-8 Testleri)
+Limit altı teslimat, başarılı ödeme, başarısız ödeme ve stok iadesi senaryolarında sistemin Fail-Safe tepkileri nasıl sınanır?
+Q|Soru 4 (Toplu Değerlendirme Tablosu)
+8 test senaryosunun beklenen kararlarını ve veritabanı sonuçlarını özetleyen doğrulama matrisi nasıl kurgulanır?
+Q|Soru 5 (Sistem Kazanımları)
+Algoritmanın sınamadan geçmesi sonucunda elde edilen üç temel tasarım ilkesi (mutsuz yollar, veritabanı kuralları, tutarlılık) nedir?

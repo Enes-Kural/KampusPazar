@@ -1,0 +1,25 @@
+Kampüs Pazar — 4. Dx: Başarılı Satın Alma Koşulları
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölüm: İşlemler, Karşılaştırmalar ve Kararlar (D) Cevapları
+H2|D. Başarılı Satın Alma Koşullarını Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'da başarılı bir satın alma işleminin koşullarını tanımlıyoruz.
+H3|16. Bir ilan satın alma işleminin başarılı sayılması için hangi koşullar sağlanmalıdır?
+Bir satın alma işleminin başarılı sayılması için şu koşullar sağlanmalıdır:
+Alıcı, aradığı kategori, kampüs ve fiyat aralığına uygun bir ilan bulmuş olmalıdır (ilanMevcut == true).
+Seçilen ilan stokta olmalıdır (stokVar == true).
+İndirim hakkı ve teslimat limiti kullanılarak toplam tutar doğru hesaplanmış olmalıdır.
+Ödeme başarıyla tamamlanmış olmalıdır (odemeBasarili == true).
+Sipariş oluşturulmuş ve stok adedi bir azaltılmış olmalıdır.
+Bu koşullardan biri eksikse işlem başarılı sayılmamalıdır.
+H3|17. Sipariş kabul edildiğinde hangi kayıtlar oluşturulmalı veya güncellenmelidir?
+Sipariş kabul edildiğinde:
+Yeni sipariş kaydı oluşturulur (siparisNo atanır).
+Ödeme kaydı oluşturulur ve odemeBasarili = true kaydedilir.
+Stok adedi bir azaltılır (stokAdedi = stokAdedi - 1).
+İlan durumu güncellenir: stok sıfırsa ilan "satıldı" olarak işaretlenir.
+Alıcı ve satıcı bilgilendirilir.
+H3|18. Başarılı bir siparişin koşullarını ayrı ayrı tanımlamak neden önemlidir?
+Koşullar ayrı ayrı tanımlanmazsa "başarılı işlem" kavramı belirsiz kalır. Hangi durumda sipariş oluşturulacağını, hangi durumda oluşturulmayacağını bilmek gerekir. Ayrı tanımlamak, teste de yardımcı olur: her senaryoda beklenen sonucu netleştirir.
+Örneğin stok yokken sipariş oluşturulmaz; ödeme başarısızken stok düşülmez. Bu kurallar açıkça yazılmış olmalıdır.
+H3|D Bölümünün Genel Değerlendirmesi
+Başarılı satın alma koşulları: uygun ilan, stokta ürün, doğru hesaplanan tutar, başarılı ödeme ve oluşturulan sipariş. İşlem kabul edildiğinde sipariş, ödeme, stok ve ilan kayıtları güncellenir.

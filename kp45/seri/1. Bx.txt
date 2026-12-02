@@ -1,0 +1,36 @@
+Kampüs Pazar — 1. Bx: Sisteme Neden İhtiyaç Var?
+---META---
+H1|Uygulama: Kampüs Pazar — 1. Bölüm: Problemi Tanı (B) Cevapları
+H2|B. Sisteme Neden İhtiyaç Duyulduğunu Anlayalım — Cevaplar
+LEAD|Kampüs Pazar'a neden ihtiyaç duyduğumuzu, sistem olmadan ortaya çıkacak zorlukları inceliyoruz.
+H3|6. Bu işlemleri yalnızca insan gücüyle yürütmek hangi zorlukları ortaya çıkarabilir?
+İlan ve satış işlemleri insanlar tarafından da yürütülebilir. Ancak ilan sayısı ve işlem yoğunluğu arttıkça bütün bilgileri takip etmek zorlaşabilir.
+Örneğin satıcı, ilanın satıldığını paylaşmayı unutabilir; alıcı satılmış bir ürün için ödeme yapmayı deneyebilir. Aynı anda birden fazla alıcı aynı ilanla ilgilendiğinde işlemlerin düzenli yürütülmesi zorlaşır.
+Bir sistem kullanıldığında ilan kayıtları belirli kurallara göre tutulabilir, ücret aynı kurallarla hesaplanabilir ve stok kontrolleri otomatik gerçekleştirilebilir. Temel mantık: amaç insanları devre dışı bırakmak değil; tekrarlanan işlemleri düzenli, tutarlı ve daha az hatayla yapmaktır.
+H3|7. İlanların ve stok durumunun sürekli takip edilmesi neden gereklidir?
+Sistem, yeni bir satın alma talebi geldiğinde ilanın hâlâ stokta olup olmadığını bilmelidir. Örneğin bir ürünün stok adedi 2 ise ve iki alıcı sipariş verirse, ikinci siparişte stok kontrolü yapılmazsa aynı ürün iki kez satılabilir.
+Stok bilgisi güncel tutulmazsa sistem gerçekte satılmış bir ilanı yayında gösterebilir veya boştaki ilanı tükenmiş olarak işaretleyebilir. Bu nedenle her satışta stok kontrolü yapılmalı ve satış tamamlandığında stok güncellenmelidir. Temel mantık: sistemin vereceği kararlar güncel ve doğru bilgilere dayanmalıdır.
+H3|8. Her ilanın stok ve satış bilgilerinin kaydedilmesi neden önemlidir?
+Her ilanın bilgileri, o ilanın satış durumunu belirlemek için gereklidir.
+Örneğin bir alıcı sipariş verdiğinde sistem ilan numarasını, fiyatını, stok durumunu ve ödeme bilgisini kullanarak işlemi yürütür. Bu kayıtlar sayesinde:
+İlanın hâlâ satılabilir olup olmadığı anlaşılır.
+Toplam tutar doğru hesaplanabilir.
+Ödeme başarılıysa sipariş oluşturulur ve stok güncellenir.
+Aynı ilanın yanlışlıkla iki kez satılması önlenir.
+Temel mantık: bir işlemin doğru yapılabilmesi için o işlemin geçmişine ilişkin gerekli bilgiler saklanmalıdır.
+H3|9. Ücret hesaplama ve ödeme takibinin sistem tarafından yapılması hangi hataları azaltabilir?
+Sistem tanımlanmış kuralları kullanarak indirim ve teslimat ücretini hesaplayabilir. Örneğin ücretsiz teslimat limiti 200 TL ise, sipariş tutarı bu limitin altındaysa teslimat ücreti eklenir; aşılıyorsa ücretsizdir. Böylece her alıcı için aynı kurallar uygulanır.
+Ödeme kaydı tutulduğunda ödemenin başarılı olup olmadığı takip edilebilir. Bu yaklaşım şu hataları azaltabilir:
+Yanlış ücret hesaplama.
+İndirim veya teslimat kurallarını yanlış uygulama.
+Ödemenin yapılıp yapılmadığını karıştırma.
+Başarısız ödemede sipariş oluşturma.
+Temel mantık: otomasyon, yanlış kuralları düzeltmez; doğru kuralların tutarlı biçimde uygulanmasını sağlar.
+H3|B Bölümünün Genel Değerlendirmesi
+Kampüs Pazar sistemine ihtiyaç duymamızın temel nedeni, ilanları, stokları, ücretleri, ödemeleri ve siparişleri belirli kurallara göre yönetmektir. Sistem sayesinde:
+İlanların yayın ve stok durumu güncel tutulabilir.
+Satış kayıtları düzenli biçimde saklanabilir.
+Ücret hesaplamaları tutarlı yapılabilir.
+Ödeme durumu takip edilebilir.
+Hatalı veya eksik işlemler daha kolay tespit edilebilir.
+Asıl amaç yalnızca işlemleri bilgisayara yaptırmak değildir; gerçek hayattaki süreci doğru bilgiler ve açık kurallar üzerinden yönetebilmektir.

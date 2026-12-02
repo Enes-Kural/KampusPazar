@@ -1,0 +1,24 @@
+Kampüs Pazar — 6. Bölüm: 7. Kısım Soru — Doğrulama Matrisi ve Test Planı
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 7. Kısım: Doğrulama Matrisi ve Test Planı
+H2|Yedinci Kısım — Doğrulama Matrisi: Soru Seti
+LEAD|Tüm senaryo sonuçlarını tek bir tabloda toplayıp sistemin hangi durumda ne yaptığını doğruluyoruz.
+H3|1. Doğrulama Matrisi Soruları
+Senaryoların her biri için beklenen karar ve veritabanı sonucunu özetleyen tabloyu oluşturalım.
+Q|Soru 1
+Kampüs Pazar'ın 8 test senaryosunun (stoktaki ilan, ilan yok, stok yok, geçersiz ilan, limit altı sipariş, başarılı ödeme, başarısız ödeme, stok iadesi) beklenen kararlarını ve veritabanı sonuçlarını özetleyen doğrulama matrisini oluşturunuz.
+H3|2. Başlangıç Durumu ve Kontroller
+Her senaryoda başlangıç durumu nedir ve hangi kontroller çalışır?
+Q|Soru 2
+Senaryoların her birinde başlangıç durumunu ve çalıştırılan kontrol ifadelerini (ilanMevcut, stokVar, odemeBasarili vb.) belirtiniz.
+H3|3. Beklenen Sonuçlar
+Her senaryonun beklenen sonucu nedir?
+Q|Soru 3
+Her senaryonun beklenen sonucunu (sipariş oluşur / oluşmaz, stok düşer / düşmez, uyarı gösterilir) yazınız.
+H3|4. Veritabanı Değişimleri
+Her senaryoda veritabanındaki kayıtlar nasıl değişir?
+Q|Soru 4
+Her senaryoda veritabanında (stok, sipariş, ilan durumu) hangi değişikliklerin olması veya olmaması gerektiğini açıklayınız.
+H3|Bu Bölümün Sonunda
+Doğrulama matrisi, algoritmanın doğru çalıştığını kanıtlamanın en net yoludur: beklenen davranış, gerçekleşen davranışla karşılaştırılır.
+Bir sonraki dosyada matrisin tam cevaplarını göreceğiz.

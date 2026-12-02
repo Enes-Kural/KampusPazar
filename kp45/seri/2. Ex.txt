@@ -1,0 +1,40 @@
+Kampüs Pazar — 2. Ex: Alternatif Yollar ve Hata Durumları
+---META---
+H1|Uygulama: Kampüs Pazar — 2. Bölüm: Problemi Parçala ve Algoritma (E) Cevapları
+H2|E. Alternatif Yolları ve Hata Durumlarını Belirleyelim — Cevaplar
+LEAD|Normal işleyişin hangi koşullarda değişmesi gerektiğini ve Kampüs Pazar'ın farklı durumlarda nasıl davranacağını belirliyoruz.
+H3|26. İlan aramada normal akıştan ayrılmaya neden olabilecek durumlar nelerdir?
+Kampüs Pazar'ın normal akışı; alıcının arama kriterlerini girmesi, ilanların listelenmesi, bir ilanın seçilmesi, stok kontrolü, ücret hesabı, ödeme ve sipariş oluşturulmasıdır. Ancak her işlem bu sırayı başarıyla tamamlayamayabilir. Normal akışın değişmesine neden olabilecek durumlar:
+Aranan kriterlere uygun ilan bulunmaması (ilanMevcut == false).
+Seçilen ilanın stoğunun tükenmiş olması (stokVar == false).
+Alıcının indirim hakkının doğrulanamaması.
+Ödemenin başarısız olması (odemeBasarili == false).
+Geçersiz ilan numarası veya eksik bilgi girilmesi.
+Veritabanı veya bağlantı hatası yaşanması.
+H3|27. Uygun ilan yoksa algoritmanın hangi adımları atlanmalı ve işlem nasıl sonuçlanmalıdır?
+ilanMevcut == false olduğunda stok kontrolü, ücret hesabı, ödeme ve sipariş adımlarının tamamı atlanmalıdır. Sistem "Aradığınız kritere uygun ilan bulunamamıştır" uyarısı gösterir ve işlemi güvenle sonlandırır. Hiçbir sipariş veya stok kaydı açılmaz.
+H3|28. Seçilen ilanın stoğu tükenmişse sistem nasıl davranmalıdır?
+stokVar == false olduğunda sistem "Seçtiğiniz ilan tükenmiştir, lütfen başka bir ilan seçiniz" uyarısı vermelidir. Alıcı stokta olan bir ilan seçene kadar yeni ilan seçimi istenir (döngü). stokVar == true olduğunda döngüden çıkılır ve işlem devam eder. Bu süreçte stok düşülmez.
+H3|29. Ödeme başarısız olduğunda normal akış nasıl değişmelidir?
+odemeBasarili == false olduğunda sistem siparişi oluşturmamalı ve stoğu düşürmemelidir. Ödeme durumu kaydedilir, kullanıcıya "Ödeme başarısız" mesajı gösterilir. Yeniden ödeme denemesi yapılabilir; ancak ödeme başarılı olmadan sipariş kesilmez ve ilan durumu değişmez.
+H3|30. Sistem hata bildirmek, işlemi yeniden denemek ve işlemi sonlandırmak arasında nasıl karar vermelidir?
+Sistem hatanın türüne göre karar verir:
+Düzeltilebilir hata (yanlış ilan seçimi, ödeme reddi): kullanıcıya uyarı gösterilir ve yeniden denenmesi istenir.
+Geçersiz durum (uygun ilan yok, geçersiz kayıt): işlem sonlandırılır ve açıklayıcı mesaj gösterilir.
+Beklenmeyen sistem hatası: işlem güvenle sonlandırılır, kayıt tutarlılığı korunur ve hata loglanır.
+H3|31. Beklenmeyen bir hata oluştuğunda kayıtları tutarlı tutmak için hangi önlemler alınmalıdır?
+Şu önlemler alınmalıdır:
+İşlem yarıda kaldıysa sipariş oluşturulmamalı ve stok düşülmemelidir.
+Ödeme öncesi/sonrası kontrol noktaları (doğrulama adımları) tutulmalıdır.
+Hatalı işlem loglanmalıdır.
+Kullanıcıya anlaşılır hata mesajı verilmelidir.
+Böylece başarısız bir işlem sistemi tutarsız durumda bırakmaz.
+H3|32. Normal ve alternatif yolları birlikte ele aldığımızda algoritmanın güvenilir olduğunu nasıl sınayabiliriz?
+Algoritmayı farklı senaryolarla çalıştırıp her senaryoda şu dört soruya bakarak sınarız:
+Başlangıç durumu nedir?
+Algoritma hangi kontrolleri yapmalı?
+Beklenen sonuç nedir (kabul/red)?
+Kayıtlar (stok, sipariş) nasıl değişmeli?
+Örnek senaryolar: ilan var/stok var, ilan yok, stok yok, indirim hakkı, limit altı sipariş, ödeme başarısız, ödeme başarılı, beklenmeyen hata. Her senaryoda sistemin beklenen davranışı gösteriyorsa algoritma güvenilirdir.
+H3|E Bölümünün Genel Değerlendirmesi
+Normal akışın yanında alternatif yollar da tanımlanmıştır: ilan yoksa dur, stok yoksa başka ilan iste, ödeme başarısızsa siparişi kesme. Bu yollar sayesinde algoritma her durumda güvenilir davranır.

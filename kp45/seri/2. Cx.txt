@@ -1,0 +1,38 @@
+Kampüs Pazar — 2. Cx: İşlemlerin Sırası
+---META---
+H1|Uygulama: Kampüs Pazar — 2. Bölüm: Problemi Parçala ve Algoritma (C) Cevapları
+H2|C. İşlemlerin Sırasını Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'daki işlemlerin hangi sırayla yapılması gerektiğini ve bu sıranın nedenlerini anlıyoruz.
+H3|14. Bir işlemin diğerinden önce yapılması gerektiğine nasıl karar verebiliriz?
+Bir işlemin diğerinden önce yapılması gerekip gerekmediğini anlamak için, sonraki işlemin gerçekleştirilebilmesi adına önceki işlemin sonucuna ihtiyaç duyup duymadığını sorgulamalıyız.
+Örneğin toplam tutarı hesaplamak için ilan fiyatını ve indirim bilgisini bilmemiz gerekir. Sipariş oluşturmak için de ödemenin başarılı olduğunu bilmemiz gerekir. Bu durumda işlemler arasında bir bağımlılık bulunur: fiyat + indirim → toplam tutar → ödeme → sipariş.
+Dolayısıyla işlem sırasını belirlerken şu soruları sorabiliriz: Bu işlemi yapabilmek için hangi bilgilere ihtiyacım var? Bu bilgileri hangi işlem üretecek?
+H3|15. İlan arama, kategori/kampüs/fiyat seçimi, stok kontrolü ve sipariş oluşturma hangi sırayla yapılmalıdır?
+Sıralama şöyle olmalıdır:
+Alıcı kategori, kampüs ve fiyat aralığını seçer.
+Sistem uygun ilanları listeler.
+Alıcı bir ilan seçer.
+Sistem stok kontrolü yapar.
+Ücret hesaplanır ve ödeme alınır.
+Ödeme başarılıysa sipariş oluşturulur.
+İlan seçilmeden stok kontrolü yapılamaz; stok kontrolü yapılmadan sipariş oluşturulamaz.
+H3|16. Stok kontrolü yapılmadan önce hangi işlemler tamamlanmış olmalıdır?
+İlan seçimi tamamlanmış olmalıdır. Çünkü stok kontrolü, seçilen ilanın stok durumunu sorgular. Ayrıca ilanın yayında olup olmadığı da doğrulanmalıdır; satışa kapatılmış bir ilan stok kontrolüne bile alınmamalıdır.
+H3|17. Ödeme sonucu kesinleşmeden siparişin oluşturulması veya stok düşülmesi hangi sorunlara yol açabilir?
+Ödeme başarısız olduğu hâlde sipariş oluşturulursa veya stok düşülürse:
+Alıcı ürünü alamadığı hâlde stoğu düşmüş görünür.
+Aynı ürün başka bir alıcıya satılamaz hâle gelir.
+Sipariş kayıtları ile ödeme kayıtları tutarsız olur.
+Satıcı ve alıcı arasında anlaşmazlık çıkar.
+Bu nedenle sipariş oluşturma ve stok düşme, ödemenin başarılı olduğu doğrulandıktan sonra yapılmalıdır.
+H3|18. Bir işlemin sonucunu bilmeden sonraki işleme geçmek hangi durumlarda hataya neden olabilir?
+Şu durumlarda hataya neden olur:
+Stok kontrolü yapılmadan ücret hesabına geçilirse tükenmiş ürün için hesap yapılır.
+Ödeme sonucu bilinmeden sipariş oluşturulursa başarısız ödemede de sipariş kesilir.
+İlan bulunamadığı hâlde işleme devam edilirse anlamsız bir sipariş oluşur.
+Her işlem, kendisinden önceki işlemin sonucunu bilerek başlamalıdır.
+H3|19. Bazı işlemlerin sırası değiştirilebilir mi?
+Bazı işlemlerin sırası değişebilir: örneğin kategori seçimi ile fiyat aralığı seçimi birbirinden bağımsız olduğu için sırası değişebilir.
+Tam tersine değiştirilemeyen işlemler vardır: ödeme yapılmadan sipariş oluşturulamaz; stok kontrolü yapılmadan ödeme istenemez. Sırası değiştirilemeyen işlemler, aralarında bağımlılık bulunan işlemlerdir.
+H3|C Bölümünün Genel Değerlendirmesi
+İşlemlerin sırası, işlemler arasındaki bağımlılıklara göre belirlenir: seç → kontrol et → hesapla → öde → sipariş oluştur → stok güncelle. Bu sıralama, sistemin her adımda doğru ve tutarlı çalışmasını sağlar.

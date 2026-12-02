@@ -1,0 +1,27 @@
+Kampüs Pazar — 6. Bölüm: 3. Kısım Soru — Verileri ve Değişkenleri Keşfedelim
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 3. Kısım: Verileri ve Değişkenleri Keşfedelim
+H2|Üçüncü Kısım — Veriler ve Değişkenler: Soru Seti
+LEAD|İkinci kısımda oluşturduğumuz algoritmaya geri dönelim ve soru soralım: "Bu işlemleri gerçekleştirebilmek için sistemin hangi bilgilere ihtiyacı var?"
+H3|1. Sistemin İhtiyaç Duyduğu Bilgiler
+Kampüs Pazar'da kullanılabilecek bilgileri düşünelim: alıcı, ilan, ürün, stok, satıcı, ücret, teslimat ve ödeme ile ilgili hangi bilgiler gerekir?
+Q|Soru 1
+Kampüs Pazar'da bir satın alma işlemini gerçekleştirebilmek için sistemin ihtiyaç duyduğu temel bilgileri listeleyiniz.
+H3|2. Bilgileri Gruplandırma
+Bu bilgileri daha düzenli düşünmek için gruplara ayırabiliriz: Alıcı, İlan, Satıcı, Ücret, Stok, Ödeme. Her grup hangi bilgileri içermelidir?
+Q|Soru 2
+Kampüs Pazar'daki bilgileri (alıcı, ilan, satıcı, ücret, stok, ödeme) gruplandırarak her grubun hangi bilgileri içereceğini belirtiniz.
+H3|3. Anlamlı Değişken Adları
+Bu bilgileri bilgisayar ortamında temsil etmek için onlara anlamlı değişken adları verelim. İyi bir değişken adı neden önemlidir?
+Q|Soru 3
+Kampüs Pazar'daki temel bilgiler için anlamlı değişken adları öneriniz. "x" gibi anlamsız bir ad yerine iyi bir değişken adının neden önemli olduğunu açıklayınız.
+H3|4. Veri Türlerini Belirleme
+Şimdilik üç temel veri türü var: Metin, Sayı, Doğru/Yanlış (Boolean). Oluşturduğunuz değişkenlerin her birinin hangi veri türüne ait olduğunu belirleyiniz.
+Q|Soru 4
+Kampüs Pazar değişkenlerinin her birinin veri türünü (Metin / Sayı / Doğru-Yanlış) belirleyiniz ve örnek birer değer veriniz.
+H3|5. Algoritmayı Değişkenlerle İnceleme
+Algoritmadaki her adımın hangi değişkenlere ihtiyaç duyduğunu kontrol edelim.
+Q|Soru 5
+Kampüs Pazar algoritmasındaki her adımın (ilan ara, ilan seç, ücret hesapla, öde) hangi değişkenlere ihtiyaç duyduğunu açıklayınız.
+H3|Bu Bölümün Sonunda
+Elimizde bir algoritma, algoritmanın ihtiyaç duyduğu veriler ve bu verileri temsil eden değişkenler var. Ancak henüz (örneğin) toplam tutarın nasıl hesaplandığını incelemedik. Bir sonraki kısımda bunu yapacağız.

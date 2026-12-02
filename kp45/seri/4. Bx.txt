@@ -1,0 +1,31 @@
+Kampüs Pazar — 4. Bx: Karşılaştırmalar
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölüm: İşlemler, Karşılaştırmalar ve Kararlar (B) Cevapları
+H2|B. Karşılaştırmaları Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'da hangi değerlerin karşılaştırılacağını belirliyoruz.
+H3|6. Aranan kritere uygun ilan olup olmadığını belirlemek için hangi değerleri karşılaştırmalıyız?
+Aranan kategori, kampüs ve fiyat aralığı ile veritabanındaki ilanların bilgilerini karşılaştırırız. Örneğin bir ilan, seçilen kategoriyle eşleşiyor mu (kategori == secilenKategori), seçilen kampüste mi (kampüs == secilenKampüs) ve fiyatı aralıkta mı (minFiyat <= ilanFiyati <= maxFiyat)?
+Bu karşılaştırmalar sonucunda uygun ilan var mı (ilanMevcut) belirlenir. Karşılaştırmalar ancak veriler güncelse doğru sonuç verir.
+H3|7. Seçilen ilanın stokta olup olmadığını nasıl kontrol edebiliriz?
+Seçilen ilanın stok durumunu stokVar değişkeniyle kontrol ederiz:
+stokVar == true → ilan stokta, işleme devam.
+stokVar == false → ilan tükenmiş, başka ilan iste.
+Ayrıca stok adedi biliniyorsa stokAdedi > 0 karşılaştırması da kullanılabilir.
+H3|8. Alıcının indirim hakkı olup olmadığını nasıl değerlendirebiliriz?
+Alıcının indirim hakkını indirimHakki değişkeniyle kontrol ederiz:
+indirimHakki == true → indirim uygulanır: indirimTutari = ilanFiyati * indirimOrani.
+indirimHakki == false → indirim tutarı 0 olur.
+İndirim hakkı; öğrenci, kampüs kartı veya ilk alışveriş durumuna göre belirlenir.
+H3|9. Sipariş tutarını ücretsiz teslimat limitiyle hangi amaçla karşılaştırabiliriz?
+Siparişe teslimat ücreti eklenip eklenmeyeceğini belirlemek için karşılaştırırız:
+araToplam < ucretsizTeslimatLimiti → limitin altında, teslimatUcreti eklenir.
+araToplam >= ucretsizTeslimatLimiti → limit aşıldı/aşıldı, teslimat ücretsiz (teslimatUcreti = 0).
+Örnek: araToplam = 150, limit = 200 → 150 < 200 doğru → 25 TL eklenir. araToplam = 250 → 250 < 200 yanlış → teslimat ücretsiz.
+H3|10. Karşılaştırmanın doğru sonuç vermesi için karşılaştırılan değerler hangi özelliklere sahip olmalıdır?
+Karşılaştırılan değerler:
+Doğru ve güncel olmalıdır (stok bilgisi satış sonrası güncellenmelidir).
+Aynı türden olmalıdır (fiyatı fiyatla, stoğu stoğu sayı ile karşılaştırırsın; metinle sayı karşılaştırılmaz).
+Anlamlı bir birime sahip olmalıdır (TL'yi adetle karşılaştırmak anlamsızdır).
+Aksi hâlde karşılaştırmanın sonucu yanıltıcı olur ve sistem yanlış kararlar verir.
+H3|B Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'daki karşılaştırmalar: uygun ilan kontrolü (kategori/kampüs/fiyat), stok kontrolü (stokVar), indirim kontrolü (indirimHakki), teslimat kontrolü (araToplam < limit) ve ödeme kontrolü (odemeBasarili). Doğru sonuç için veriler güncel ve tutarlı olmalıdır.

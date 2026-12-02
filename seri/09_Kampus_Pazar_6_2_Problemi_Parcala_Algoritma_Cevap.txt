@@ -1,0 +1,46 @@
+Kampüs Pazar — 6. Bölüm: 2. Kısım Cevap — Problemi Parçala ve Algoritma
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 2. Kısım Çözüm: Problemi Parçala ve Algoritmayı Oluştur
+H2|İkinci Kısım Cevap Seti — Problemi Parçalama ve Algoritma
+LEAD|İkinci kısımda neyi çözmeye çalıştığımızı belirledik; şimdi bu genel çözüm fikrini daha küçük ve anlaşılabilir adımlara ayırıyoruz.
+H3|Soru 1 Cevabı: Problemi Küçük Parçalara Ayırmak
+Kampüs Pazar'daki satın alma işlemini şu parçalara ayırabiliriz:
+İlan aramasının yapılması (kategori, kampüs, fiyat aralığı).
+Uygun ilanın belirlenmesi (ilan bulundu mu?).
+İlanın seçilmesi ve stok kontrolünün yapılması.
+Ücretin hesaplanması (indirim ve teslimat dahil toplam tutar).
+Ödeme işleminin gerçekleştirilmesi.
+Siparişin oluşturulması ve stoğun bir azaltılması.
+İşlemin tamamlanması.
+Burada henüz bu işlemlerin nasıl yapılacağını ayrıntılı düşünmüyoruz; sadece büyük problemi daha küçük parçalara ayırıyoruz.
+H3|Soru 2 Cevabı: Temel İşlemler
+Sistemin gerçekleştirmesi gereken temel işlemler şunlardır:
+Arama kriterlerini (kategori, kampüs, fiyat aralığı) almak.
+Veritabanında uygun ilanı aramak.
+İlanın stokta olup olmadığını kontrol etmek.
+İndirim ve teslimat ücretlerini hesaplamak ve toplam tutarı belirlemek.
+Ödemeyi almak.
+Ödeme başarılıysa siparişi oluşturup stoğu güncellemek.
+Kullanıcıya bilgi vermek ve işlemi bitirmek.
+H3|Soru 3 Cevabı: İşlemlerin Sırası
+İşlemleri rastgele yapamayız; bir işlem yapılmadan önce başka bir işlemin tamamlanması gerekir. Örneğin ürün stokta olmadan ücret hesabına geçilemez, ücret hesaplanmadan ödeme istenemez, ödeme alınmadan sipariş oluşturulamaz, sipariş oluşturulmadan stok düşülemez. Genel akış sırası:
+İlan ara → Uygun ilanı belirle → İlanı seç ve stoku kontrol et → Ücreti hesapla → Öde → Siparişi oluştur ve stoğu düş → İşlemi tamamla.
+H3|Soru 4 Cevabı: Başlangıç, Bitiş ve Genel Algoritma
+Başlangıç noktası: alıcının ilan arama işlemini başlatmasıdır. Bitiş noktası: siparişin başarıyla oluşturulması ve işlemin tamamlanmasıdır. Genel algoritma:
+1. Başla.
+2. Kategori, kampüs ve fiyat aralığını al.
+3. Veritabanında uygun ilanı ara.
+4. Uygun ilanın varlığını kontrol et.
+5. İlanı seç; stokta olup olmadığını kontrol et.
+6. İndirim ve teslimat ücretlerini hesapla; toplam tutarı bul.
+7. Ödemeyi al; başarılı mı kontrol et.
+8. Ödeme başarılıysa siparişi oluştur; stoğu bir azalt.
+9. Alıcıya bilgi ver.
+10. Bitir.
+H3|Soru 5 Cevabı: Algoritmayı Değerlendirme
+Bu adımları izleyen bir sistem, genel olarak bir alıcının ilan bulup satın alma işlemini gerçekleştirebilir. Ancak henüz ayrıntılı koşullar (ilan bulunamazsa ne olacak, stok tükenmişse ne olacak, ödeme başarısız olursa ne olacak) yazılmadığı için algoritma kusursuz değildir. Bu koşullar ilerleyen kısımlarda (kararlar ve döngüler) eklenerek algoritma ayrıntılandırılacaktır.
+H3|Bu Bölümün Sonunda
+Bu aşamada:
+GERÇEK HAYAT PROBLEMİ → GENEL ÇÖZÜM FİKRİ → PROBLEMİ PARÇALAMA → İŞLEMLERİ SIRALAMA → ALGORİTMA
+noktasına geldik.
+Ancak burada yeni bir soru ortaya çıkıyor: Bu adımları gerçekleştirebilmek için sistem hangi bilgilere ihtiyaç duyuyor? İşte 3. kısımda bunu keşfedeceğiz.

@@ -1,0 +1,28 @@
+Kampüs Pazar — 1. Ex: Genel Çözüm Fikri
+---META---
+H1|Uygulama: Kampüs Pazar — 1. Bölüm: Problemi Tanı (E) Cevapları
+H2|E. Genel Çözüm Fikrimizi Oluşturalım — Cevaplar
+LEAD|Henüz kod yazmadan, Kampüs Pazar için genel çözüm fikrimizi oluşturuyoruz.
+H3|20. Bu problemi çözmek için genel olarak nasıl bir sistem tasarlayabiliriz?
+Kampüs içindeki ilanları tek bir sistemde toplayan bir ilan pano sistemi tasarlarız. Alıcı kategori, kampüs ve fiyat aralığına göre ilan arar; sistem uygun ilanı listeler. Alıcı bir ilan seçtiğinde sistem stok kontrolü yapar, indirim ve teslimat kurallarıyla toplam tutarı hesaplar, ödemeyi alır ve ödeme başarılıysa siparişi oluşturup stoğu günceller. Tüm süreç boyunca ilan ve stok kayıtları güncel tutulur.
+H3|21. Alıcının ilan aramasından siparişin tamamlanmasına kadar hangi ana aşamaları takip etmeliyiz?
+Ana aşamalar şunlardır:
+İlan arama: Kategori, kampüs ve fiyat aralığı seçilir.
+İlan listeleme: Uygun yayındaki ilanlar gösterilir.
+İlan seçme: Alıcı bir ilan seçer.
+Stok kontrolü: Seçilen ilanın stokta olduğu doğrulanır.
+Ücret hesaplama: İndirim ve teslimat dahil toplam tutar bulunur.
+Ödeme: Ödeme işlemi gerçekleştirilir.
+Sipariş oluşturma: Ödeme başarılıysa sipariş oluşturulur ve stok düşülür.
+Tamamlama: Alıcı bilgilendirilir ve işlem sonlandırılır.
+H3|22. Sistem hangi durumlarda bir işlemi kabul etmeli, hangi durumlarda reddetmelidir?
+Sistem şu durumlarda işlemi kabul etmelidir: uygun ilan bulunmuş, seçilen ilan stokta ve ödeme başarılı ise.
+Sistem şu durumlarda işlemi reddetmelidir: uygun ilan bulunamadıysa (ilanMevcut == false), seçilen ilan tükenmişse (stokVar == false) veya ödeme başarısızsa (odemeBasarili == false). Reddedilen durumlarda sipariş oluşturulmamalı ve stok düşülmemelidir.
+H3|23. İlan arama, stok kontrolü, ücret hesaplama, ödeme ve sipariş oluşturma işlemlerini nasıl bir bütün hâline getirebiliriz?
+Bu işlemleri bağımlılık sırasına göre birleştiririz:
+İlan arama → İlan listeleme → İlan seçme → Stok kontrolü → Ücret hesaplama → Ödeme → Sipariş oluşturma → Stok güncelleme
+Her adım bir öncekinin sonucunu kullanır. Örneğin stok kontrolü yapılmadan ücret hesaplanmaz; ücret hesaplanmadan ödeme istenmez; ödeme başarılı olmadan sipariş oluşturulmaz. Böylece parçalar tek bir tutarlı algoritma hâline gelir.
+H3|24. Henüz kod yazmadan, bu sistemin çalışma mantığını birkaç cümleyle nasıl açıklayabiliriz?
+Kampüs Pazar, kampüs içindeki ikinci el ilanları tek bir yerde toplar. Alıcı ilan arar, uygun ilanı seçer; sistem ilanın stokta olduğunu doğrular, indirim ve teslimat kurallarına göre toplam tutarı hesaplar, ödemeyi alır ve ödeme başarılıysa siparişi oluşturup stoğu düşer. İlan yoksa, stok tükenmişse veya ödeme başarısızsa işlem güvenle sonlandırılır ve kayıtlar tutarlı kalır.
+H3|E Bölümünün Genel Değerlendirmesi
+Bu beş bölümün cevapları bize şunları verir: problemi tanıdık, neden çözüm gerektiğini anladık, sistemin amacını ve başarılı sonucu belirledik, genel çözüm fikrimizi oluşturduk. Bir sonraki bölümde bu genel fikri ayrıntılandırıp problemi küçük parçalara ayıracağız.

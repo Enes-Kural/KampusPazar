@@ -1,0 +1,39 @@
+Kampüs Pazar — 6. Bölüm: 8. Kısım Soru — Senaryo ve Durum Analizleri
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 8. Kısım: Senaryo ve Durum Analizleri
+H2|Sekizinci Kısım — Senaryo Analizi Soru Seti (8 Senaryo)
+LEAD|Bu kısımda Kampüs Pazar ilan panosunun 8 kritik senaryodaki davranışını tek tek sorguluyoruz. Her senaryo için sistemin başlangıçtan sona izleyeceği yolu belirleyeceğiz.
+H3|Senaryo 1: Yayındaki İlan ve Satın Alma Talebi
+Aranan kategoride yayında olan bir ilan vardır ve alıcı satın alma talebinde bulunur.
+Q|Soru / Senaryo 1
+Alıcı, aradığı kategoride yayında olan bir ilanı satın almak istiyor. Sistem başlangıçtan ilan seçimine kadar nasıl bir yol izlemelidir?
+H3|Senaryo 2: Uygun İlan Bulunamaması
+Seçilen kategori ve kampüste hiçbir ilan bulunmamaktadır (ilanMevcut == false).
+Q|Soru / Senaryo 2
+Aranan kritere uygun ilan bulunamadığında sistem nasıl davranmalı ve işlemleri nasıl durdurmalıdır?
+H3|Senaryo 3: Seçilen İlanın Tükenmesi
+Alıcının seçmek istediği ilanın stoğu tükenmiştir (stokVar == false).
+Q|Soru / Senaryo 3
+Stoğu tükenmiş bir ilan seçildiğinde sistem kullanıcıyı nasıl yönlendirmeli ve döngü yapısını nasıl çalıştırmalıdır?
+H3|Senaryo 4: İndirim ve Teslimat Hesaplama
+Alıcı stokta olan bir ilan seçer; indirim hakkı (öğrenci / ilk alışveriş) vardır ve sipariş ücretsiz teslimat limitinin altındadır.
+Q|Soru / Senaryo 4
+İndirim hakkı bulunan ve limitin altında kalan bir siparişte ücret hesaplama adımları nasıl çalışmalıdır?
+H3|Senaryo 5: Ödemenin Başarısız Olması
+Cüzdan veya banka hatası nedeniyle ödeme başarısız olur (odemeBasarili == false).
+Q|Soru / Senaryo 5
+Ödeme başarısız olduğunda sistem veritabanı ve stok durumunu nasıl korumalıdır?
+H3|Senaryo 6: Ödemenin Başarılı Olması
+Ödeme başarıyla gerçekleşir (odemeBasarili == true).
+Q|Soru / Senaryo 6
+Ödeme başarılı olduğunda sistem sipariş oluşturma, stok düşme ve bilgilendirme adımlarını nasıl tamamlamalıdır?
+H3|Senaryo 7: Stok ve Satış Durumunun Güncellenmesi
+Satın alma işlemi başarıyla tamamlanmıştır.
+Q|Soru / Senaryo 7
+İşlem tamamlandıktan sonra seçilen ilanın stok ve satış durumu sistem kayıtlarında nasıl güncellenmelidir?
+H3|Senaryo 8: Beklenmeyen Hata Durumu
+Bağlantı kopması veya geçersiz girdi gibi beklenmeyen bir hata oluşur.
+Q|Soru / Senaryo 8
+Beklenmeyen bir hata oluştuğunda sistem kayıt tutarlılığını ve güvenliği nasıl sağlamalıdır?
+H3|Bu Bölümün Sonunda
+Bu 8 senaryonun cevapları, algoritmanın her durumda doğru davranışı sergilediğini kanıtlar. Son dosyada genel değerlendirme ve tasarım ilkelerini göreceğiz.

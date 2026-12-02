@@ -1,0 +1,16 @@
+Kampüs Pazar — 6.2. Soru Seti
+---META---
+H1|Uygulama: Kampüs Pazar — 6.2. Soru Seti
+H2|6.2. Değişkenleri, İşlemleri ve Kararları Birleştirelim — Soru Seti
+LEAD|Veri haritası, adım adım işlem mantığı ve karar tablosu soruları.
+
+Q|Soru 1 (Değişken, İşlem ve Karar İlişkisi)
+Sistemde değişken (veri saklama), işlem (hesaplama) ve karar (kıyaslama) kavramları arasındaki üçlü ilişki Kampüs Pazar'da ürün alma sürecinde nasıl işler?
+Q|Soru 2 (Değişken Tablosu Yapısı)
+Sistemde kullanılan ilan, stok, indirim, teslimat ve ödeme değişkenlerinin veri tipleri ve görev dağılımları nasıl olmalıdır?
+Q|Soru 3 (Adım Adım İlan Seçim Mantığı)
+Alıcının girdiği ilan numarasının doğrulanması ve While döngüsü içindeki işlem adımları sözde kodda nasıl ifade edilir?
+Q|Soru 4 (Adım Adım Ücret ve Ödeme Mantığı)
+İndirim hesabı, teslimat ücreti eklenmesi ve ödeme onayının alınması sözde kodda hangi sıralamayla yazılmalıdır?
+Q|Soru 5 (Mantıksal Karar Tablosu)
+Kontrol noktaları (ilan, stok, indirim, teslimat, ödeme), koşul ifadeleri ve sonraki algoritmik adımları içeren karar karşılaştırma tablosu nasıl oluşturulur?

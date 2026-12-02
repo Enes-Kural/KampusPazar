@@ -1,0 +1,26 @@
+Kampüs Pazar — 1. Dersin Özü
+---META---
+H1|1. Dersin Özü — Kampüs Pazar Perspektifiyle
+H2|Programlama Nedir? Önce Problemi Çöz, Sonra Kod Yaz
+LEAD|İlk dersimizde şu soru vardı: "Programlama aslında nedir?" Cevabı doğrudan kod yazarak vermedik. Önce günlük hayattan bir problem aldık ve şunu gördük:
+H3|Gerçek Hayattaki Problemden Başlayalım
+Kampüs Pazar örneğini düşünelim: "Kampüste ikinci el bisiklet satın almak istiyorum." Bu henüz bir program değildir. Önce problemin çözümünü düşünürüz:
+İlan araması başlat.
+Kategori ve kampüsü belirle.
+Uygun ilanları listele.
+Bir ilan seç.
+Stok kontrolü yap.
+Ücreti hesapla.
+Ödemeyi al.
+Siparişi oluştur.
+İşlemi bitir.
+H3|Kod Yazmak ≠ Programlama
+Burada görmek istediğimiz temel ayrım şuydu: Kod yazmak, programlama değildir. Programlama, kod yazmadan önce başlayan bir düşünme sürecidir.
+Asıl soru: "Bilgisayara ne yazacağım?" değil, "Problemi nasıl çözeceğim?"
+Sonra bu çözümün bilgisayara aktarılması için bir programlama dili kullanılır.
+H3|Programlama Dili Çözümün Kendisi Değildir
+Buradaki çok önemli düşünce: Programlama dili, çözümün kendisi değildir; çözümü bilgisayara ifade etme aracıdır. Python, Java, C, JavaScript veya PHP farklı olabilir; fakat arkasındaki problem çözme mantığı aynı kalabilir.
+Kampüs Pazar'da biz de aynı mantığı kuruyoruz: önce problemi anlıyoruz, sonra algoritmayı kuruyoruz, en son hangi dili kullanacağımızı düşünüyoruz.
+H3|Büyük Resim: Haftanın Yol Haritası
+Gerçek dünya → Problem → Çözüm → Algoritma → Veri → İşlemler → Kararlar → Programlama dili → Program → Sonuç
+Yani 1. ders aslında bize haritanın tamamını gösterdi. Kampüs Pazar serisi boyunca bu haritayı adım adım yürüyeceğiz: problemi tanıyacağız, parçalayacağız, verileri belirleyeceğiz, işlemleri, karşılaştırmaları ve kararları kuracağız ve algoritmayı senaryolarla sınayacağız.

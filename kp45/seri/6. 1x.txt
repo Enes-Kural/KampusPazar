@@ -1,0 +1,44 @@
+Kampüs Pazar — 6. 1x: Önce Sistemin Büyük Resmini Kuralım
+---META---
+H1|Uygulama: Kampüs Pazar — Önce Sistemin Büyük Resmini Kuralım
+H2|Alıcı İlan Aradığında Sistem Hangi Yolu İzleyecek?
+LEAD|Önce sistemin büyük resmini, yani bir alıcı ilan aradığında veya satın alma yaptığında sistemin hangi yolu izleyeceğini kuracağız. Amacımız yalnızca bir algoritma yazmak değil; algoritmanın neden bu şekilde düzenlendiğini de anlamak.
+H3|1. Sistemin genel akışını kuralım
+A. Önce sistemin görevini netleştirelim
+Kampüs Pazar'ın iki temel görevi var:
+İlan arama: Alıcının aradığı kriterlere uygun ilanların listelenmesi.
+Satın alma: Seçilen ilanın stok kontrolü, ücret hesabı, ödeme ve sipariş oluşturma adımlarının tamamlanması.
+Bu iki işlem farklı amaçlara sahip. Ancak başlangıçta ortak bir noktaları var: Sistem bir işlem talebi alıyor. Örneğin bir alıcı ilan arıyor; başka bir alıcı satın alma yapmak istiyor. Sistem, talebin hangi işlem olduğunu belirlemeden doğru yolu seçemez.
+B. Ortak başlangıç noktasını oluşturalım
+İlan arama ve satın alma, sistemin başında genel akışa bağlanır. Arama kriterleri (kategori, kampüs, fiyat aralığı) her iki işlem için de ortak bir başlangıçtır.
+C. İlan arama yolunu oluşturalım
+Bir alıcı ilan aradığında sistemin izleyeceği yol: Kategori, kampüs ve fiyat aralığını al → Veritabanında uygun ilanları ara → ilanMevcut kontrolü → İlan yoksa "uygun ilan yok" uyarısı ve bitir → İlan varsa listele → Alıcı bir ilan seçsin.
+Burada kontrollerin sırası bilinçlidir: önce kriterler alınır, sonra sorgu yapılır; sorgu sonucuna göre devam edilir veya durulur.
+D. Satın alma yolunu oluşturalım
+Satın alma işlemi şu sırayla ilerler: İlan seç → stok kontrolü (stokVar) → stok yoksa başka ilan iste (döngü) → stok varsa indirim kontrolü → teslimat limiti kontrolü → toplam tutar hesabı → ödeme → ödeme başarılıysa sipariş oluştur ve stoğu düş; başarısızsa siparişi kesme.
+Sıralama bilinçlidir: stok doğrulanmadan ücret hesaplanamaz; ücret hesaplanmadan ödeme istenemez; ödeme sonucu doğrulanmadan sipariş kabul edilemez.
+E. Şimdi iki yolu tek bir algoritmada birleştirelim
+Henüz programlama diline geçmiyoruz. Önce kurduğumuz akışı yalın bir sözde kodla ifade edelim.
+Kampüs Pazar — Genel Algoritma
+1. Başla.
+2. Kategori, kampüs ve fiyat aralığını al.
+3. Veritabanında uygun ilanları ara.
+4. ilanMevcut == false ise "Uygun ilan yok" uyarısı ver ve bitir.
+5. Uygun ilanları listele.
+6. Alıcı bir ilan seçsin.
+7. stokVar == false olduğu sürece:
+   a. "İlan tükenmiş, başka ilan seçiniz" uyarısını ver.
+   b. Yeni ilan seçimi al.
+   c. Yeni ilanın stok kontrolünü yap.
+8. stokVar == true olunca döngüden çık.
+9. indirimHakki == true ise indirimTutari = ilanFiyati * indirimOrani; değilse indirimTutari = 0.
+10. araToplam < ucretsizTeslimatLimiti ise teslimatUcreti = sabit ücret; değilse teslimatUcreti = 0.
+11. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+12. Ödemeyi al.
+13. odemeBasarili == false ise "Ödeme başarısız" uyarısı ver ve bitir.
+14. Siparişi oluştur.
+15. Stoğu bir azalt; ilan durumunu güncelle.
+16. Alıcıyı bilgilendir.
+17. Bitir.
+H3|2. Bu yaklaşımın bize kazandırdıkları
+Ayrı ayrı incelenen arama ve satın alma yolları tek bir algoritmada birleşti. Böylece sistem; ilan yoksa durur, stok yoksa başka ilan ister, ödeme başarısızsa siparişi kesmez. Büyük resim mimarisi, iki farklı süreci ortak bir başlangıç noktasından alıp modüler kollar halinde birleştirir.

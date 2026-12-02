@@ -1,0 +1,57 @@
+Kampüs Pazar — 1. Cx: Sistemin Amacı
+---META---
+H1|Uygulama: Kampüs Pazar — 1. Bölüm: Problemi Tanı (C) Cevapları
+H2|C. Sistemin Amacını Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar sisteminin yerine getirmesi gereken temel görevleri belirliyoruz.
+H3|10. Geliştireceğimiz sistem hangi temel görevleri yerine getirmelidir?
+Kampüs Pazar, alıcının ilan aramasından siparişin tamamlanmasına kadar geçen süreci takip etmeli ve gerekli işlemleri belirli kurallara göre gerçekleştirmelidir. Sistemin temel görevleri şunlardır:
+İlanların yayın durumunu ve stok adedini takip etmek.
+Yeni bir arama yapıldığında kategori, kampüs ve fiyat aralığına göre uygun ilanları listelemek.
+Alıcının seçtiği ilanın stokta olup olmadığını kontrol etmek.
+İndirim hakkını ve ücretsiz teslimat limitini dikkate alarak toplam tutarı hesaplamak.
+Ödeme işleminin sonucunu kaydetmek.
+Ödeme başarılıysa siparişi oluşturmak ve stok adedini bir azaltmak.
+İşlem tamamlandığında stok ve ilan durumunu güncellemek.
+Temel mantık: sistem yalnızca ilanları listeleyen bir yapı olmamalı; arama, stok kontrolü, ücret hesabı, ödeme ve siparişin birbiriyle tutarlı biçimde gerçekleşmesini sağlamalıdır.
+H3|11. Sistem ilan ararken hangi bilgileri veya koşulları kontrol etmelidir?
+Bir alıcı ilan aradığında sistem, aramanın doğru sonuç vermesini sağlamalıdır. Bunun için şu kontroller yapılabilir:
+Alıcı hangi kategoriyi seçti?
+Hangi kampüste arama yapılıyor?
+Hangi fiyat aralığı belirlendi?
+Bu kriterlere uygun yayında bir ilan var mı?
+Örneğin seçilen kategoride yayında ilan yoksa sistem "uygun ilan yok" uyarısı vermeli ve işlemi sonlandırmalıdır. Temel mantık: bir işlemi gerçekleştirmeden önce, o işlemin yapılmasına izin veren koşulların sağlanıp sağlanmadığını kontrol etmeliyiz.
+H3|12. Sistem satın alma işleminde hangi adımları gerçekleştirmelidir?
+Alıcı bir ilanı satın almak istediğinde sistem şu adımları gerçekleştirmelidir:
+Alıcının seçtiği ilanı belirler.
+İlanın stokta olduğunu doğrular (stokVar == true).
+İndirim hakkını kontrol eder ve indirim tutarını hesaplar.
+Ücretsiz teslimat limitini kontrol eder ve teslimat ücretini belirler.
+Toplam tutarı hesaplar.
+Ödeme işlemini başlatır ve sonucunu doğrular.
+Ödeme başarılıysa siparişi oluşturur ve stoğu bir azaltır.
+Ödeme başarısızsa siparişi oluşturmaz; stok ve ilan kayıtları değişmez.
+Temel mantık: satın alma işlemi; stok kontrolü, ücret hesabı, ödeme ve sipariş adımlarının birbiriyle bağlantılı olduğu bir süreçtir.
+H3|13. Sistem toplam tutarı belirlerken nelere dikkat etmelidir?
+Sistem toplam tutar için en azından ilan fiyatını, indirim oranını ve teslimat kuralını bilmelidir. Hesaplamada şu unsurlar dikkate alınır:
+İlanın baz fiyatı.
+Alıcının indirim hakkı (öğrenci, kampüs kartı, ilk alışveriş).
+İndirim tutarı: ilanFiyati * indirimOrani.
+Ücretsiz teslimat limiti: sipariş limitin altındaysa teslimat ücreti eklenir.
+Toplam tutar: ilanFiyati - indirimTutari + teslimatUcreti.
+Örneğin 400 TL'lik ilan, %10 indirim ve 25 TL teslimat ücreti varsa toplam tutar 400 - 40 + 25 = 385 TL olur. Temel mantık: doğru hesaplama yapabilmek için yalnızca verilerin değil, bu verilere uygulanacak kuralların da açık olması gerekir.
+H3|14. Sistemin doğru çalıştığını söyleyebilmemiz için hangi özelliklere sahip olması gerekir?
+Sistemin doğru çalışması için şu özelliklere sahip olması gerekir:
+İlan ve stok bilgisini doğru takip etmelidir.
+Aynı ilanın iki kez satılmasını engellemelidir.
+Satış ve sipariş kayıtlarını tutarlı biçimde saklamalıdır.
+Ücret tarifesini (indirim, teslimat) doğru uygulamalıdır.
+Ödeme durumunu doğru kaydetmelidir.
+Başarısız işlemlerde sistemin durumunu tutarlı tutmalıdır.
+Satış tamamlandığında stoğu güncellemeli ve ilan durumunu düzeltmelidir.
+Hatalı, eksik veya bulunamayan kayıtlar karşısında uygun uyarılar vermelidir.
+Örneğin ödeme başarısız olduğu hâlde sistem siparişi oluşturmamalı; satış tamamlanmadığı hâlde ilan satıldı olarak gösterilmemelidir. Temel mantık: sistemin başarısı yalnızca doğru sonuçlar üretmesine değil, işlem boyunca bilgilerin birbiriyle tutarlı kalmasına da bağlıdır.
+H3|C Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'ın amacı, alıcının ilan aramasından siparişin tamamlanmasına kadar geçen süreci doğru ve düzenli biçimde yönetmektir. Sistemin üç temel sorumluluğu vardır:
+Durumu takip etmek: İlanlar, stoklar, satışlar ve siparişler hakkında güncel bilgi tutmak.
+Kuralları uygulamak: İlan aramayı, stok kontrolünü, ücret hesaplamayı ve teslimat kuralını doğru uygulamak.
+İşlemleri tutarlı tamamlamak: Ödeme, sipariş ve stok işlemlerini birbirine uygun biçimde sonuçlandırmak.

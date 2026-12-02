@@ -1,0 +1,65 @@
+Kampüs Pazar — 4. Ders: İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Ders: İşlemler, Karşılaştırmalar ve Kararlar
+H2|Veriler Üzerinde İşlem Yapmak, Karşılaştırmak ve Karar Vermek
+LEAD|Dördüncü derste Kampüs Pazar'daki veriler üzerinde işlem yapmayı, değerleri karşılaştırmayı ve sonuçlara göre karar vermeyi öğreniyoruz.
+H3|1. Veriler Elde, Şimdi Ne Yapacağız?
+Kampüs Pazar'da elimizde şu veriler olsun:
+ilanFiyati = 400
+indirimOrani = 0.10
+araToplam = 150
+ucretsizTeslimatLimiti = 200
+Artık bu veriler üzerinde işlem yapabiliriz:
+indirimTutari = ilanFiyati * indirimOrani → 400 * 0.10 = 40
+indirimliFiyat = ilanFiyati - indirimTutari → 400 - 40 = 360
+Burada yaptığımız şey bir aritmetik işlemdir. Toplama, çıkarma, çarpma ve bölme, bilgisayar programlarının temel yapı taşlarıdır.
+Fakat asıl önemli soru henüz cevaplanmadı: ara toplam ücretsiz teslimat limitinin altında mı?
+H3|2. Bir Değeri Başka Bir Değerle Karşılaştırmak
+Kampüs Pazar'ın şu sorulara cevap vermesi gerekir:
+İlan stokta mı? → stokVar == true
+İndirim hakkı var mı? → indirimHakki == true
+Ara toplam ücretsiz teslimat limitinin altında mı? → araToplam < ucretsizTeslimatLimiti
+Ödeme başarılı mı? → odemeBasarili == true
+Örneğin:
+150 < 200
+Bu karşılaştırmanın sonucu DOĞRU'dur (true). Yani teslimat ücreti uygulanacaktır.
+Ama:
+250 < 200
+olursa sonuç YANLIŞ'tır (false). Yani limit aşıldığı için teslimat ücretsizdir.
+Burada bilgisayar artık yalnızca sayı hesaplamıyor; iki bilgiyi karşılaştırıyor ve sonucu kullanıyor.
+H3|3. Karşılaştırma İşlemleri
+İki değeri farklı şekillerde karşılaştırabiliriz:
+> → büyük mü?
+< → küçük mü?
+>= → büyük veya eşit mi?
+<= → küçük veya eşit mi?
+== → eşit mi?
+!= → eşit değil mi?
+Kampüs Pazar'da örnekler:
+stokVar == true → "ürün stokta mı?"
+araToplam < ucretsizTeslimatLimiti → "sipariş ücretsiz teslimat sınırının altında mı?"
+odemeBasarili == true → "ödeme başarılı mı?"
+H3|4. Karar Noktası
+Şimdi bütün parçaları bir araya getirelim. Kampüs Pazar'da:
+ilanFiyati = 400, araToplam = 150, ucretsizTeslimatLimiti = 200 olsun.
+Önce karşılaştırıyoruz: 150 < 200 → Sonuç DOĞRU.
+O hâlde: teslimatUcreti = 25 TL eklenir.
+Eğer araToplam = 250 olsaydı: 250 < 200 → Sonuç YANLIŞ.
+O hâlde: teslimatUcreti = 0 (ücretsiz teslimat).
+Algoritmada bir dallanma meydana geliyor: cevap doğruysa bir yol, yanlışsa başka bir yol izliyoruz.
+H3|5. Kampüs Pazar Algoritmasında Karar Noktaları
+Kampüs Pazar'da karar noktaları şunlardır:
+İlan bulundu mu? → bulunamadıysa "Uygun ilan yok" mesajı göster ve dur.
+Seçilen ilan stokta mı? → değilse "İlan tükenmiş" uyarısı ver ve başka ilan iste.
+İndirim hakkı var mı? → varsa indirimi uygula.
+Ara toplam limitin altında mı? → ise teslimat ücreti ekle.
+Ödeme başarılı mı? → değilse siparişi kesme, stoğu düşme.
+Bu örneklerden görüyoruz ki algorithma artık dümdüz ilerlemiyor; bazı noktalarda "eğer böyleyse ne yapacağız" sorusunu sormamız gerekiyor.
+H3|6. Dört Dersin Sonunda Nereye Geldik?
+İlk derste problemi tanıdık.
+İkinci derste problemi parçaladık ve algoritmayı kurduk.
+Üçüncü derste verileri ve değişkenleri belirledik.
+Dördüncü derste ise veriler üzerinde işlem yapmayı, karşılaştırmayı ve karar vermeyi öğrendik.
+Yol haritamız artık şöyle:
+PROBLEM → PARÇALA → VERİLERİ BELİRLE → DEĞİŞKENLER → İŞLEM → KARŞILAŞTIR → DOĞRU/YANLIŞ → KARAR → ALGORİTMA → PROGRAM
+Bir sonraki adımda, tekrar gerektiren durumları döngülerle çözmeyi ve algoritmayı ayrıntılandırmayı öğreneceğiz.

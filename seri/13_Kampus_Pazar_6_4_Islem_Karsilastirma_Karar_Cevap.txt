@@ -1,0 +1,51 @@
+Kampüs Pazar — 6. Bölüm: 4. Kısım Cevap — İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 4. Kısım Çözüm: İşlemleri, Karşılaştırmaları ve Kararları Belirleyelim
+H2|Dördüncü Kısım Cevap Seti — İşlemler, Karşılaştırmalar ve Kararlar
+LEAD|Sistemin verilerle ne yapacağını belirliyoruz: hangi işlemler yapılacak, hangi durumlar karşılaştırılacak, sonuçlara göre nasıl karar verilecek.
+H3|Soru 1 Cevabı: Matematiksel İşlemler
+Kampüs Pazar'da yapılması gereken temel hesaplamalar:
+İndirim tutarı hesabı: indirimTutari = ilanFiyati * indirimOrani (çarpma).
+İndirimli ilan fiyatı: ilanFiyati - indirimTutari (çıkarma).
+Ücretsiz teslimat farkı: ucretsizTeslimatLimiti - araToplam (çıkarma).
+Toplam tutar hesabı: toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti (çıkarma ve toplama).
+Örnek: 400 TL ilan, %10 indirim → indirimTutari = 400 * 0.10 = 40 TL. İndirimli fiyat 400 - 40 = 360 TL. Ara toplam 150 TL limitin altındaysa teslimatUcreti = 25 TL eklenir; toplamTutar = 400 - 40 + 25 = 385 TL.
+H3|Soru 2 Cevabı: Karşılaştırmalar
+Sistemin yapması gereken karşılaştırmalar:
+ilanMevcut == true → uygun ilan var mı?
+stokVar == true → seçilen ilan stokta mı?
+indirimHakki == true → alıcının indirim hakkı var mı?
+araToplam < ucretsizTeslimatLimiti → sipariş ücretsiz teslimat limitinin altında mı?
+odemeBasarili == true → ödeme başarılı mı?
+H3|Soru 3 Cevabı: Karşılaştırmaların Sonuçları
+ilanMevcut: Doğru → ilan mevcut, işleme devam; Yanlış → uygun ilan yok, işlem durur.
+stokVar: Doğru → ilan stokta, seçime devam; Yanlış → ilan tükenmiş, başka ilan seçilir.
+indirimHakki: Doğru → indirim uygulanır; Yanlış → indirim tutarı 0 olur.
+araToplam < ucretsizTeslimatLimiti: Doğru → teslimat ücreti eklenir; Yanlış → teslimat ücretsiz, ücret 0.
+odemeBasarili: Doğru → sipariş oluşturulur, stok düşülür; Yanlış → sipariş oluşturulmaz, stok düşülmez.
+H3|Soru 4 Cevabı: Karar Noktaları
+Karar noktaları ve davranışlar:
+1. İlan var mı? → Evet: ilan seçimine geç. Hayır: "Uygun ilan yok" uyarısı, işlemi sonlandır.
+2. Stokta mı? → Evet: ücret hesabına geç. Hayır: uyarı ver, stokta olan ilan seçilene kadar tekrar iste.
+3. İndirim hakkı var mı? → Evet: indirimi hesapla. Hayır: indirim tutarı 0.
+4. Ara toplam limitin altında mı? → Evet: teslimat ücreti ekle. Hayır: teslimat ücretsiz.
+5. Ödeme başarılı mı? → Evet: siparişi oluştur, stoğu düş. Hayır: siparişi kesme, stoğu düşme, hatayı bildir.
+H3|Soru 5 Cevabı: Başarılı ve Başarısız Durumlar
+Siparişin oluşturulabilmesi için şu şartlar sağlanmalıdır: uygun ilan bulunmuş (ilanMevcut == true), seçilen ilan stokta (stokVar == true) ve ödeme başarılı (odemeBasarili == true) olmalıdır.
+Sipariş oluşturulmamalıdır: uygun ilan yoksa (ilanMevcut == false), ilan tükenmişse (stokVar == false) veya ödeme başarısızsa (odemeBasarili == false). Bu durumlarda stok kaydı değiştirilmemeli ve sipariş kaydı açılmamalıdır.
+H3|Soru 6 Cevabı: Algoritmayı Yeniden Düzenleme
+Ayrıntılı algoritma:
+1. Başla.
+2. Kategori, kampüs ve fiyat aralığını al.
+3. Veritabanında ilan ara.
+4. ilanMevcut == false ise: "Uygun ilan yok" uyarısı ver ve bitir.
+5. İlanı seç.
+6. stokVar == false ise: "İlan tükenmiş" uyarısı ver ve yeni ilan seçimi al; stokVar true olana kadar tekrarla.
+7. indirimHakki == true ise: indirimTutari = ilanFiyati * indirimOrani; değilse indirimTutari = 0.
+8. araToplam < ucretsizTeslimatLimiti ise: teslimatUcreti = sabit ücret; değilse teslimatUcreti = 0.
+9. toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+10. Ödemeyi al.
+11. odemeBasarili == true ise: siparişi oluştur, stoğu bir azalt, bilgi ver; değilse hatayı bildir ve bitir.
+12. Bitir.
+H3|Bu Bölümün Sonunda
+Artık elimizde VERİLER → İŞLEMLER → KARŞILAŞTIRMALAR → DOĞRU/YANLIŞ → KARARLAR → SONUÇ zinciriyle çalışan ayrıntılı bir sistem modeli var. Bir sonraki kısımda algoritmayı farklı senaryolarla sınayacağız.

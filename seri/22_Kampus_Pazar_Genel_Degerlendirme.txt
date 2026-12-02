@@ -1,0 +1,25 @@
+Kampüs Pazar — Genel Değerlendirme ve Tasarım İlkeleri
+---META---
+H1|Uygulama: Kampüs Pazar — Genel Değerlendirme ve Tasarım İlkeleri
+H2|Tüm Serinin Sonucu: Sistemden Kazandığımız Üç Temel Tasarım İlkesi
+LEAD|Kampüs Pazar serisinin son dosyası: tüm bölümlerden çıkan üç tasarım ilkesi ve projenin genel değerlendirmesi.
+H3|1. Tasarım İlkesi: Mutsuz Yolları (Hata Durumlarını) Tasarla
+En önemli ilke, sistemin yalnızca başarılı akışı değil, başarısız durumları da doğru ele almasıdır: ilan bulunamazsa, stok tükenmişse, ödeme başarısızsa veya beklenmeyen bir hata oluşursa. Her mutsuz yolda sistem ya uyarı verip güvenle durmalı ya da döngüyle kullanıcıyı doğru seçime yönlendirmelidir. Başarısız ödemede sipariş ve stok korunmalıdır.
+H3|2. Tasarım İlkesi: Veritabanı Kuralları Önceliklidir
+Sistemin davranışı, veritabanındaki gerçek değişimlerle doğrulanmalıdır. Ekranda "Başarılı" yazması yetmez. Stok yalnızca ödeme başarılıysa düşülmeli, sipariş yalnızca başarılı ödemeden sonra oluşturulmalı, iptal/iade durumunda stok geri yüklenmelidir. Her testte "veritabanı gerçekten değişti mi?" sorusu sorulmalıdır.
+H3|3. Tasarım İlkesi: Tutarlılık
+Sistem her senaryoda, aynı koşulda aynı sonucu üretmelidir. Karar yapıları, döngüler ve sonlandırma kuralları açıkça tanımlanmıştır; bu sayede sistemin davranışı tahmin edilebilir ve güvenilirdir. Tutarlılık, alıcının ve satıcının sisteme olan güvenini sağlar.
+H3|4. Kampüs Pazar Yolculuğumuzun Özeti
+Seri boyunca şu adımları izledik:
+1. Problemi tanıdık: kampüs içi ikinci el alışverişin dağınık ve güvensiz yapısı.
+2. Problemi parçaladık: ilan ara, seç, ücret hesapla, öde, sipariş oluştur.
+3. Verileri ve değişkenleri belirledik: ilanNo, stokVar, ilanFiyati, indirimOrani, toplamTutar, odemeBasarili vb.
+4. İşlemleri, karşılaştırmaları ve kararları belirledik: indirim ve teslimat hesapları, ilan/stok/ödeme kontrolleri.
+5. Döngülerle algoritmayı geliştirdik: tükenmiş ilan seçimi döngüsü.
+6. Algoritmayı 8 senaryoyla sınadık ve doğrulama matrisini oluşturduk.
+H3|5. Gerçek Dünyadan Bilgisayar Modeline
+Kampüs Pazar projesi, dört dersin büyük fikrini özetler: gerçek dünyadaki bir problemi, bilgisayarın anlayabileceği bir modele dönüştürebiliriz. Hiçbir programlama dili kullanmadan problemi tanıdık, parçaladık, verileri belirledik, işlemleri yaptık, karşılaştırdık, karar verdik, döngüler kurduk, algoritmayı oluşturduk ve senaryolarla doğruladık.
+LEAD|PROBLEM → PARÇALA → VERİLER → DEĞİŞKENLER → İŞLEM → KARŞILAŞTIR → DOĞRU/YANLIŞ → KARAR → DÖNGÜ → ALGORİTMA → TEST → PROGRAM
+H3|6. Sırada Ne Var?
+Artık elimizde gerçek hayattaki bir problemi bilgisayarın uygulayabileceği mantıksal bir sisteme dönüştüren eksiksiz bir model var. Bir sonraki adım, bu algoritmayı bir programlama dilinde (örneğin Python, JavaScript veya PHP) ifade etmektir. Ancak diller değişse de problem çözme mantığımız aynı kalacaktır.
+LEAD|Bu seri tamamlandı. Kampüs Pazar için 22 dosyanın tamamı sırayla okunduğunda, bir problemi algoritmik düşünceyle çözmenin tüm aşamalarını adım adım görmüş olacaksınız.

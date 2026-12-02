@@ -1,0 +1,36 @@
+Kampüs Pazar — 3. Ders Özeti: Veri ve Değişkenler
+---META---
+H1|3. Ders — Veri Nedir? Değişkenler Neden Gereklidir? (Kampüs Pazar Perspektifiyle)
+H2|Gerçek Dünyadaki Bilgileri Bilgisayarın Kullanabileceği Verilere Dönüştürmek
+LEAD|İlk derste programlamaya genel olarak baktık; ikinci derste problemi parçalamayı ve algoritmayı gördük. Şimdi algoritmamızın içine biraz daha yakından bakıyoruz: gerçek dünyadaki bilgileri bilgisayar nasıl kullanacak?
+H3|1. Gerçek dünyada bilgi var
+Kampüs Pazar'da bir alışverişi düşünelim. İşlemi gerçekleştirebilmek için bazı bilgilere ihtiyacımız var:
+Alıcı bilgisi
+Kategori ve kampüs
+Fiyat aralığı
+İlan numarası ve başlığı
+İlan fiyatı
+Stok durumu
+İndirim hakkı
+Ödeme bilgisi
+Bunların hepsi gerçek dünyadaki bilgilerdir. Örneğin "bisikletin fiyatı 850 TL" bilgisi bizim için açıktır. Bilgisayar açısından ise bu bilgi, üzerinde işlem yapılabilecek bir veri hâline gelmelidir.
+H3|2. Veri ve bilgi arasındaki fark
+Gerçek dünyadaki bilgi (bisiklet 850 TL) ile bilgisayarın kullanabileceği veri (ilanFiyati = 850) farklı şeylerdir. Bilgiyi bilgisayara tanıtmak için ona bir isim ve tür veririz. İşte bu noktada değişken kavramı ortaya çıkar.
+H3|3. Değişken nedir?
+Değişken, bir bilgiyi saklamak için kullandığımız isimli bir kaptır. Örneğin:
+ilanFiyati = 850 → "ilanFiyati" değişkeni 850 değerini saklar.
+stokVar = true → "stokVar" değişkeni "stokta var" bilgisini saklar.
+toplamTutar = 385 → "toplamTutar" değişkeni hesap sonucunu saklar.
+Değişkenin değeri zaman içinde değişebilir: satış yapıldıkça stokAdedi azalır.
+H3|4. Değişken neden gereklidir?
+Değişken olmadan bilgisayar bilgiyi tutamaz ve işleyemez. Algoritmadaki her adım bir değişken kullanır: stok controlü stokVar'ı, ücret hesabı ilanFiyati/indirimOrani/toplamTutar'ı, ödeme kontrolü odemeBasarili'yi kullanır.
+İyi değişken adları (ilanFiyati, stokVar, odemeBasarili) programı okunur ve anlaşılır yapar.
+H3|5. Veri türleri
+Kampüs Pazar'da üç temel veri türü kullanırız:
+Metin: aliciAdi = "Ahmet", kategori = "Spor", ilanBasligi = "Bisiklet".
+Sayı: ilanFiyati = 850, stokAdedi = 3, toplamTutar = 385.
+Doğru/Yanlış: stokVar = true, indirimHakki = false, odemeBasarili = true.
+H3|6. Tek değişken ile çok sayıda kayıt
+Tek bir değişken tek bir değer saklar. Kampüs Pazar'da yüzlerce ilan vardır; bu yüzden liste, tablo ve veritabanı gibi yapılara ihtiyaç duyarız. Örneğin ilanlar tablosunda her satır bir ilandır. Tekil değişkenler tekil bilgileri, veri yapıları ise çok sayıda kaydı yönetir.
+H3|7. Bu dersin Kampüs Pazar için anlamı
+Üçüncü derste öğrendiklerimizle Kampüs Pazar'ın hangi bilgilere ihtiyaç duyduğunu ve bu bilgileri hangi değişkenlerle temsil edeceğimizi belirliyoruz. 4. derste bu değişkenler üzerinde işlem yapmayı, karşılaştırmayı ve karar vermeyi öğreneceğiz.

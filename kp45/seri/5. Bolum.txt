@@ -1,0 +1,30 @@
+Kampüs Pazar — 5. Bölüm: Son Olarak (Senaryo Analizi)
+---META---
+H1|Uygulama: Kampüs Pazar — 5. Bölüm: Son Olarak
+H2|Verileri, İşlemleri, Karşılaştırmaları ve Kararları Kullanarak Senaryoları Çözelim
+LEAD|Amaç: Önceki bölümlerde belirlediğimiz verileri, matematiksel işlemleri, karşılaştırmaları ve kararları kullanarak Kampüs Pazar'ın farklı durumlarda nasıl davranması gerektiğini açıklayabilmek.
+H3|1. Yayındaki ilan vardır ve alıcı satın alma talebinde bulunur
+Sistem öncelikle kategori, kampüs ve fiyat aralığını alır ve veritabanında uygun ilanı arar (ilanMevcut == true). Ardından alıcı bir ilan seçer; ilanın stokta olduğu doğrulanır (stokVar == true). İndirim hakkı ve teslimat limiti kontrol edilerek toplam tutar hesaplanır. Ödeme alınır; başarılıysa sipariş oluşturulur, stok bir azaltılır ve alıcı bilgilendirilir. İşlem başarıyla tamamlanır.
+H3|2. Uygun ilan bulunamaz (ilanMevcut == false)
+Sistem, aranan kriterlere uygun ilan bulamadığında stok kontrolü, ücret hesabı, ödeme ve sipariş adımlarını çalıştırmamalıdır. "Aradığınız kritere uygun ilan bulunamamıştır" uyarısı gösterilir ve işlem güvenle sonlandırılır. Hiçbir sipariş veya stok kaydı açılmaz; kapasite ve kaynaklar boşa kullanılmaz.
+H3|3. Seçilen ilanın stoğu tükenmiştir (stokVar == false)
+Sistem seçilen ilanın tükendiğini tespit eder ve "Seçtiğiniz ilan tükenmiştir, lütfen başka bir ilan seçiniz" uyarısını verir. While stokVar == false döngüsü çalışır; alıcı stokta olan bir ilan seçene kadar yeni ilan numarası alınır. stokVar == true olunca döngüden çıkılır ve işlem devam eder. Bu süreçte stok düşülmez.
+H3|4. Stokta olan ilan seçilir; indirim hakkı vardır; sipariş limitin altındadır
+Alıcının indirim hakkı doğrulanır (indirimHakki == true) ve indirimTutari = ilanFiyati * indirimOrani hesaplanır (örnek: 400 * 0.10 = 40 TL). Sipariş ücretsiz teslimat limitinin altında kaldığı için (150 < 200) teslimatUcreti sabit ücret (25 TL) olarak eklenir. Nihai tutar: toplamTutar = 400 - 40 + 25 = 385 TL olarak ekrana basılır.
+H3|5. Ödeme başarısız olur (odemeBasarili == false)
+Sistem ödeme onayını alamaz. Sipariş oluşturulmaz, stok düşürülmez ve ilan durumu değiştirilmez. Ödeme durumu kaydedilir, kullanıcıya "Ödeme başarısız" mesajı gösterilir. Yeniden ödeme denemesi yapılabilir; ancak ödeme başarılı olmadan sipariş kesilmez. Ürün başka bir alıcıya satılabilir durumda kalır.
+H3|6. Ödeme başarılı olur (odemeBasarili == true)
+Sistem ödeme sonucunun başarılı olduğunu doğrular ve ödeme kaydını günceller. Ardından siparişi oluşturur, veritabanında stok adedini bir azaltır ve ilanın durumunu günceller (stok 0 ise "satıldı" olarak işaretlenir). Alıcıya ve satıcıya bilgilendirme gönderilir. İşlem sonunda kullanıcıya siparişin tamamlandığı bildirilir.
+H3|7. Beklenmeyen bir hata oluşur
+Bağlantı kopması, geçersiz ilan numarası veya eksik bilgi durumunda sistem işlemi başarılı olarak işaretlememelidir. Sipariş oluşturulmaz ve stok düşülmez. Hatalı işlem loglanır, kayıt tutarlılığı korunur ve kullanıcıya anlaşılır bir hata mesajı gösterilir. Kritik adımlarda (ödeme öncesi/sonrası) kontrol noktaları tutulur.
+H3|8. Satış tamamlandıktan sonra ilan durumu güncellenir
+Bir satış başarıyla tamamlandığında ilanın stok adedi bir azaltılır. Stok adedi sıfırlanan ilan "satıldı" olarak işaretlenir ve satışa kapatılır. Yeni sipariş kaydı oluşturulur, ödeme kaydı güncellenir. İptal/iade durumunda stok geri yüklenir (stok +1) ve ilan yeniden yayına alınır.
+H3|Genel Değerlendirme
+Bu sekiz durum, Kampüs Pazar'ın hem normal çalışmasını hem de karşılaşabileceği önemli alternatif durumları kapsar. Her durumda şu soruları sorabiliriz:
+Hangi bilgiler kullanılmalıdır?
+Hangi hesaplamalar yapılmalıdır?
+Hangi karşılaştırmalar gerçekleştirilmelidir?
+Hangi koşul hangi kararı doğurmalıdır?
+Karardan sonra hangi kayıtlar oluşturulmalı veya güncellenmelidir?
+İşlem tamamlanamazsa sistem hangi bilgileri korumalı ve kullanıcıya ne bildirmelidir?
+Bu soruların cevapları tutarlıysa sistemin algoritmasını kurmak için gerekli temel mantığı büyük ölçüde hazırlamışız demektir.

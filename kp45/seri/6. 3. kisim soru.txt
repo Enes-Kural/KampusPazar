@@ -1,0 +1,19 @@
+Kampüs Pazar — 6. Bölüm: 3. Kısım Soru — Verileri ve Değişkenleri Keşfedelim
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 3. Kısım: Verileri ve Değişkenleri Keşfedelim (Soru Seti)
+H2|3. Bölüm — Verileri ve Değişkenleri Keşfedelim: Sorular
+LEAD|İkinci kısımda oluşturduğumuz algoritmaya tekrar bakalım ve kendimize şu soruyu soralım: "Bu işlemleri gerçekleştirebilmek için sistemin hangi bilgilere ihtiyacı var?"
+H3|1. Sistemin İhtiyaç Duyduğu Bilgileri Belirleyelim
+Q|Öncelikle sistemde kullanılabilecek bilgileri düşünelim. Alıcının kim olduğunu, hangi ilanı aradığını, hangi ürünü seçtiğini, ücreti, stok durumunu ve ödemeyi bilmemiz gerekir. Kampüs Pazar'ın ihtiyaç duyduğu temel bilgileri listeleyelim.
+H3|2. Bu Bilgileri Gruplandıralım
+Q|Bilgileri daha düzenli düşünmek için gruplandırabiliriz: Alıcı, İlan, Satıcı, Ücret, Stok, Ödeme. Her grup hangi bilgileri içermelidir?
+H3|3. Her Bilgi İçin Anlamlı Bir Değişken Oluşturalım
+Q|Bu bilgileri bilgisayar ortamında temsil edebilmek için onlara isim verelim. Her bilgi için hangi değişken adını kullanabiliriz? Değişken isimlerinin anlamlı olması neden önemlidir?
+H3|4. Değişkenlerin Taşıdığı Bilgi Türünü Belirleyelim
+Q|Şimdilik üç temel veri türü kullanıyoruz: Metin, Sayı ve Doğru/Yanlış. Oluşturduğunuz değişkenlerin her biri hangi türe aittir? Örnek değerler veriniz.
+H3|5. Algoritmamızı Tekrar İnceleyelim
+Q|Algoritmadaki her adım için gerekli bilgileri kontrol edelim: İlan arama, ilan seçme, stok kontrolü, ücret hesaplama, ödeme ve sipariş oluşturma adımları hangi değişkenlere ihtiyaç duyar?
+H3|6. Son Kontrol
+Q|Algoritmayı düşündükçe veri listemizi geliştirebilir miyiz? İlk seferde kusursuz bir veri listesi oluşturmak zorunda değiliz; eksik gördüğümüz veri var mı?
+H3|Bu Bölümün Sonunda
+Elimizde: problemi çözmek için bir algoritma, algoritmanın ihtiyaç duyduğu veriler ve bu verileri temsil eden değişkenler var. Henüz tamamını çözmedik: örneğin toplamTutar nasıl hesaplanıyor? Bunu bir sonraki kısımda inceleyeceğiz.

@@ -1,0 +1,42 @@
+Kampüs Pazar — 3. Cx: Değişken Adları
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Bölüm: Veriyi ve Değişkenleri Keşfedelim (C) Cevapları
+H2|C. Değişken Adlarını Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'daki verileri algoritma içinde temsil etmek için değişken adları seçiyoruz.
+H3|9. Belirlediğimiz her veri için hangi değişken adlarını kullanabiliriz?
+Kampüs Pazar'da şu değişken adlarını kullanabiliriz:
+Bilgi → Değişken adı
+Alıcı adı → aliciAdi
+Alıcı numarası → aliciNo
+Kategori → kategori
+Kampüs → kampüs
+Fiyat aralığı → minFiyat, maxFiyat
+İlan numarası → ilanNo
+İlan başlığı → ilanBasligi
+İlan fiyatı → ilanFiyati
+Stok adedi → stokAdedi
+Stok durumu → stokVar
+İlan yayın durumu → ilanYayinda
+İndirim hakkı → indirimHakki
+İndirim oranı → indirimOrani
+İndirim tutarı → indirimTutari
+Ücretsiz teslimat limiti → ucretsizTeslimatLimiti
+Teslimat ücreti → teslimatUcreti
+Toplam tutar → toplamTutar
+Ödeme durumu → odemeBasarili
+Sipariş numarası → siparisNo
+H3|10. Sık kullanılan değişken adları hangi bilgileri ifade eder?
+ilanNo: İşlem yapılan ilanı tanımlar.
+stokVar: İlanın stokta olup olmadığını belirtir (true/false).
+ilanFiyati: İlanın baz fiyatını gösterir.
+indirimTutari: Uygulanan indirimin tutarını gösterir.
+testilmatUcreti: Siparişe eklenecek teslimat ücretini gösterir.
+toplamTutar: Alıcının ödeyeceği nihai tutarı gösterir.
+odemeBasarili: Ödemenin başarılı olup olmadığını belirtir.
+H3|11. Değişken adlarının açık, anlaşılır ve tutarlı olması neden önemlidir?
+İyi değişken adları, programı okuyan herkesin bilginin ne anlama geldiğini anlamasını sağlar. Örneğin x = 850 ifadesinin neyi temsil ettiği belli değildir; ilanFiyati = 850 ifadesi ise açıktır. Tutarlı adlandırma (hep aynı dil ve büyük/küçük harf kuralı) kodun okunmasını ve bakımını kolaylaştırır.
+H3|12. Birden fazla ilana ait bilgileri saklamak için tek bir değişken yeterli midir?
+Hayır. Tek bir değişken tek bir değeri saklar. Örneğin ilanFiyati tek bir ilanın fiyatını tutabilir; yüzlerce ilanın fiyatını tek bir değişkende saklayamayız.
+Birden fazla kaydı saklamak için liste, tablo veya veritabanı gibi veri yapıları gerekir. Örneğin ilanlar listesi, her ilanın bütün bilgilerini satır olarak tutar. Tek değişken ile çok sayıda kaydı saklama arasındaki farkı anlamak önemlidir.
+H3|C Bölümünün Genel Değerlendirmesi
+Kampüs Pazar için anlamlı değişken adları belirledik: ilanNo, stokVar, ilanFiyati, indirimTutari, teslimatUcreti, toplamTutar, odemeBasarili vb. İyi ve tutarlı adlandırma; okunabilirliği, anlaşılırlığı ve bakımı kolaylaştırır. Çok sayıda kayıt için liste/tablo/veritabanı yapılarına ihtiyaç vardır.

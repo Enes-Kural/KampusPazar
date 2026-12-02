@@ -1,0 +1,34 @@
+Kampüs Pazar — 2. Ders Özeti: Algoritmik Düşünme
+---META---
+H1|2. Ders — Algoritmik Düşünme (Kampüs Pazar Perspektifiyle)
+H2|Bir Problemi Nasıl Sistematik Olarak Çözeriz?
+LEAD|İlk derste programlamanın yalnızca kod yazmak olmadığını gördük. Şimdi şu soruyu soruyoruz: Bir problemi nasıl sistematik olarak çözeriz? İşte burada algoritmik düşünme kavramıyla karşılaşıyoruz.
+H3|1. Problemi doğrudan çözmek yerine parçalayalım
+Kampüs Pazar'da "bisiklet al" dediğimizde aslında tek bir işlemden bahsetmiyoruz. Bu işlemin içinde birçok küçük problem var:
+İlan araması yapmak
+Kategori ve kampüsü belirlemek
+Fiyat aralığını seçmek
+Uygun ilanı bulmak
+İlanın stokta olduğunu doğrulamak
+Ücreti hesaplamak
+Ödemeyi yapmak
+Siparişi oluşturmak
+Yani büyük bir problemi doğrudan çözmeye çalışmak yerine onu daha küçük ve yönetilebilir parçalara ayırıyoruz. Büyük problemi çözmenin yolu, onu daha küçük problemlere ayırmaktır.
+H3|2. Sadece adımları bilmek yeterli mi?
+Hayır. Adımların doğru sırada olması gerekir. Örneğin önce sipariş oluşturup sonra ödemeyi alırsak ciddi bir problem ortaya çıkar. Bu nedenle:
+Kategori seç → İlan ara → İlan seç → Stok kontrol et → Ücret hesapla → Öde → Sipariş oluştur → Stok güncelle şeklinde bir sıra oluştururuz.
+Bir algoritmada yalnızca hangi işlemlerin yapılacağı değil, işlemlerin hangi sırayla yapılacağı da önemlidir.
+H3|3. Her adım açık olmalı
+Bir başka önemli nokta da adımların belirsiz olmamasıdır. Örneğin "stoğu kontrol et" ifadesi yeterince açık değildir: neyi kontrol edeceğiz? Daha açık ifade: "Seçilen ilanın stokta olup olmadığını kontrol et (stokVar)". Artık neyi karşılaştırdığımız bellidir. Algoritmada açık, sıralı, anlaşılır ve uygulanabilir adımlar oluşturmak gerekir.
+H3|4. Algoritmik düşünmenin temel süreci
+Bir problemi çözerken şu yolu izleyebiliriz:
+PROBLEMİ ANLA → PROBLEMİ PARÇALA → GEREKLİ VERİLERİ BELİRLE → İŞLEMLERİ BELİRLE → KARAR NOKTALARINI BELİRLE → ADIMLARI SIRALA → ALGORİTMAYI OLUŞTUR → KODLA → TEST ET → SONUCU DEĞERLENDİR
+Kodlama, listenin başında değil sonlarına doğru gelir; çünkü önce çözüm, sonra algoritma, sonra kod.
+H3|5. Girdi → İşlem → Karar → Çıktı
+Kampüs Pazar'da bir algoritmaya yakından baktığımızda işlemlerin farklı türleri olduğunu görürüz:
+GİRDİ: kategori = "Spor", kampüs = "Merkez", fiyatAraligi = 0-1000
+İŞLEM: ilan listesini filtrele; toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti
+KARAR: stokVar == true ise devam et; değilse başka ilan iste
+ÇIKTI: uygun ilan listesi, sipariş onayı veya hata mesajı
+H3|6. Bu dersin Kampüs Pazar için anlamı
+İkinci derste öğrendiklerimizle Kampüs Pazar problemini parçalıyor, işlemleri sıralıyor ve ilk algoritmamızın temelini atıyoruz. 3. derste bu algoritmanın hangi verilere ihtiyaç duyduğunu keşfedeceğiz.

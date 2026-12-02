@@ -1,0 +1,21 @@
+Kampüs Pazar — 6. Bölüm: 4. Kısım Soru — İşlemler, Karşılaştırmalar ve Kararlar
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 4. Kısım: İşlemleri, Karşılaştırmaları ve Kararları Belirleyelim (Soru Seti)
+H2|4. Bölüm — İşlemler, Karşılaştırmalar ve Kararlar: Sorular
+LEAD|İlk üç kısımda problemi tanıdık, parçaladık, algoritmayı oluşturduk, gerekli verileri ve değişkenleri belirledik. Şimdi sistemin bu verilerle ne yapacağını belirleyeceğiz. Bu bölümde şu soruya cevap arıyoruz: "Sistem hangi işlemleri yapacak, hangi durumları karşılaştıracak ve bu sonuçlara göre nasıl karar verecek?"
+H3|1. Hangi Matematiksel İşlemler Yapılmalı?
+Q|Elimizdeki verilere baktığımızda sistemin hangi hesaplamaları yapması gerektiğini düşünelim. Örneğin: ilan fiyatı, indirim, teslimat ücreti, ödenecek toplam tutar gibi bilgileri düşündüğümüzde hangi işlemlere ihtiyaç duyabiliriz? Yapılması gereken hesaplamaları belirleyelim.
+H3|2. Hangi Durumları Karşılaştırmamız Gerekiyor?
+Q|Sistemin bazı bilgileri yalnızca bilmesi yeterli değildir; bazı durumları birbirleriyle karşılaştırması gerekir. Örneğin: İlan mevcut mu? Seçilen ilan stokta mı? Alıcının indirim hakkı var mı? Sipariş teslimat limitinin altında mı? Ödeme başarılı mı? Sistem açısından gerekli gördüğümüz karşılaştırmaları belirleyelim.
+H3|3. Karşılaştırmaların Sonucu Ne Olabilir?
+Q|Bir karşılaştırmanın sonucunda genellikle iki durum ortaya çıkar: Doğru veya Yanlış. Örneğin: Sipariş tutarı teslimat limitinin altında mı? Evet → Doğru; Hayır → Yanlış. Belirlediğimiz karşılaştırmaların her biri için hangi iki sonucun ortaya çıkabileceğini düşünelim.
+H3|4. Karar Noktalarını Belirleyelim
+Q|Karşılaştırmaların sonucu sistemin davranışını nasıl değiştirir? Örneğin: İlan mevcut mu? Evet → işlemlere devam et; Hayır → uygun ilan bulunamadığını bildir ve işlemi sonlandır. Başka hangi noktalarda sistemin farklı bir karar vermesi gerekir? Her karar noktası için koşulu, doğru olduğunda yapılacak işlemi ve yanlış olduğunda yapılacak işlemi belirleyelim.
+H3|5. Başarılı ve Başarısız Durumları Belirleyelim
+Q|Artık sistemin hangi durumlarda sipariş oluşturabileceğini ve hangi durumlarda oluşturamayacağını belirleyebiliriz. Başarılı işlem için hangi şartların sağlanması gerekir? Hangi durumlarda sipariş oluşturulmamalıdır? Bunları açıkça yazalım.
+H3|6. Algoritmamızı Yeniden Düzenleyelim
+Q|İkinci kısımda oluşturduğumuz basit algoritmaya dönelim. Şimdi öğrendiğimiz işlemleri, karşılaştırmaları ve kararları bu algoritmanın içine yerleştirip algoritmayı daha ayrıntılı ve gerçek hayattaki sisteme daha yakın hâle getirelim.
+H3|7. Farklı Senaryolarla Algoritmamızı Test Edelim
+Q|Oluşturduğumuz algoritmanın gerçekten çalışıp çalışmadığını görmek için farklı durumları deneyelim. Senaryo 1: İlan mevcut, stokta ve ödeme başarılı. Senaryo 2: İlan mevcut ancak seçilen ilan stokta değil. Senaryo 3: Alıcı indirim hakkına sahip. Senaryo 4: Sipariş teslimat limitinin altında. Senaryo 5: Ödeme başarısız. Her senaryoda sistemin hangi adımlardan geçeceğini ve sonunda ne yapacağını belirleyelim.
+H3|Bu Bölümün Sonunda
+Artık elimizde yalnızca bir algoritma değil; VERİLER → İŞLEMLER → KARŞILAŞTIRMALAR → DOĞRU/YANLIŞ → KARARLAR → SONUÇ şeklinde çalışan daha ayrıntılı bir sistem modeli olmalıdır. Ve artık şu soruya cevap verebilecek durumdayız: "Gerçek hayattaki bir ilan satış problemini, bilgisayarın uygulayabileceği mantıksal bir sisteme nasıl dönüştürürüz?"

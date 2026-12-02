@@ -1,0 +1,16 @@
+Kampüs Pazar — 6.1. Çözüm Rehberi
+---META---
+H1|Uygulama: Kampüs Pazar — 6.1. Çözüm Rehberi
+H2|6.1. Önce Sistemin Büyük Resmini Kuralım — Büyük Resim Mimarisi Detaylı Cevaplar
+LEAD|Büyük resim mimarisinin tüm analitik yanıtları.
+
+A|Soru 1 Cevabı: Büyük Resim Mimarisinin Amacı
+Sistemin iki temel görevi vardır: 1) İlan arama ve uygun ilan tespiti, 2) Stokta olan ilanın seçimi, ücret hesaplama ve sipariş oluşturma. Büyük resim mimarisi, bu iki farklı süreci ortak bir başlangıç noktasından alıp modüler kollar halinde birleştirerek sistemin kilitlenmesini engeller.
+A|Soru 2 Cevabı: Ortak Başlangıç Noktası Yönetimi
+Alıcı ilan aramasını başlattığında sistem ilk olarak ilanMevcut kontrolünü yapar. Eğer ilan yoksa boşuna stok sorgusu yüklenmez veya ücret hesabı çalıştırılmaz; sistem daha başında kaynaklarını verimli kullanarak akışı durdurur.
+A|Soru 3 Cevabı: Satın Alma Yolu
+İlan mevcut olduğunda (ilanMevcut == true) akış ilan seçimine geçer. Alıcı stokta olan bir ilan seçene kadar While döngüsü çalıştırılır. Stokta olan ilan seçildikten sonra indirim ve teslimat kısıtları hesaplanarak toplamTutar oluşturulur.
+A|Soru 4 Cevabı: Ödeme ve Sipariş Yolu
+Hesaplanan tutar ödeme servisine gönderilir. Ödeme onaylandığında (odemeBasarili == true) sipariş oluşturulur ve stok veritabanında 1 azaltılır. Ödeme reddedilirse sipariş kesilmez, stok düşülmez ve hata bildirilir.
+A|Soru 5 Cevabı: Genel Algoritma Sözde Kodu
+Başla. Kategori, kampüs ve fiyat aralığını al -> İlan var mı (ilanMevcut)? Eğer ilanMevcut == false ise: "Uygun ilan yok" uyarısı ver ve Bitir. Döngü (stokVar == false iken): İlan seç al -> Stok var mı (stokVar)? Eğer tükendiyse uyarı ver ve tekrarla; varsa döngüden çık. İndirim ve teslimat ücretini hesapla -> toplamTutar bul. Ödemeyi al (odemeBasarili). Eğer odemeBasarili == false ise: "Ödeme başarısız" uyarısı ver ve Bitir. Siparişi oluştur, stoğu düş ve sipariş detaylarını göster. Bitir.

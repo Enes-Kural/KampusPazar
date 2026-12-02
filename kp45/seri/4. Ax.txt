@@ -1,0 +1,38 @@
+Kampüs Pazar — 4. Ax: Matematiksel İşlemler
+---META---
+H1|Uygulama: Kampüs Pazar — 4. Bölüm: İşlemler, Karşılaştırmalar ve Kararlar (A) Cevapları
+H2|A. Matematiksel İşlemleri Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'da hangi bilgileri hesaplamamız gerektiğini belirliyoruz.
+H3|1. Kampüs Pazar'da hangi bilgileri hesaplamak zorundayız?
+Kampüs Pazar'ın çalışabilmesi için bazı bilgileri doğrudan kaydederiz, bazılarını ise elimizdeki bilgilerden hesaplarız. Örneğin ilan başlığı doğrudan kaydedilir. Ancak şu bilgiler hesaplama gerektirir:
+İndirim tutarı: ilanFiyati * indirimOrani (çarpma).
+İndirimli ilan fiyatı: ilanFiyati - indirimTutari (çıkarma).
+Ücretsiz teslimat farkı: ucretsizTeslimatLimiti - araToplam (çıkarma).
+Toplam tutar: ilanFiyati - indirimTutari + teslimatUcreti (çıkarma ve toplama).
+Burada önemli bir ayrım vardır: her bilgi mutlaka yeniden hesaplanmak zorunda değildir. Örneğin boş stok sayısını ayrı bir değişkende tutabilir veya her ihtiyaç duyulduğunda hesaplayabiliriz.
+H3|2. Bir ilanın indirimli fiyatı nasıl hesaplanabilir?
+Örnek: ilanFiyati = 400 TL, indirimOrani = 0.10 (yüzde 10).
+İndirim tutarı: indirimTutari = 400 * 0.10 = 40 TL.
+İndirimli fiyat: ilanFiyati - indirimTutari = 400 - 40 = 360 TL.
+Kullanılan işlemler: çarpma ve çıkarma.
+H3|3. Toplam tutarı hesaplamak için hangi matematiksel işlemlere ihtiyaç duyarız?
+Toplam tutar için şu işlemler gerekir:
+indirimTutari = ilanFiyati * indirimOrani (çarpma).
+toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti (çıkarma ve toplama).
+Teslimat ücreti, sipariş tutarı ücretsiz teslimat limitinin altındaysa eklenir; aşılıyorsa sıfırdır.
+H3|4. İndirim hakkı ve teslimat limiti biliniyorsa toplam tutar nasıl hesaplanır?
+Örnek: ilanFiyati = 400, indirimOrani = 0.10, araToplam = 150, ucretsizTeslimatLimiti = 200, teslimatUcreti = 25.
+Adım 1: indirimTutari = 400 * 0.10 = 40.
+Adım 2: Sipariş limitin altında (150 < 200) olduğu için teslimatUcreti = 25.
+Adım 3: toplamTutar = 400 - 40 + 25 = 385 TL.
+Eğer araToplam = 250 olsaydı limit aşılacağı için teslimatUcreti = 0, toplamTutar = 360 TL olurdu.
+H3|5. Matematiksel işlemlerin doğru sonuç vermesi için hangi verilerin doğru ve eksiksiz olması gerekir?
+İşlemlerin doğru sonuç vermesi için şu veriler doğru ve güncel olmalıdır:
+ilanFiyati (baz fiyat doğru mu?).
+indirimOrani (indirim oranı güncel mi?).
+indirimHakki (alıcının hakkı var mı?).
+ucretsizTeslimatLimiti ve teslimatUcreti (kurallar tutarlı mı?).
+toplamTutar hesabında kullanılan bütün ara değerler.
+Girdi verileri hatalıysa hesaplama da hatalı olur; sistem gerçek dünyayı yanlış yansıtır.
+H3|A Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'daki temel hesaplamalar: indirim tutarı (çarpma), indirimli fiyat ve toplam tutar (çıkarma/toplama), teslimat farkı (çıkarma). Doğru sonuç için girdi verileri doğru ve güncel olmalıdır.

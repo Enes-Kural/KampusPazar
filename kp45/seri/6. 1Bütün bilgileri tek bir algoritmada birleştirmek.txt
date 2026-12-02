@@ -1,0 +1,9 @@
+Kampüs Pazar — Bütün Bilgileri Tek Bir Algoritmada Birleştirmek
+---META---
+H1|Uygulama: Kampüs Pazar — Bütün Bilgileri Tek Bir Algoritmada Birleştirmek
+H2|Kavramları Bir Araya Getiriyoruz
+LEAD|Buraya kadar her kavramı ayrı ayrı inceledik. Şimdi bunları bir araya getireceğiz. Ancak doğrudan kod yazmaya geçmeyeceğiz; önce sistemin çalışma mantığını bütün olarak kuracağız.
+H3|Bunu Üç Aşamada Yapmalıyız
+A|1. Sistemin genel akışını kurmak: İlan arama ve satın alma taleplerinin nasıl ele alındığını, ortak başlangıç noktalarını ve ayrılan yolları belirleyeceğiz.
+A|2. Değişkenleri, işlemleri ve kararları birleştirmek: Önceden belirlediğimiz verileri ve hesaplamaları doğru adımlarda kullanacağız. Her kararın sonucunda hangi işlemlerin yapılacağını göstereceğiz.
+A|3. Algoritmayı farklı senaryolarla sınamak: Sekiz durumu kullanarak algoritmanın doğru kararlar verip vermediğini ve kayıtları tutarlı biçimde güncelleyip güncellemediğini kontrol edeceğiz.

@@ -1,0 +1,35 @@
+Kampüs Pazar — 6. Bölüm: 6. Kısım Soru — Algoritmayı Senaryolarla Sına
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 6. Kısım: Algoritmayı Farklı Senaryolarla Sınayalım
+H2|Altıncı Kısım — Test ve Senaryo Analizi: Soru Seti
+LEAD|Oluşturduğumuz algoritmanın gerçekten çalışıp çalışmadığını görmek için farklı senaryoları deneyeceğiz. Her senaryoda sistemin hangi adımlardan geçeceğini ve sonunda ne yapacağını belirleyeceğiz.
+H3|1. Senaryo: İlan Var, Stokta Var, Ödeme Başarılı
+Alıcı istediği kategoride bir ilan buluyor, seçtiği ilan stokta ve ödeme başarılı. Sistem hangi adımlardan geçer? Sonuç ne olur?
+Q|Soru 1
+İlan mevcut, stokta ve ödeme başarılı senaryosunda sistemin izlediği adımları ve sonucu açıklayınız.
+H3|2. Senaryo: Uygun İlan Bulunamıyor
+Aranan kriterlere uygun ilan bulunamıyor (ilanMevcut == false). Sistem nasıl davranmalıdır?
+Q|Soru 2
+Uygun ilan bulunamadığında sistemin davranışı ve işlemin sonlanma şekli nasıl olmalıdır?
+H3|3. Senaryo: Seçilen İlan Tükenmiş
+Alıcının seçtiği ilanın stoğu tükenmiş (stokVar == false). Sistem kullanıcıyı nasıl yönlendirir, döngü nasıl çalışır?
+Q|Soru 3
+Seçilen ilan tükendiğinde sistemin kullanıcıyı nasıl yönlendirdiğini ve döngü yapısının nasıl çalıştığını açıklayınız.
+H3|4. Senaryo: İndirim ve Teslimat Ücreti Hesaplama
+Alıcının indirim hakkı vardır ve sipariş ücretsiz teslimat limitinin altındadır. Ücret hesaplama adımları nasıl çalışır? (Örnek değerlerle gösteriniz.)
+Q|Soru 4
+İndirim hakkı bulunan ve ücretsiz teslimat limitinin altında kalan bir siparişin ücret hesaplama adımlarını örnek değerlerle açıklayınız.
+H3|5. Senaryo: Ödeme Başarısız
+Ödeme aşamasında ödeme başarısız olur (odemeBasarili == false). Sistem veritabanını, stok durumunu ve siparişi nasıl korumalıdır?
+Q|Soru 5
+Ödeme başarısız olduğunda sistemin stok ve sipariş kayıtlarını nasıl koruması gerektiğini açıklayınız.
+H3|6. Senaryo: Ödeme Başarılı
+Ödeme başarıyla gerçekleşir (odemeBasarili == true). Sistem sipariş oluşturma, stok düşme ve bilgilendirme adımlarını nasıl tamamlar?
+Q|Soru 6
+Ödeme başarılı olduğunda sistemin sipariş oluşturma, stok düşme ve bilgilendirme adımlarını açıklayınız.
+H3|7. Test Sonuçlarını Değerlendirme
+Senaryoların sonunda her durum için 4 temel soru sorduk: başlangıç durumu neydi? Hangi kontroller çalıştı? Beklenen sonuç neydi? Veritabanı gerçekten değişti mi?
+Q|Soru 7
+Senaryo testlerinde başlangıç durumu, kontroller, beklenen sonuç ve veritabanı değişimi sorularının neden önemli olduğunu açıklayınız.
+H3|Bu Bölümün Sonunda
+Algoritmayı farklı senaryolarla sınadıktan sonra sistemin beklenen davranışlarını ve veritabanı sonuçlarını özetleyen bir değerlendirme tablosu oluşturabiliriz. Bir sonraki dosyada bu doğrulama matrisini tam olarak göreceğiz.

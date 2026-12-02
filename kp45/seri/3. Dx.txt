@@ -1,0 +1,37 @@
+Kampüs Pazar — 3. Dx: Veri Türleri
+---META---
+H1|Uygulama: Kampüs Pazar — 3. Bölüm: Veriyi ve Değişkenleri Keşfedelim (D) Cevapları
+H2|D. Veri Türlerini Belirleyelim — Cevaplar
+LEAD|Kampüs Pazar'daki verilerin hangi türde tutulacağını belirliyoruz.
+H3|13. Hangi bilgiler metin türünde, hangileri sayısal türde tutulabilir?
+Önce veri türüne neden ihtiyaç duyduğumuzu anlayalım. Bir algoritmada veriler yalnızca saklanmaz; üzerlerinde işlem yapılır. Bu nedenle verinin türünü belirlememiz gerekir.
+Metin türünde tutulabilecek bilgiler:
+aliciAdi: "Ahmet Yılmaz"
+ilanBasligi: "İkinci El Bisiklet"
+kategori: "Spor"
+kampüs: "Merkez Kampüs"
+hataMesaji: "Uygun ilan yok"
+Sayısal türde tutulabilecek bilgiler:
+ilanNo: 101
+ilanFiyati: 850
+indirimOrani: 0.10
+stokAdedi: 3
+teslimatUcreti: 25
+toplamTutar: 790
+H3|14. İlan numarası, ilan fiyatı, stok adedi ve teslimat ücreti aynı veri türünde mi tutulmalıdır?
+Hepsi sayısal görünür, ama anlamları farklıdır:
+ilanNo: bir kimlik değeridir; üzerinde aritmetik işlem yapılmaz (ilaNo 101 + 5 anlamsızdır). Yine de sayısal saklanabilir.
+stokAdedi: tam sayıdır; üzerinde toplama/çıkarma yapılır.
+teslimatUcreti ve toplamTutar: para değerleridir; ondalıklı sayı olabilir.
+Dolayısıyla "sayı" tek bir tür değildir: tam sayı, ondalıklı sayı ve kimlik değeri farklı amaçlarla kullanılır. Veri türünü seçerken bilginin nasıl kullanılacağını düşünmeliyiz.
+H3|15. Stokta olup olmadığı veya ödemenin başarılı olup olmadığı hangi veri türüyle ifade edilir?
+Bu bilgiler Doğru/Yanlış (Boolean) türüyle ifade edilir:
+stokVar = true (ürün stokta) / false (tükenmiş)
+indirimHakki = true / false
+odemeBasarili = true / false
+Bu değişkenler yalnızca iki değer alır ve karar noktalarında koşul olarak kullanılır: "Eğer stokVar == true ise devam et."
+H3|16. Bir verinin görünüşüne bakarak türünü belirlemek neden yanıltıcı olabilir?
+Bir değerin görünüşü yanıltıcı olabilir. Örneğin "101" değeri sayı gibi görünür; ancak bir ilan numarasıysa kimlik bilgisidir ve aritmetik işlem yapılmaz. "34" bir kampüs kodu da olabilir, bir fiyat da.
+Bu nedenle veri türünü belirlerken değerin neyi temsil ettiğine ve üzerinde hangi işlemlerin yapılacağına bakarız: toplama yapılacaksa sayı, metin olarak kullanılacaksa metin, koşul olarak kullanılacaksa doğru/yanlış.
+H3|D Bölümünün Genel Değerlendirmesi
+Kampüs Pazar'da üç temel veri türü kullanırız: Metin (isim, başlık, kategori), Sayı (fiyat, stok, tutar) ve Doğru/Yanlış (stokVar, indirimHakki, odemeBasarili). Veri türünü seçerken bilginin anlamı ve üzerinde yapılacak işlemler belirleyicidir.

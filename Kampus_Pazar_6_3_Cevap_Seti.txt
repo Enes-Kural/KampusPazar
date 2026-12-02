@@ -1,0 +1,16 @@
+Kampüs Pazar — 6.3. Çözüm Rehberi
+---META---
+H1|Uygulama: Kampüs Pazar — 6.3. Çözüm Rehberi
+H2|6.3. Algoritmayı Farklı Senaryolarla Sınayalım — Detaylı Cevaplar ve Test Planı
+LEAD|Test matrisleri ve doğrulama sonuçları.
+
+A|Soru 1 Cevabı: Test Yönteminin Amacı
+Sadece ekranda "Başarılı" yazması sistemin doğru çalıştığını göstermez. Ekranda hata yazarken stok yanlışlıkla düşülmüş veya sipariş kesilmiş olabilir. Bu yüzden hem kararları hem de arka plandaki veritabanı kayıt değişimlerini 4 soruyla denetlemek zorundayız: başlangıç durumu neydi, hangi kontroller çalıştı, beklenen sonuç ne, veritabanı gerçekten değişti mi?
+A|Soru 2 Cevabı: Senaryo 1-4 Test Sonuçları
+• Test 1 (İlan Var / Stok Var): Sipariş kesilir, stok 1 azaltılır. • Test 2 (İlan Yok): Akış ilan seçimine geçmeden durdurulur. • Test 3 (Stok Yok): While döngüsü çalışır, stok düşülmez. • Test 4 (Geçersiz Kayıt): Olmayan ilanın stoğu değiştirilmez, durum loglanır.
+A|Soru 3 Cevabı: Senaryo 5-8 Test Sonuçları
+• Test 5 (Limit Altı Teslimat): Formül sabit teslimat ücretini toplamTutar'a yansıtır. • Test 6 (Ödeme Başarılı): Sipariş oluşturulur, stok düşülür. • Test 7 (Ödeme Başarısız): Sipariş kesilmez, stok aynı kalır. • Test 8 (Stok İadesi): İptal edilen siparişin stoğu havuza geri döner.
+A|Soru 4 Cevabı: 8 Senaryonun Doğrulama Matrisi
+• Senaryo 1: Stokta ilan seçildi -> Kabul et -> Stok azalır. • Senaryo 2: İlan yok -> Reddet -> Kayıt oluşmaz. • Senaryo 3: Stok yok -> Uyar ve tekrar iste -> Durum değişmez. • Senaryo 4: Geçersiz ilan -> Reddet -> Kayıt oluşmaz. • Senaryo 5: Limit altı tutar -> Teslimat ekle -> Toplam artar. • Senaryo 6: Ödeme başarılı -> Siparişi kes -> Stok düşer. • Senaryo 7: Ödeme başarısız -> Sipariş oluşturma -> Stok aynı kalır. • Senaryo 8: İptal / iade -> Stoğu geri yükle -> İlan yeniden yayına girer.
+A|Soru 5 Cevabı: Sınama Kazanımları
+1. Algoritma yalnızca mutlu yolları (Happy Paths) değil, reddedilen tüm mutsuz yolları da kapsar. 2. Her kararın ardından hangi veritabanı kayıtlarının güncelleneceği katı kurallarla belirlenmiştir. 3. Birden fazla tablo güncelleniyorsa veriler birbiriyle tutarlı ve güvenli (Fail-Safe) kalır.

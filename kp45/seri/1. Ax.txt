@@ -1,0 +1,41 @@
+Kampüs Pazar — 1. Ax: Probleme Giriş
+---META---
+H1|Uygulama: Kampüs Pazar — 1. Bölüm: Problemi Tanı (A) Cevapları
+H2|A. Gerçek Hayattaki Problemi Anlayalım — Cevaplar
+LEAD|Kampüs Pazar'ın çözmeye çalıştığı gerçek hayat problemlerini anlıyoruz.
+H3|1. Kampüs içindeki ikinci el alışverişinde hangi sorunlarla karşılaşılabilir?
+Kampüs içindeki ikinci el alışverişte karşılaşılabilecek temel sorunlar şunlardır:
+Bir ürünün satılıp satılmadığının bilinmemesi.
+Aranan ürünün hangi ilanda, hangi kategoride, hangi kampüste olduğunun bulunamaması.
+İlanların dağınık olması; sosyal medya, duyuru panoları ve mesaj grupları arasında paylaşılması.
+Aynı ilanın stok bilgisi takip edilmediği için iki kez satılması.
+Fiyat, indirim ve teslimat hesabının belirsiz olması.
+Alıcı ve satıcı arasında güven sorunu yaşanması.
+Bu sorunlar dört ana grupta incelenebilir: ilan yönetimi, stok yönetimi, ücret hesaplama ve ödeme/sipariş işlemleri.
+H3|2. İlanların takibi neden önemlidir?
+Sistemin güncel durumu bilmesi gerekir. Örneğin kampüste 100 ilan olduğunu düşünelim. Bir ilan satıldığında içerideki aktif ilan sayısı bir azalır; yeni bir ilan girildiğinde bir artar.
+Ancak yalnızca toplam ilan sayısını bilmek yeterli değildir. Hangi ilanın satıldığı, hangi ilanın hâlâ yayında olduğu ve hangi ürünün stokta bulunduğu da bilinmelidir. Temel mantık: sistem, gerçek dünyadaki durumu doğru temsil etmelidir. Kayıtlar gerçek durumdan farklıysa sistem yanlış kararlar verebilir.
+H3|3. İlanın stokta olup olmadığının bilinmemesi ne gibi sorunlara yol açabilir?
+Stok durumu yanlış takip edilirse şu sorunlar ortaya çıkabilir:
+Satılmış bir ürün hâlâ ilanda görünebilir.
+Stokta olmayan bir ürün için ödeme alınıp sipariş oluşturulabilir.
+Aynı ürün iki alıcıya satılabilir.
+İlan yayın bilgisi güvenilirliğini kaybedebilir.
+Burada önemli bir ayrım vardır: İlanın yayında olması ile ürünün stokta olması aynı şey değildir. Sistem hem ilanın yayın durumunu hem de ürünün stok adedini doğru izlemelidir.
+H3|4. Fiyat, indirim ve teslimat bilgilerinin kaydedilmemesi hangi problemlere neden olabilir?
+Bu bilgiler kaydedilmezse toplam tutar doğru hesaplanamaz. Örneğin ücretsiz teslimat limiti 200 TL, teslimat ücreti 25 TL olsun. Sipariş tutarı 150 TL ise teslimat ücreti eklenir; 250 TL ise teslimat ücretsizdir. Fiyat, indirim oranı veya limit bilgisi eksikse sistem bu hesabı güvenilir biçimde yapamaz.
+Ayrıca alıcıya yansıtılan indirimler (öğrenci, kampüs kartı, ilk alışveriş) doğrulanamaz ve ücret konusunda anlaşmazlıklar ortaya çıkabilir.
+H3|5. Ücretin elle hesaplanması veya yanlış hesaplanması ne gibi sonuçlar doğurabilir?
+Elle hesaplama her durumda yanlış değildir; ancak ilan ve sipariş sayısı arttıkça hata ihtimali artar. Olası sorunlar:
+Alıcıdan eksik veya fazla ücret alınabilir.
+İndirim veya teslimat ücreti unutulabilir.
+Aynı kurallar farklı alıcılara farklı uygulanabilir.
+Ödeme kayıtlarıyla hesaplanan tutarlar uyuşmayabilir.
+Bu nedenle sistem yalnızca hesaplama yapmamalı; toplam tutarın nasıl oluştuğunu (ilan fiyatı, indirim, teslimat) tutarlı biçimde belirlemelidir.
+H3|A Bölümünün Genel Değerlendirmesi
+Kampüs Pazar problemini dört ana başlıkta toplayabiliriz:
+İlan yönetimi: Hangi ilanlar yayında? Aranan ürün bulunabiliyor mu?
+Stok yönetimi: Ürün stokta mı? Satılmış ürün ilandan düşüldü mü?
+Ücret hesaplama: İndirim ve teslimat ile birlikte toplam tutar ne?
+Ödeme ve sipariş: Ödeme alındı mı ve sipariş doğru oluşturuldu mu?
+Bu sınıflandırma henüz algoritmamız değildir; gerçek hayattaki problemi anlamlandırmak için hazırladığımız bir çerçevedir.

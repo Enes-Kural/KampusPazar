@@ -1,0 +1,70 @@
+Kampüs Pazar — Çözüm ve Cevap Rehberi
+---META---
+H1|Uygulama: Kampüs Pazar — Çözüm ve Cevap Rehberi
+H2|Bölüm 4: İşlemler, Karşılaştırmalar, Kararlar ve Döngüler ABCDE Cevap Seti (25 Detaylı Cevap)
+LEAD|Öğrenci ilan panosunun fiyat, stok, indirim, teslimat ve ödeme adımlarına ait detaylı yanıtlar.
+
+H3|A. Matematiksel İşlemleri Belirleyelim — Cevaplar
+LEAD|A Bölümü Sorularının Detaylı Yanıtları
+A|Soru 1: Kampüs Pazar için hangi matematiksel hesaplamaları yapmak zorundayız?
+Cevap: Sistem şu temel hesaplamaları yürütür: 1) İndirim Tutarı Hesabı (ilanFiyati * indirimOrani), 2) İndirimli İlan Fiyatı (ilanFiyati - indirimTutari), 3) Ücretsiz Teslimat Farkı (ucretsizTeslimatLimiti - araToplam), 4) Teslimat Ücreti (limit altındaysa sabit teslimatUcreti, aşıldıysa 0), 5) Genel Toplam Ücret (ilanFiyati - indirimTutari + teslimatUcreti).
+A|Soru 2: İndirim tutarı ve indirimli ilan fiyatı matematiksel olarak nasıl hesaplanır?
+Cevap: İndirim tutarı çarpma işlemiyle bulunur: indirimTutari = ilanFiyati * indirimOrani. Örneğin 400 TL ilan fiyatı ve 0.10 indirim oranında indirim tutarı 40 TL'dir. İndirimli fiyat ise çıkarma işlemiyle 400 - 40 = 360 TL olarak hesaplanır.
+A|Soru 3: Ek teslimat ücreti hangi aritmetik işlemle bulunur?
+Cevap: Önce ara toplam ücretsiz teslimat limiti ile kıyaslanır. araToplam < ucretsizTeslimatLimiti ise teslimatUcreti sabit birim ücret olarak eklenir; aksi halde teslimatUcreti = 0 olur. Örneğin 150 TL'lik siparişte 200 TL limitin altında kalındığı için 25 TL teslimat ücreti faturaya yansır. 250 TL'lik siparişte limit aşıldığı için teslimat ücreti sıfırlanır.
+A|Soru 4: Nihai toplam ödenecek tutar hangi formülle hesaplanır?
+Cevap: Toplam tutar, baz ilan fiyatından indirim tutarının düşülmesi ve varsa teslimat ücretinin eklenmesiyle hesaplanır: toplamTutar = ilanFiyati - indirimTutari + teslimatUcreti.
+A|Soru 5: Matematiksel işlemlerin doğru sonuç vermesi için hangi girdi verilerinin güncel olması gerekir?
+Cevap: İlanın güncel ilanFiyati, satıcının teslimatUcreti, kampüsün ucretsizTeslimatLimiti (örn. 200 TL), alıcının beyan ettiği adet ve tanımlı indirimOrani verilerinin eksiksiz, hatasız ve sayısal veri tiplerinde tutulması gerekir. Stok adedi de güncel olmalıdır; aksi halde fiyat doğru olsa bile satış geçersiz olur.
+
+H3|B. Karşılaştırmaları Belirleyelim — Cevaplar
+LEAD|B Bölümü Sorularının Detaylı Yanıtları
+A|Soru 6: Uygun ilan olup olmadığını belirlemek için hangi değerler karşılaştırılır?
+Cevap: Alıcının girdiği kategori, kampüs ve fiyat aralığı verileri veritabanındaki yayındaki ilan kayıtlarıyla karşılaştırılır. Eşleşen ve stokta olan ilan varsa ilanMevcut = true, yoksa ilanMevcut = false atanır ve ilanMevcut == true koşulu değerlendirilir.
+A|Soru 7: İlanın stokta olup olmadığını kontrol etmek için stokVar nasıl kıyaslanır?
+Cevap: Alıcının seçtiği ilan numarası veritabanından sorgulanır. stokAdedi > 0 karşılaştırmasıyla stokVar türetilir ve stokVar == true mantıksal karşılaştırması yapılır. Sonuç true ise ilan seçimi onaylanır; false ise ilanın tükendiği anlaşılır.
+A|Soru 8: İndirim hakkını tespit etmek için hangi koşul değerlendirilir?
+Cevap: Alıcının öğrenci kartı, ilk alışveriş hakkı veya kampanya kodu kontrol edilir. indirimHakki == true karşılaştırması yapılır. Koşul sağlanırsa indirim oranı uygulamaya alınır; sağlanmazsa indirimTutari = 0 kalır.
+A|Soru 9: Ücretsiz teslimat limitinin aşılıp aşılmadığı hangi operatörle belirlenir?
+Cevap: Küçüktür mantıksal operatörü (<) kullanılır. araToplam < ucretsizTeslimatLimiti (Örn: 150 < 200) koşulu değerlendirilir. Koşul doğruysa sabit teslimat ücreti eklenir; yanlışsa teslimat ücretsiz olur.
+A|Soru 10: Ödeme onayını kontrol etmek için odemeBasarili nasıl karşılaştırılır?
+Cevap: Ödeme cüzdan veya banka servisinden dönen yanıt kontrol edilir. odemeBasarili == true koşulu değerlendirilir. Sonuç true ise sipariş oluşturulur ve stok düşülür, false ise sipariş oluşturma işlemi reddedilir.
+
+H3|C. Karar Noktalarını Belirleyelim — Cevaplar
+LEAD|C Bölümü Sorularının Detaylı Yanıtları
+A|Soru 11: Sistemde hangi işlemler doğrudan IF / ELSE karar noktalarına bağlıdır?
+Cevap: 1) İlan mevcut mu? (Arama kararı), 2) Stok var mı? (İlan onay kararı), 3) İndirim hakkı var mı? (İndirim uygulama kararı), 4) Ücretsiz teslimat limiti aşıldı mı? (Teslimat ücreti kararı), 5) Ödeme başarılı mı? (Sipariş oluşturma ve stok düşme kararı).
+A|Soru 12: ilanMevcut durumunun true veya false olması akışı nasıl değiştirir?
+Cevap: ilanMevcut == true ise sistem ilan detay ve satın alma ekranına geçer. ilanMevcut == false ise sistem "Aradığınız kritere uygun ilan bulunamamıştır" uyarısı verir ve işlemi daha başında sonlandırır. Stok ve ödeme adımları hiç çalıştırılmaz.
+A|Soru 13: İlanın stokta olmaması durumunda karar motoru nasıl bir yol izler?
+Cevap: stokVar == false olduğunda karar motoru "Seçtiğiniz ilan tükenmiştir. Lütfen başka bir ilan seçiniz" uyarısını verir, seçimi reddeder ve While döngüsü başına dönerek alıcıdan yeni bir ilan numarası ister.
+A|Soru 14: Ödeme başarılı veya başarısız olduğunda adımlar nasıl dallanır?
+Cevap: odemeBasarili == true ise sipariş oluşturulur, stok 1 azaltılır, satıcıya bildirim gider ve sipariş detayları ekrana basılır. odemeBasarili == false ise sipariş oluşturulmaz, stok düşülmez ve "Ödeme başarısız" mesajıyla işlem bitirilir.
+A|Soru 15: Karar noktalarını önceden tasarlamak yazılımın kararlılığı için neden kritiktir?
+Cevap: Ödeme alınmadan sipariş kesilmesi veya tükenmiş ilanın iki farklı kişiye satılması (çifte satış) gibi finansal ve operasyonel hataları engeller. Sistem durumlarının öngörülebilir olmasını ve satıcı-alıcı kayıtlarının tutarlı kalmasını sağlar.
+
+H3|D. Döngü Yapılarını ve Başarılı İşlem Koşullarını Belirleyelim — Cevaplar
+LEAD|D Bölümü Sorularının Detaylı Yanıtları
+A|Soru 16: İlan seçim döngüsü (While Loop) hangi koşul altında çalışır?
+Cevap: Döngü stokVar == false olduğu sürece tekrarlanır. Alıcı tükenmiş bir ilan seçtiği müddetçe sistem yeni bir ilan numarası istemeye devam eder.
+A|Soru 17: Alıcı stokta olmayan ilan seçtiğinde sistem döngüyü nasıl devam ettirir?
+Cevap: İlanın tükendiği tespit edildiğinde ekrana uyarı mesajı basılır, döngü koşulu tekrar kontrol edilir (stokVar == false) ve kontrol döngünün başına dönerek tekrar alıcıdan giriş ister.
+A|Soru 18: Alıcı stokta olan bir ilan seçtiğinde döngüden çıkış nasıl gerçekleşir?
+Cevap: Alıcı stokta olan bir ilan seçtiğinde stokVar = true olur. While döngüsünün mantıksal koşulu (stokVar == false) bozulduğu için döngü kendiliğinden sonlanır ve algoritma ücret hesaplama adımına geçer.
+A|Soru 19: Döngünün sonsuz döngüye girmesini engellemek için hangi kontroller sağlanır?
+Cevap: Alıcının geçerli bir ilan numarası girmesi sağlanır, her adımda stokVar değeri yeniden veritabanından güncellenir ve istenirse maksimum hatalı seçim sayısı (örneğin 5 deneme) eklenerek sayaç aşımında döngü güvenle kırılır.
+A|Soru 20: Döngü mekanizmasının kullanıcı deneyimi ve sistem kaynaklarına katkısı nedir?
+Cevap: Alıcının hatalı ilan seçiminde tüm arama sürecine en baştan başlamasını engeller. Yalnızca ilan seçim adımını tekrarlatarak akıcı bir deneyim sunar ve gereksiz kategori sorgularını önler.
+
+H3|E. İşlemin Tamamlanmaması Gereken Durumları ve Güvenliği Belirleyelim — Cevaplar
+LEAD|E Bölümü Sorularının Detaylı Yanıtları
+A|Soru 21: Hangi durumlarda satın alma işlemi kesinlikle tamamlanmamalıdır?
+Cevap: 1) Uygun ilan bulunamadığında (ilanMevcut == false), 2) Alıcı stokta olan bir ilan seçmediğinde, 3) Cüzdan veya banka ödeme onayı vermediğinde (odemeBasarili == false).
+A|Soru 22: İlan tükendiğinde veya ödeme başarısız gerçekleştiğinde stok durumu nasıl korunur?
+Cevap: İlan tükendiyse veritabanı kaydı değiştirilmez. Ödeme başarısız olursa seçilen ilanın stok adedi azaltılmaz, ilan "yayında" statüsünde tutulur ve başka alıcıların sepetine açık kalmaya devam eder.
+A|Soru 23: Ödeme başarısız olduğunda sipariş oluşturulmaması neden zorunludur?
+Cevap: Karşılıksız sipariş oluşturulmasını ve ürünün ödeme yapmayan kişiye kilitlenerek satıcının finansal zarara uğramasını engellemek için zorunludur. Stok, para tahsil edilmeden düşülmez.
+A|Soru 24: İşlem tamamlanamadığında açıklayıcı mesaj sunmak ve kayıtları tutarlı tutmak neden gereklidir?
+Cevap: Alıcıya ödemenin veya ilan seçiminin neden başarısız olduğunu bildirmek kafa karışıklığını önler. Sistem kayıt tutarlılığı ise ödenmeyen siparişlerin panele geçmesini ve çifte satışı önler.
+A|Soru 25: Tüm yapıları birlikte kullanarak algoritmanın kusursuz çalıştığı nasıl doğrulanır?
+Cevap: Doğrulama Matrisi ve Sınır Değer Testleri ile sınanır. İlan olmayan aramalar, tükenmiş stok, limit altı teslimat ve başarısız ödeme senaryoları simüle edilerek sistemin Fail-Safe (güvenli durum) kaldığı doğrulanır.

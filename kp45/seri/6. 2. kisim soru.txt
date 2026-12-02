@@ -1,0 +1,19 @@
+Kampüs Pazar — 6. Bölüm: 2. Kısım Soru — Problemi Parçala ve Algoritma
+---META---
+H1|Uygulama: Kampüs Pazar — 6. Bölüm, 2. Kısım: Problemi Parçala ve Algoritmayı Oluştur (Soru Seti)
+H2|2. Bölüm — Problemi Parçala ve Algoritmayı Oluştur: Sorular
+LEAD|İlk kısımda problemin ne olduğunu, sistemin amacını ve ulaşmak istediğimiz sonucu belirledik. Şimdi genel çözüm fikrimizi daha küçük parçalara ayıracağız. Bu aşamada henüz değişkenleri ve ayrıntılı kararları düşünmüyoruz.
+H3|1. Problemi Hangi Küçük Parçalara Ayırabiliriz?
+Q|Kampüs Pazar'daki satın alma işlemini baştan sona düşündüğümüzde, bu büyük problemi hangi temel bölümlere ayırabiliriz? Her bölümün ne yaptığını kısaca açıklayalım.
+H3|2. Sistemin Gerçekleştirmesi Gereken Temel İşlemleri Belirleyelim
+Q|Sistem çalışırken gerçekleştirilmesi gereken işlemleri listeleyelim. Henüz ayrıntıya girmeden yalnızca hangi işlemlerin yapılması gerektiğini düşünelim.
+H3|3. İşlemlerin Sırasını Belirleyelim
+Q|Belirlediğimiz işlemleri mantıklı bir sıraya koyalım. Şu soruyu düşünelim: "Bir işlem yapılmadan önce başka bir işlemin tamamlanması gerekiyor mu?" İşlemleri başlangıçtan sona doğru sıralayalım.
+H3|4. Nerede Farklı Bir Yola İhtiyaç Olabilir?
+Q|Sistem her zaman aynı şekilde ilerlemek zorunda mıdır? Bazı durumlarda işlemin devam etmek yerine başka bir yola geçmesi gerekebilir mi? Varsa bu noktaları belirleyelim.
+H3|5. Başlangıç ve Bitiş Noktalarını Belirleyelim
+Q|Sistem hangi olayla başlıyor? İşlem hangi noktada sona eriyor? Başlangıç ile sonuç arasındaki temel akışı belirleyelim.
+H3|6. Algoritmamızı Oluşturalım
+Q|Belirlediğimiz parçaları ve işlemleri bir araya getirerek sistemin başlangıçtan sona kadar izleyeceği adımları numaralandıralım. Algoritmamız başlangıçtan başlamalı, adımları mantıklı sırayla ilerletmeli, gerekli yerlerde farklı yollara izin vermeli ve sonunda bir sonuca ulaşmalıdır.
+H3|Son Olarak
+Q|Oluşturduğumuz algoritmaya baştan sona tekrar bakalım ve kendimize şu soruyu soralım: "Bu adımları izleyen bir sistem, genel olarak bir alıcının ilan bulup satın alma işlemini gerçekleştirebilir mi?" Bu aşamada amacımız henüz kusursuz bir algoritma oluşturmak değil; problemi anlaşılabilir ve uygulanabilir adımlara dönüştürmek.
