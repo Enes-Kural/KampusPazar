@@ -17,7 +17,12 @@ export async function POST(req: NextRequest) {
   if (!me) return NextResponse.json({ error: 'Giriş yapmalısın.' }, { status: 401 });
   if (!me.is_verified) return NextResponse.json({ error: 'Önce e-postanı doğrula.' }, { status: 403 });
 
-  const fd = await req.formData();
+  let fd: FormData;
+  try {
+    fd = await req.formData();
+  } catch {
+    return NextResponse.json({ error: 'Form verisi okunamadı.' }, { status: 400 });
+  }
   if (fd.get('copyright_ack') !== 'true') {
     return NextResponse.json({ error: 'Telif ve özgünlük beyanını onaylamalısın.' }, { status: 400 });
   }

@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
+  Linking,
   Platform,
   Pressable,
   StyleSheet,
@@ -11,7 +12,7 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { api } from '../src/lib/api';
+import { API_BASE, api } from '../src/lib/api';
 import { isEduTr, parseStudentEmail } from '../src/lib/edu';
 import { useAuth } from '../src/context/AuthContext';
 
@@ -23,17 +24,22 @@ export default function LoginScreen() {
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [infoMsg, setInfoMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const parsed = useMemo(() => parseStudentEmail(email), [email]);
 
   async function requestCode() {
+    if (!privacyAccepted) {
+      Alert.alert('KVKK Bilgilendirmesi', 'Devam etmek için aydınlatma metnini okuyup onaylamalısın.');
+      return;
+    }
     if (!isEduTr(email)) {
       Alert.alert('Geçersiz E-posta', 'Yalnızca .edu.tr uzantılı öğrenci e-postası kabul edilir.');
       return;
     }
     setBusy(true);
     try {
-      const res = await api.requestOtp(email);
+      const res = await api.requestOtp(email, privacyAccepted);
       setStep('code');
       setInfoMsg(
         res.devCode
@@ -50,7 +56,7 @@ export default function LoginScreen() {
   async function verifyCode() {
     setBusy(true);
     try {
-      const res = await api.verifyOtp(email, code);
+      const res = await api.verifyOtp(email, code, privacyAccepted);
       await signInWithToken(res.token, res.user);
       router.replace('/(tabs)');
     } catch (e: any) {
@@ -94,6 +100,27 @@ export default function LoginScreen() {
                 </Text>
               </View>
             )}
+            <View style={styles.privacyRow}>
+              <Pressable
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: privacyAccepted }}
+                onPress={() => setPrivacyAccepted((accepted) => !accepted)}
+                style={[styles.checkbox, privacyAccepted && styles.checkboxChecked]}
+              >
+                {privacyAccepted && <Text style={styles.checkmark}>✓</Text>}
+              </Pressable>
+              <Text style={styles.privacyText}>
+                <Text
+                  style={styles.privacyLink}
+                  onPress={() => Linking.openURL(`${API_BASE}/kvkk`).catch(() => {
+                    Alert.alert('Açılamadı', 'KVKK aydınlatma metnine şu anda ulaşılamıyor.');
+                  })}
+                >
+                  KVKK Aydınlatma Metni
+                </Text>
+                {' '}’ni okudum ve bilgilendirildim.
+              </Text>
+            </View>
             <Pressable style={styles.btn} onPress={requestCode} disabled={busy}>
               {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Kod Gönder</Text>}
             </Pressable>
@@ -135,17 +162,23 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: '#f8fafc' },
-  card: { backgroundColor: '#fff', borderRadius: 24, padding: 22, borderWidth: 1, borderColor: '#e2e8f0' },
-  badge: { alignSelf: 'flex-start', backgroundColor: '#ecfdf5', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 99 },
-  badgeText: { color: '#065f46', fontSize: 11, fontWeight: '700' },
-  title: { fontSize: 24, fontWeight: '800', color: '#0f172a', marginTop: 12 },
+  container: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: '#f7faf8' },
+  card: { backgroundColor: '#fff', borderRadius: 28, padding: 24, borderWidth: 1, borderColor: '#e5eee9', shadowColor: '#142b24', shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 3 },
+  badge: { alignSelf: 'flex-start', backgroundColor: '#eef7f2', paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99 },
+  badgeText: { color: '#173b35', fontSize: 11, fontWeight: '800' },
+  title: { fontSize: 28, fontWeight: '900', color: '#173b35', marginTop: 14 },
   subtitle: { fontSize: 13, color: '#64748b', marginTop: 4, marginBottom: 18 },
   input: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, backgroundColor: '#fff' },
   codeInput: { textAlign: 'center', fontSize: 22, fontWeight: '700', letterSpacing: 8, marginTop: 8 },
   detected: { marginTop: 8, backgroundColor: '#f0fdf4', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: '#bbf7d0' },
   detectedText: { color: '#166534', fontSize: 12, fontWeight: '600' },
-  btn: { marginTop: 14, backgroundColor: '#0f172a', borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
+  privacyRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginTop: 14 },
+  checkbox: { width: 21, height: 21, borderWidth: 1, borderColor: '#b8c9c0', borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' },
+  checkboxChecked: { backgroundColor: '#173b35', borderColor: '#173b35' },
+  checkmark: { color: '#fff', fontSize: 14, fontWeight: '800', lineHeight: 18 },
+  privacyText: { flex: 1, fontSize: 12, lineHeight: 19, color: '#64748b' },
+  privacyLink: { color: '#17634d', fontWeight: '700', textDecorationLine: 'underline' },
+  btn: { marginTop: 14, backgroundColor: '#173b35', borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
   btnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   helper: { fontSize: 12, color: '#475569' },
   link: { textAlign: 'center', marginTop: 14, fontSize: 12, color: '#475569', fontWeight: '600' },

@@ -38,30 +38,31 @@ export default function Navbar() {
   }
 
   const navCls = (href: string) =>
-    `rounded-lg px-2.5 py-1.5 text-sm transition ${
+    `rounded-xl px-3 py-2 text-sm transition ${
       pathname === href || pathname.startsWith(`${href}/`)
-        ? 'bg-slate-900 text-white font-medium'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-[#173b35] text-white font-semibold shadow-sm'
+        : 'text-slate-600 hover:bg-white hover:text-[#173b35]'
     }`;
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+      <header className="sticky top-0 z-30 border-b border-white/80 bg-[#f7faf8]/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
-                GÜ
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[14px] bg-[#173b35] text-sm font-black text-white shadow-[0_8px_24px_rgba(23,59,53,.18)]">
+                KP
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-tl-lg bg-[#dcff68]" />
               </span>
               <div className="leading-tight">
-                <span className="block text-sm font-semibold text-slate-900">Kampüs Pazar</span>
-                <span className="hidden text-[11px] text-slate-500 sm:block">
-                  Gümüşhane Üniversitesi &amp; MYO
+                <span className="block text-[15px] font-bold tracking-tight text-[#173b35]">Kampüs Pazar</span>
+                <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:block">
+                  Öğrenciden öğrenciye
                 </span>
               </div>
             </Link>
 
-            <div className="hidden items-center gap-1 md:flex ml-4">
+            <div className="ml-3 hidden items-center gap-1 rounded-2xl bg-slate-100/70 p-1 md:flex">
               <Link href="/ara" className={navCls('/ara')}>
                 Keşfet
               </Link>

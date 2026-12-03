@@ -21,38 +21,47 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#0f172a',
+        tabBarActiveTintColor: '#173b35',
         tabBarInactiveTintColor: '#94a3b8',
+        tabBarStyle: {
+          height: 68,
+          paddingTop: 6,
+          paddingBottom: 8,
+          backgroundColor: '#ffffff',
+          borderTopColor: '#e7eeea',
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
         headerStyle: { backgroundColor: '#fff' },
-        headerTitleStyle: { fontWeight: '700', color: '#0f172a' },
+        headerShadowVisible: false,
+        headerTitleStyle: { fontWeight: '800', color: '#173b35' },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Keşfet',
-          tabBarIcon: ({ color, size }) => <Ionicons name="search" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="search" size={size} color={typeof color === 'string' ? color : '#94a3b8'} />,
         }}
       />
       <Tabs.Screen
         name="upload"
         options={{
           title: 'Not Yükle',
-          tabBarIcon: ({ color, size }) => <Ionicons name="cloud-upload-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="cloud-upload-outline" size={size} color={typeof color === 'string' ? color : '#94a3b8'} />,
         }}
       />
       <Tabs.Screen
         name="saved"
         options={{
           title: 'Kitaplığım',
-          tabBarIcon: ({ color, size }) => <Ionicons name="bookmark-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="bookmark-outline" size={size} color={typeof color === 'string' ? color : '#94a3b8'} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
           title: 'Profilim',
-          tabBarIcon: ({ color, size }) => <Ionicons name="person-circle-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="person-circle-outline" size={size} color={typeof color === 'string' ? color : '#94a3b8'} />,
         }}
       />
     </Tabs>

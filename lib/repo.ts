@@ -278,6 +278,25 @@ export function createNote(i: {
   isHandwritten: boolean;
 }) {
   return tx(() => {
+    const dept = q('select id, univ_id, unit_id from departments where id=?').get(i.deptId) as any;
+    if (!dept || dept.univ_id !== i.univId) {
+      throw new AppError('INVALID_DEPT', 400, 'Seçilen bölüm geçersiz.');
+    }
+    const course = q('select id, dept_id from courses where id=?').get(i.courseId) as any;
+    if (!course || course.dept_id !== i.deptId) {
+      throw new AppError('INVALID_COURSE', 400, 'Seçilen ders bölümle eşleşmiyor.');
+    }
+    if (i.instructorId) {
+      const instructor = q('select id from instructors where id=? and univ_id=?')
+        .get(i.instructorId, i.univId);
+      if (!instructor) throw new AppError('INVALID_INSTRUCTOR', 400, 'Seçilen öğretim üyesi geçersiz.');
+    }
+    if (i.unitId) {
+      const unit = q('select id from campus_units where id=? and univ_id=?')
+        .get(i.unitId, i.univId);
+      if (!unit) throw new AppError('INVALID_UNIT', 400, 'Seçilen birim geçersiz.');
+    }
+
     let resolvedUnitId = i.unitId ?? null;
     if (!resolvedUnitId) {
       const d = q('select unit_id from departments where id=?').get(i.deptId) as any;
@@ -373,6 +392,9 @@ export function rateNote(userId: number, noteId: number, score: number, comment?
 
 export function toggleBookmark(userId: number, noteId: number): boolean {
   return tx(() => {
+    const note = q('select status from notes where id=?').get(noteId) as any;
+    if (!note) throw new AppError('NOT_FOUND', 404, 'Not bulunamadı.');
+    if (note.status !== 'approved') throw new AppError('NOTE_NOT_AVAILABLE', 404, 'Not yayında değil.');
     const exists = q('select 1 from bookmarks where user_id=? and note_id=?').get(userId, noteId);
     if (exists) {
       q('delete from bookmarks where user_id=? and note_id=?').run(userId, noteId);
@@ -512,7 +534,10 @@ export function updateProfile(
     if (deptId) {
       const d = q('select id, unit_id from departments where id=? and univ_id=?').get(deptId, univId) as any;
       if (!d) throw new AppError('INVALID_DEPT', 400, 'Seçilen bölüm geçersiz.');
-      if (!unitId) unitId = d.unit_id;
+      if (unitId && unitId !== d.unit_id) {
+        throw new AppError('INVALID_UNIT', 400, 'Seçilen birim bölümle eşleşmiyor.');
+      }
+      unitId = d.unit_id;
     } else if (unitId) {
       const u = q('select id from campus_units where id=? and univ_id=?').get(unitId, univId);
       if (!u) throw new AppError('INVALID_UNIT', 400, 'Seçilen birim geçersiz.');

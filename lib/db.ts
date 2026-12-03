@@ -88,6 +88,13 @@ create table if not exists users (
   created_at text not null default (datetime('now'))
 );
 
+create table if not exists privacy_notice_acceptances (
+  user_id integer not null references users(id),
+  notice_version text not null,
+  accepted_at text not null default (datetime('now')),
+  primary key (user_id, notice_version)
+) without rowid;
+
 create table if not exists notes (
   id integer primary key,
   owner_id integer not null references users(id),

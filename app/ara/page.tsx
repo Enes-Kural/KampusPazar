@@ -80,8 +80,12 @@ function AraContent() {
   const faculties = units.filter((u) => u.unit_type !== 'myo');
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+      <div className="mb-6">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Ders notu arşivi</p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-[#173b35]">Aradığın notu bul</h1>
+      </div>
+      <div className="rounded-[24px] border border-slate-200/80 bg-white p-4 shadow-[0_16px_38px_rgba(20,43,36,.05)] sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             value={q}

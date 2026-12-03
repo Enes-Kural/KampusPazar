@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       if (!email || typeof email !== 'string') {
         return NextResponse.json({ error: 'E-posta adresi gerekli.' }, { status: 400 });
       }
-      const { code: otp, univName, parsed } = requestOtp(email);
+      const { code: otp, univName, parsed } = requestOtp(email, body?.privacyNoticeAccepted);
       // Geliştirme ortamında test kolaylığı için devCode döner; üretimde e-posta ile gönderilir.
       return NextResponse.json({
         ok: true,
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
       if (!email || !code) {
         return NextResponse.json({ error: 'E-posta ve 6 haneli kod gerekli.' }, { status: 400 });
       }
-      const userId = verifyOtp(String(email), String(code));
+      const userId = verifyOtp(String(email), String(code), body?.privacyNoticeAccepted);
       const token = await setSession(userId);
       const user = await currentUser();
       return NextResponse.json({ ok: true, token, user });

@@ -6,7 +6,13 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerTintColor: '#0f172a' }}>
+      <Stack
+        screenOptions={{
+          headerTintColor: '#173b35',
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: '#f7faf8' },
+        }}
+      >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="login" options={{ title: 'Öğrenci Girişi', headerShown: false }} />
         <Stack.Screen name="note/[id]" options={{ title: 'Not Detayı' }} />

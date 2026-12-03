@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual, randomInt } from 'node:crypto';
 import { q, tx } from './db';
 import { domainOf, isEduTr, parseStudentEmail } from './edu';
 import { ensureGumushaneCatalog } from './gumushane';
+import { PRIVACY_NOTICE_VERSION } from './privacy';
 import { AppError } from './repo';
 import type { UserProfile } from './types';
 
@@ -30,6 +31,7 @@ export function verifySessionToken(raw: string | undefined | null): number | nul
   const uid = Number(uidStr);
   const ts = Number(tsStr);
   if (!Number.isInteger(uid) || uid <= 0 || !Number.isFinite(ts)) return null;
+  if (ts > Date.now() + 5 * 60_000) return null;
   if (Date.now() - ts > TOKEN_MAX_AGE_MS) return null;
   return uid;
 }
@@ -38,6 +40,7 @@ export async function setSession(userId: number): Promise<string> {
   const token = createSessionToken(userId);
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 24 * 30,
@@ -117,7 +120,11 @@ function findUniversityByDomain(domain: string) {
 }
 
 /** Yerel OTP: .edu.tr zorunlu (Gümüşhane Üniversitesi @ogr.gumushane.edu.tr dahil). */
-export function requestOtp(email: string) {
+export function requestOtp(email: string, noticeAccepted: unknown) {
+  if (noticeAccepted !== true) {
+    throw new AppError('PRIVACY_NOTICE_REQUIRED', 409, 'Devam etmek için güncel KVKK aydınlatma metnini okuyup onaylamalısın.');
+  }
+
   const e = email.trim().toLowerCase();
   if (!isEduTr(e)) {
     throw new AppError('EDU_TR_REQUIRED', 400, 'Yalnızca .edu.tr uzantılı üniversite e-postası kabul edilir.');
@@ -159,7 +166,11 @@ export function requestOtp(email: string) {
   };
 }
 
-export function verifyOtp(email: string, code: string) {
+export function verifyOtp(email: string, code: string, noticeAccepted: unknown) {
+  if (noticeAccepted !== true) {
+    throw new AppError('PRIVACY_NOTICE_REQUIRED', 409, 'Güncel KVKK aydınlatma metni onayı gerekli.');
+  }
+
   const e = email.trim().toLowerCase();
   const cleanCode = String(code).trim();
   const row = q('select v from kv where k=?').get(`otp:${e}`) as any;
@@ -191,6 +202,10 @@ export function verifyOtp(email: string, code: string) {
     if (existing) {
       q("update users set is_verified=1, student_no=coalesce(student_no, ?), updated_at=datetime('now') where id=?")
         .run(parsed.studentNo, existing.id);
+      q('insert or ignore into privacy_notice_acceptances(user_id, notice_version) values(?, ?)').run(
+        existing.id,
+        PRIVACY_NOTICE_VERSION,
+      );
       return existing.id as number;
     }
 
@@ -201,6 +216,10 @@ export function verifyOtp(email: string, code: string) {
       'insert into users(email, student_no, univ_id, is_verified, credits) values(?, ?, ?, 1, 5)',
     ).run(e, parsed.studentNo, univ.id);
     const id = Number(r.lastInsertRowid);
+    q('insert into privacy_notice_acceptances(user_id, notice_version) values(?, ?)').run(
+      id,
+      PRIVACY_NOTICE_VERSION,
+    );
     q("insert into credit_ledger(user_id,delta,reason) values(?,5,'signup')").run(id);
     q('insert into notifications(user_id,title,body,link) values(?,?,?,?)').run(
       id,

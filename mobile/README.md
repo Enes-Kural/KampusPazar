@@ -24,3 +24,5 @@ Gümüşhane Üniversitesi (`@ogr.gumushane.edu.tr`) ve tüm MYO/Fakülteler iç
    ```
 3. Fiziksel cihazda Expo Go ile test ederken `.env` içindeki `EXPO_PUBLIC_API_URL` değerini bilgisayarınızın yerel ağ IP adresine (ör. `http://192.168.1.42:3100`) güncelleyin.
 
+Android emülatörü yerel bilgisayardaki Next.js API'sine `http://10.0.2.2:3100` üzerinden bağlanır. `preview` EAS profili bu adres için açık metin HTTP'yi etkinleştirir; `production` profili güvenlik için HTTP'yi kapatır. Production build için EAS ortamında `EXPO_PUBLIC_API_URL` değerini HTTPS API adresine ayarlayın.
+

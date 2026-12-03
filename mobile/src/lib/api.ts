@@ -1,4 +1,5 @@
 import { getToken } from './storage';
+import { Platform } from 'react-native';
 import type {
   CampusUnit,
   CourseItem,
@@ -10,8 +11,14 @@ import type {
   UserProfile,
 } from '../types';
 
+const defaultApiBase = Platform.OS === 'web'
+  ? 'http://localhost:3100'
+  : Platform.OS === 'ios'
+    ? 'http://127.0.0.1:3100'
+    : 'http://10.0.2.2:3100';
+
 export const API_BASE =
-  process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '') || 'http://10.0.2.2:3100';
+  process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '') || defaultApiBase;
 
 export class ApiError extends Error {
   constructor(public status: number, message: string, public code?: string) {
@@ -46,7 +53,7 @@ export const absUrl = (relOrAbs: string) =>
 export const api = {
   me: () => request<{ user: UserProfile | null }>('/api/auth'),
 
-  requestOtp: (email: string) =>
+  requestOtp: (email: string, privacyNoticeAccepted: boolean) =>
     request<{
       ok: boolean;
       univName: string;
@@ -55,13 +62,13 @@ export const api = {
       devCode?: string;
     }>('/api/auth', {
       method: 'POST',
-      body: JSON.stringify({ action: 'otp', email }),
+      body: JSON.stringify({ action: 'otp', email, privacyNoticeAccepted }),
     }),
 
-  verifyOtp: (email: string, code: string) =>
+  verifyOtp: (email: string, code: string, privacyNoticeAccepted: boolean) =>
     request<{ ok: boolean; token: string; user: UserProfile }>('/api/auth', {
       method: 'POST',
-      body: JSON.stringify({ action: 'verify', email, code }),
+      body: JSON.stringify({ action: 'verify', email, code, privacyNoticeAccepted }),
     }),
 
   logout: () =>

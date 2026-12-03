@@ -1,6 +1,8 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { isEduTr, parseStudentEmail } from '@/lib/edu';
+import { PRIVACY_NOTICE_VERSION } from '@/lib/privacy';
+import Link from 'next/link';
 
 export default function Giris() {
   const [email, setEmail] = useState('');
@@ -9,6 +11,7 @@ export default function Giris() {
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const parsed = useMemo(() => parseStudentEmail(email), [email]);
 
@@ -27,11 +30,15 @@ export default function Giris() {
 
   async function kodIste(e: React.FormEvent) {
     e.preventDefault();
+    if (!privacyAccepted) {
+      setErr(true);
+      return setMsg('Devam etmek için KVKK aydınlatma metnini okuyup onaylamalısın.');
+    }
     if (!isEduTr(email)) {
       setErr(true);
       return setMsg('Yalnızca .edu.tr uzantılı üniversite e-postası kabul edilir.');
     }
-    const { ok, d } = await post({ action: 'otp', email });
+    const { ok, d } = await post({ action: 'otp', email, privacyNoticeAccepted: privacyAccepted });
     if (!ok) {
       setErr(true);
       return setMsg(d.error);
@@ -46,7 +53,7 @@ export default function Giris() {
 
   async function dogrula(e: React.FormEvent) {
     e.preventDefault();
-    const { ok, d } = await post({ action: 'verify', email, code });
+    const { ok, d } = await post({ action: 'verify', email, code, privacyNoticeAccepted: privacyAccepted });
     if (!ok) {
       setErr(true);
       return setMsg(d.error);
@@ -89,8 +96,23 @@ export default function Giris() {
               </div>
             )}
 
+            <label className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-5 text-slate-600">
+              <input
+                type="checkbox"
+                checked={privacyAccepted}
+                onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-[#173b35]"
+              />
+              <span>
+                <Link href="/kvkk" target="_blank" className="font-semibold text-emerald-800 underline">
+                  KVKK Aydınlatma Metni
+                </Link>
+                {' '}’ni okudum ve bilgilendirildim. (Sürüm {PRIVACY_NOTICE_VERSION})
+              </span>
+            </label>
+
             <button
-              disabled={busy}
+              disabled={busy || !privacyAccepted}
               className="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
             >
               {busy ? 'Gönderiliyor⬦' : 'Doğrulama Kodu Gönder'}

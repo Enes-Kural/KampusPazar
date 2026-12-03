@@ -103,7 +103,7 @@ export default function ExploreScreen() {
       </View>
 
       {loading && notes.length === 0 ? (
-        <ActivityIndicator style={{ marginTop: 40 }} color="#0f172a" />
+        <ActivityIndicator style={{ marginTop: 40 }} color="#173b35" />
       ) : (
         <FlatList
           data={notes}
@@ -160,20 +160,20 @@ export default function ExploreScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
-  searchWrap: { backgroundColor: '#fff', padding: 12, borderBottomWidth: 1, borderBottomColor: '#e2e8f0' },
-  searchInput: { borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, backgroundColor: '#f8fafc' },
+  container: { flex: 1, backgroundColor: '#f7faf8' },
+  searchWrap: { backgroundColor: '#fff', padding: 14, borderBottomWidth: 1, borderBottomColor: '#e7eeea' },
+  searchInput: { borderWidth: 1, borderColor: '#dce8e2', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, backgroundColor: '#fbfdfc' },
   chipRow: { marginTop: 10, flexDirection: 'row' },
   chip: { marginRight: 8, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, borderWidth: 1, borderColor: '#e2e8f0', backgroundColor: '#fff' },
-  chipActive: { backgroundColor: '#065f46', borderColor: '#065f46' },
+  chipActive: { backgroundColor: '#173b35', borderColor: '#173b35' },
   chipText: { fontSize: 12, color: '#334155', fontWeight: '600' },
   chipTextActive: { color: '#fff' },
   sortRow: { flexDirection: 'row', gap: 8, marginTop: 10 },
   sortPill: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: '#f1f5f9' },
-  sortPillActive: { backgroundColor: '#0f172a' },
+  sortPillActive: { backgroundColor: '#173b35' },
   sortText: { fontSize: 11, fontWeight: '600', color: '#475569' },
   sortTextActive: { color: '#fff' },
-  card: { backgroundColor: '#fff', borderRadius: 16, padding: 14, borderWidth: 1, borderColor: '#e2e8f0' },
+  card: { backgroundColor: '#fff', borderRadius: 20, padding: 16, borderWidth: 1, borderColor: '#e5eee9', shadowColor: '#142b24', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', gap: 10 },
   unitTag: { fontSize: 11, fontWeight: '700', color: '#065f46', marginBottom: 3 },
   courseText: { fontSize: 12, color: '#64748b', fontWeight: '500' },
