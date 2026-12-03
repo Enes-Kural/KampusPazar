@@ -19,7 +19,7 @@ import { useAuth } from '../src/context/AuthContext';
 export default function LoginScreen() {
   const router = useRouter();
   const { signInWithToken } = useAuth();
-  const [email, setEmail] = useState('ornek@ogr.gumushane.edu.tr');
+  const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [infoMsg, setInfoMsg] = useState('');
@@ -41,11 +41,7 @@ export default function LoginScreen() {
     try {
       const res = await api.requestOtp(email, privacyAccepted);
       setStep('code');
-      setInfoMsg(
-        res.devCode
-          ? `Geliştirme kodu: ${res.devCode}`
-          : `${res.univName} e-postana 6 haneli kod gönderildi.`,
-      );
+      setInfoMsg(`${res.univName} e-postana 6 haneli kod gönderildi.`);
     } catch (e: any) {
       Alert.alert('Hata', e.message || 'Kod gönderilemedi.');
     } finally {
