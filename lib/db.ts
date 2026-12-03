@@ -178,6 +178,30 @@ create table if not exists notifications (
 );
 create index if not exists notif_user on notifications (user_id, is_read, id desc);
 
+create table if not exists campus_posts (
+  id integer primary key,
+  univ_id integer not null references universities(id),
+  owner_id integer not null references users(id),
+  category text not null check (category in ('etkinlikler','kulupler','yemekhane','kayip-esya','calisma-gruplari','duyurular')),
+  title text not null,
+  description text not null,
+  details text not null default '{}',
+  status text not null default 'pending' check (status in ('pending','approved','rejected')),
+  reject_reason text,
+  created_at text not null default (datetime('now')),
+  published_at text
+);
+create index if not exists campus_posts_browse on campus_posts (univ_id, category, status, published_at desc, id desc);
+create index if not exists campus_posts_pending on campus_posts (univ_id, status, created_at desc) where status = 'pending';
+
+create table if not exists campus_post_participants (
+  post_id integer not null references campus_posts(id) on delete cascade,
+  user_id integer not null references users(id),
+  created_at text not null default (datetime('now')),
+  primary key (post_id, user_id)
+) without rowid;
+create index if not exists campus_participants_user on campus_post_participants (user_id, post_id);
+
 create virtual table if not exists notes_fts using fts5(
   title, course, instructor, term, tokenize='unicode61 remove_diacritics 2'
 );

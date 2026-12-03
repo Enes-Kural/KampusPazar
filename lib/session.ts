@@ -119,7 +119,7 @@ function findUniversityByDomain(domain: string) {
   return null;
 }
 
-/** Yerel OTP: .edu.tr zorunlu (Gümüşhane Üniversitesi @ogr.gumushane.edu.tr dahil). */
+/** Tek kullanımlık öğrenci doğrulama kodu: yalnızca .edu.tr adresleri kabul edilir. */
 export function requestOtp(email: string, noticeAccepted: unknown) {
   if (noticeAccepted !== true) {
     throw new AppError('PRIVACY_NOTICE_REQUIRED', 409, 'Devam etmek için güncel KVKK aydınlatma metnini okuyup onaylamalısın.');
@@ -164,6 +164,10 @@ export function requestOtp(email: string, noticeAccepted: unknown) {
     univName: univ.name as string,
     parsed: parseStudentEmail(e),
   };
+}
+
+export function discardOtp(email: string) {
+  q('delete from kv where k=?').run(`otp:${email.trim().toLowerCase()}`);
 }
 
 export function verifyOtp(email: string, code: string, noticeAccepted: unknown) {

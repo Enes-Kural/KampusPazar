@@ -8,6 +8,7 @@ import {
   rejectNote,
   resolveReport,
 } from '@/lib/repo';
+import { decideCampusPost, pendingCampusPosts } from '@/lib/campus';
 import { requireUser } from '@/lib/session';
 
 export const runtime = 'nodejs';
@@ -18,6 +19,7 @@ export async function GET() {
   return NextResponse.json({
     items: pendingNotes(),
     reports: listReports(),
+    campusPosts: pendingCampusPosts(me.univ_id),
     stats: getModStats(me.univ_id),
   });
 }
@@ -25,12 +27,18 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const me = await requireUser();
-    const { id, action, reason, reportId } = await req.json();
+    const { id, action, reason, reportId, campusPostId } = await req.json();
 
     if (action === 'approve') {
       approveNote(me.id, +id);
     } else if (action === 'reject') {
       rejectNote(me.id, +id, reason ?? 'Kurallara uymuyor.');
+    } else if (action === 'approve_campus_post' || action === 'reject_campus_post') {
+      const postId = Number(campusPostId);
+      if (!Number.isSafeInteger(postId) || postId <= 0) {
+        return NextResponse.json({ error: 'İçerik numarası geçersiz.' }, { status: 400 });
+      }
+      decideCampusPost(postId, me, action === 'approve_campus_post' ? 'approve' : 'reject', reason);
     } else if (action === 'dismiss_report') {
       resolveReport(me.id, +reportId, 'dismiss', reason);
     } else if (action === 'remove_reported_note') {
