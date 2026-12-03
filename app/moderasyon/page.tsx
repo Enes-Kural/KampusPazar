@@ -80,7 +80,7 @@ export default function Moderasyon() {
   const [reports, setReports] = useState<ReportRow[]>([]);
   const [campusPosts, setCampusPosts] = useState<CampusPendingRow[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
-  const [tab, setTab] = useState<'pending' | 'reports' | 'campus'>('pending');
+  const [tab, setTab] = useState<'pending' | 'reports'>('pending');
   const [err, setErr] = useState('');
 
   const yukle = async () => {
@@ -161,6 +161,8 @@ export default function Moderasyon() {
     }
   }
 
+  const pendingCount = items.length + campusPosts.length;
+
   if (err) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-8">
@@ -176,7 +178,7 @@ export default function Moderasyon() {
       {stats && (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="text-xl font-bold text-slate-900">{items.length}</p>
+            <p className="text-xl font-bold text-slate-900">{pendingCount}</p>
             <p className="text-xs text-slate-500">Onay Bekleyen</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -201,7 +203,7 @@ export default function Moderasyon() {
             tab === 'pending' ? 'bg-slate-900 text-white' : 'border border-slate-200 bg-white text-slate-700'
           }`}
         >
-          Bekleyen Notlar ({items.length})
+          Onay Bekleyenler ({pendingCount})
         </button>
         <button
           onClick={() => setTab('reports')}
@@ -210,14 +212,6 @@ export default function Moderasyon() {
           }`}
         >
           Telif &amp; Şikayetler ({reports.length})
-        </button>
-        <button
-          onClick={() => setTab('campus')}
-          className={`rounded-xl px-4 py-2 text-xs font-semibold ${
-            tab === 'campus' ? 'bg-slate-900 text-white' : 'border border-slate-200 bg-white text-slate-700'
-          }`}
-        >
-          Kampüs İçerikleri ({campusPosts.length})
         </button>
       </div>
 
@@ -261,9 +255,47 @@ export default function Moderasyon() {
               </div>
             </div>
           ))}
-          {!items.length && (
+          {campusPosts.map((post) => (
+            <article key={`campus-${post.id}`} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
+                  {getCampusCategory(post.category)?.title ?? post.category}
+                </span>
+                <span>{post.owner_email}</span>
+                <span>·</span>
+                <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleString('tr-TR')}</time>
+              </div>
+              <h3 className="mt-3 text-base font-bold text-slate-900">{post.title}</h3>
+              <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-600">{post.description}</p>
+              <dl className="mt-3 grid gap-2 sm:grid-cols-2">
+                {Object.entries(post.details)
+                  .filter(([, value]) => Boolean(value))
+                  .map(([key, value]) => (
+                    <div key={key} className="rounded-lg bg-slate-50 px-3 py-2 text-xs">
+                      <dt className="font-semibold text-slate-500">{CAMPUS_DETAIL_LABELS[key] ?? key}</dt>
+                      <dd className="mt-0.5 whitespace-pre-line text-slate-800">{formatCampusDetail(key, value)}</dd>
+                    </div>
+                  ))}
+              </dl>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  onClick={() => campusKarar(post.id, 'approve_campus_post')}
+                  className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+                >
+                  Onayla ve yayınla
+                </button>
+                <button
+                  onClick={() => campusKarar(post.id, 'reject_campus_post')}
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+                >
+                  Reddet
+                </button>
+              </div>
+            </article>
+          ))}
+          {pendingCount === 0 && (
             <p className="rounded-2xl border border-dashed bg-white p-6 text-center text-xs text-slate-500">
-              Onay bekleyen not yok.
+              Onay bekleyen içerik yok.
             </p>
           )}
         </div>
@@ -315,53 +347,6 @@ export default function Moderasyon() {
         </div>
       )}
 
-      {tab === 'campus' && (
-        <div className="mt-4 space-y-3">
-          {campusPosts.map((post) => (
-            <article key={post.id} className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
-                  {getCampusCategory(post.category)?.title ?? post.category}
-                </span>
-                <span>{post.owner_email}</span>
-                <span>·</span>
-                <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleString('tr-TR')}</time>
-              </div>
-              <h3 className="mt-3 text-base font-bold text-slate-900">{post.title}</h3>
-              <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-600">{post.description}</p>
-              <dl className="mt-3 grid gap-2 sm:grid-cols-2">
-                {Object.entries(post.details)
-                  .filter(([, value]) => Boolean(value))
-                  .map(([key, value]) => (
-                    <div key={key} className="rounded-lg bg-slate-50 px-3 py-2 text-xs">
-                      <dt className="font-semibold text-slate-500">{CAMPUS_DETAIL_LABELS[key] ?? key}</dt>
-                      <dd className="mt-0.5 whitespace-pre-line text-slate-800">{formatCampusDetail(key, value)}</dd>
-                    </div>
-                  ))}
-              </dl>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <button
-                  onClick={() => campusKarar(post.id, 'approve_campus_post')}
-                  className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
-                >
-                  Onayla ve yayınla
-                </button>
-                <button
-                  onClick={() => campusKarar(post.id, 'reject_campus_post')}
-                  className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100"
-                >
-                  Reddet
-                </button>
-              </div>
-            </article>
-          ))}
-          {!campusPosts.length && (
-            <p className="rounded-2xl border border-dashed bg-white p-6 text-center text-xs text-slate-500">
-              Onay bekleyen kampüs içeriği yok.
-            </p>
-          )}
-        </div>
-      )}
     </main>
   );
 }
