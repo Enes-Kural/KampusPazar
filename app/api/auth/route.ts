@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AppError } from '@/lib/repo';
+import { isResendConfigured, sendVerificationCode } from '@/lib/email';
 import {
   clearSession,
   currentUser,
+  discardOtp,
   requestOtp,
   setSession,
   verifyOtp,
@@ -25,13 +27,22 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'E-posta adresi gerekli.' }, { status: 400 });
       }
       const { code: otp, univName, parsed } = requestOtp(email, body?.privacyNoticeAccepted);
-      // Geliştirme ortamında test kolaylığı için devCode döner; üretimde e-posta ile gönderilir.
+      const sendEmail = process.env.NODE_ENV === 'production' || isResendConfigured();
+      if (sendEmail) {
+        try {
+          await sendVerificationCode(email.trim().toLowerCase(), otp);
+        } catch (error) {
+          discardOtp(email);
+          throw error;
+        }
+      }
+
       return NextResponse.json({
         ok: true,
         univName,
         studentNo: parsed.studentNo,
         entryYear: parsed.entryYear,
-        devCode: process.env.NODE_ENV === 'production' ? undefined : otp,
+        devCode: sendEmail ? undefined : otp,
       });
     }
 

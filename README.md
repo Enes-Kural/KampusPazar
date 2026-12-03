@@ -6,10 +6,28 @@ Gümüşhane Üniversitesi öğrencileri için ders notu paylaşım ve kredi pla
 
 ```powershell
 npm install
+npm run seed
 npm run dev
 ```
 
+İlk yerel geliştirme kurulumunda `npm run seed`, örnek içerikleri ve `mod@ogr.gumushane.edu.tr` moderatör test hesabını hazırlar. Bu komut yalnızca yerel geliştirme verileri içindir; üretim veritabanında çalıştırmayın.
+
 Web uygulaması `http://localhost:3100` adresinde açılır.
+
+## Kampüs menüleri
+
+`/kampus` sayfasındaki etkinlikler, kulüpler, yemekhane, kayıp eşya, çalışma grupları ve duyurular içerik listeleme/gönderme akışlarına sahiptir; eğitim mevcut ders notu arşivine bağlanır. Kariyer ve Pazar Yeri şimdilik önizleme olarak kalır. Öğrenci gönderileri moderatör onayıyla yayınlanır; yemekhane ve resmî duyuruları yalnızca moderatörler yayınlayabilir.
+
+## Öğrenci e-postası doğrulaması
+
+Doğrulama kodları Resend üzerinden gönderilir. Resend'de gönderici alan adını doğrulayıp sunucu ortamında şu değişkenleri tanımlayın:
+
+```text
+RESEND_API_KEY=re_...
+RESEND_FROM_EMAIL=Kampüs Pazar <dogrulama@alan-adiniz>
+```
+
+Üretimde bu değişkenler yoksa kod isteği açık bir yapılandırma hatası verir; doğrulanmamış kod saklanmaz. Yerel geliştirmede Resend ayarlı değilse test kolaylığı için kod yalnızca geliştirme yanıtında gösterilir.
 
 ```powershell
 cd mobile

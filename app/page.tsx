@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CampusCategoryGrid from '@/components/CampusCategoryGrid';
 import { q } from '@/lib/db';
 import { ensureGumushaneCatalog } from '@/lib/gumushane';
 
@@ -121,6 +122,34 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12 lg:px-6">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Kampüs yaşamı</p>
+            <h2 className="mt-2 text-2xl font-black tracking-tight text-[#173b35] sm:text-3xl">
+              Öğrenci hayatı için tek durak
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+              Eğitim, etkinlikler, kulüpler, yemekhane, kayıp eşya, çalışma grupları ve duyurular yayında.
+              Kariyer ve Pazar Yeri sonraki aşama için sırada.
+            </p>
+          </div>
+          <Link
+            href="/kampus"
+            className="hidden shrink-0 text-sm font-bold text-[#173b35] hover:text-emerald-700 sm:block"
+          >
+            Tüm menüler →
+          </Link>
+        </div>
+        <CampusCategoryGrid />
+        <Link
+          href="/kampus"
+          className="mt-4 block text-center text-sm font-bold text-[#173b35] hover:text-emerald-700 sm:hidden"
+        >
+          Tüm kampüs menülerini gör →
+        </Link>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 lg:px-6">
