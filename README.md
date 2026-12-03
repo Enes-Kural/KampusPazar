@@ -10,7 +10,7 @@ npm run seed
 npm run dev
 ```
 
-İlk yerel geliştirme kurulumunda `npm run seed`, örnek içerikleri ve `mod@ogr.gumushane.edu.tr` moderatör test hesabını hazırlar. Bu komut yalnızca yerel geliştirme verileri içindir; üretim veritabanında çalıştırmayın.
+Web uygulamasının kaynak kodu ve yapılandırması `main/` klasöründedir. Depo kökündeki npm workspace komutları web uygulamasını çalıştırır. İlk yerel geliştirme kurulumunda `npm run seed`, örnek içerikleri ve `mod@ogr.gumushane.edu.tr` moderatör test hesabını hazırlar. Bu komut yalnızca yerel geliştirme verileri içindir; üretim veritabanında çalıştırmayın.
 
 Web uygulaması `http://localhost:3100` adresinde açılır.
 
@@ -20,14 +20,30 @@ Web uygulaması `http://localhost:3100` adresinde açılır.
 
 ## Öğrenci e-postası doğrulaması
 
-Doğrulama kodları Resend üzerinden gönderilir. Resend'de gönderici alan adını doğrulayıp sunucu ortamında şu değişkenleri tanımlayın:
+Doğrulama kodları her ortamda Resend üzerinden öğrencinin girdiği üniversite e-posta adresine gönderilir; kod API yanıtında veya giriş ekranında gösterilmez. Resend'de gönderici alan adını doğrulayıp `.env.local` veya barındırma ortamında şu değişkenleri tanımlayın:
 
 ```text
 RESEND_API_KEY=re_...
 RESEND_FROM_EMAIL=Kampüs Pazar <dogrulama@alan-adiniz>
 ```
 
-Üretimde bu değişkenler yoksa kod isteği açık bir yapılandırma hatası verir; doğrulanmamış kod saklanmaz. Yerel geliştirmede Resend ayarlı değilse test kolaylığı için kod yalnızca geliştirme yanıtında gösterilir.
+Bu değişkenler yoksa kod isteği açık bir yapılandırma hatası verir ve doğrulama kodu silinir; geliştirme ortamında da kod gösterilmez. Alıcıya e-posta ulaşmıyorsa Resend gönderim kayıtlarını ve gönderici alan adı doğrulamasını kontrol edin.
+
+## Supabase veritabanı ve dosya depolama
+
+Uygulama verileri Supabase PostgreSQL'de, not PDF'leri ise private Supabase Storage bucket'ında tutulur. Supabase projesinde SQL Editor'ü açıp `main/supabase/migrations/202612030001_initial_schema.sql` dosyasını bir kez çalıştırın. Storage bölümünde `note-files` adında **private** bir bucket oluşturun.
+
+`main/.env.example` dosyasını `main/.env.local` olarak kopyalayıp Supabase Project URL, anon key, service role key ve PostgreSQL connection string değerlerini ekleyin. `SUPABASE_DATABASE_URL` için Supabase Dashboard > Connect bölümündeki session pooler bağlantı dizesini kullanın; veritabanı parolasını gizli tutun. `SUPABASE_SERVICE_ROLE_KEY` yalnızca sunucu tarafında kullanılmalı; paylaşmayın, `NEXT_PUBLIC_` öneki vermeyin veya Git'e eklemeyin. `SUPABASE_STORAGE_BUCKET` oluşturduğunuz private bucket adıyla aynı olmalıdır. `KP_SECRET` için rastgele ve güçlü bir değer kullanın; üretimde bu değişken zorunludur.
+
+Yerel geliştirmede Supabase veritabanı yapılandırılmamışsa SQLite ve `.data/files` yerel dosya alanı kullanılır. Üretimde hem `SUPABASE_DATABASE_URL` hem de Supabase Storage ayarları zorunludur. Giriş ve e-posta OTP akışı Supabase Auth'a taşınmamıştır; mevcut Resend tabanlı doğrulama korunur.
+
+SQLite'daki mevcut kullanıcı/not kayıtları ve yerel dosyalar Supabase'e otomatik kopyalanmaz; Supabase'e ilk geçişte bu veriler için ayrıca taşıma gerekir. Yeni Supabase projesinde moderatör hesabı oluşturup e-posta doğrulamasından sonra SQL Editor'de yalnızca yetkili hesabı yükseltin:
+
+```sql
+update public.users
+set is_mod = 1
+where email = 'mod@ogr.gumushane.edu.tr';
+```
 
 ```powershell
 cd mobile

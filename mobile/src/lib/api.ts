@@ -59,7 +59,6 @@ export const api = {
       univName: string;
       studentNo: string | null;
       entryYear: number | null;
-      devCode?: string;
     }>('/api/auth', {
       method: 'POST',
       body: JSON.stringify({ action: 'otp', email, privacyNoticeAccepted }),
