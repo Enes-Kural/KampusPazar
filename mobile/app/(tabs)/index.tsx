@@ -82,7 +82,11 @@ export default function ExploreScreen() {
           ))}
         </ScrollView>
 
-        <View style={styles.sortRow}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.sortRow}
+        >
           {(
             [
               ['new', 'Yeni'],
@@ -99,7 +103,7 @@ export default function ExploreScreen() {
               <Text style={[styles.sortText, sort === k && styles.sortTextActive]}>{label}</Text>
             </Pressable>
           ))}
-        </View>
+        </ScrollView>
       </View>
 
       {loading && notes.length === 0 ? (

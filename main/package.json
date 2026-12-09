@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start -p 3100",
     "typecheck": "tsc --noEmit",
+    "test": "node --test lib/edu.test.ts",
     "seed": "node scripts/seed.ts"
   },
   "dependencies": {
