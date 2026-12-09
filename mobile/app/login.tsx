@@ -6,6 +6,7 @@ import {
   Linking,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -67,98 +68,110 @@ export default function LoginScreen() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <View style={styles.card}>
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>Gümüşhane Üniversitesi &amp; MYO</Text>
-        </View>
-        <Text style={styles.title}>Kampüs Pazar</Text>
-        <Text style={styles.subtitle}>
-          Öğrenci e-postanla giriş yap, ders notlarını keşfet ve kredi kazan.
-        </Text>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+      >
+        <View style={styles.card}>
+          <View style={styles.badge}>
+            <Text style={styles.badgeText}>Gümüşhane Üniversitesi &amp; MYO</Text>
+          </View>
+          <Text style={styles.title}>Kampüs Pazar</Text>
+          <Text style={styles.subtitle}>
+            Öğrenci e-postanla giriş yap, ders notlarını keşfet ve kredi kazan.
+          </Text>
 
-        {step === 'email' ? (
-          <>
-            <TextInput
-              style={styles.input}
-              value={email}
-              onChangeText={setEmail}
-              placeholder="ornek@ogr.gumushane.edu.tr"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-            />
-            {parsed.isGumushane && (
-              <View style={styles.detected}>
-                <Text style={styles.detectedText}>
-                  Gümüşhane Üni. doğrulandı
-                  {parsed.studentNo ? ` · No: ${parsed.studentNo}` : ''}
-                  {parsed.entryYear ? ` (${parsed.entryYear})` : ''}
+          {step === 'email' ? (
+            <>
+              <TextInput
+                style={styles.input}
+                value={email}
+                onChangeText={setEmail}
+                placeholder="ornek@ogr.gumushane.edu.tr"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="email"
+                textContentType="emailAddress"
+                returnKeyType="go"
+                onSubmitEditing={requestCode}
+              />
+              {parsed.isGumushane && (
+                <View style={styles.detected}>
+                  <Text style={styles.detectedText}>
+                    Gümüşhane Üni. doğrulandı
+                    {parsed.studentNo ? ` · No: ${parsed.studentNo}` : ''}
+                    {parsed.entryYear ? ` (${parsed.entryYear})` : ''}
+                  </Text>
+                </View>
+              )}
+              <View style={styles.privacyRow}>
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: privacyAccepted }}
+                  onPress={() => setPrivacyAccepted((accepted) => !accepted)}
+                  style={[styles.checkbox, privacyAccepted && styles.checkboxChecked]}
+                >
+                  {privacyAccepted && <Text style={styles.checkmark}>✓</Text>}
+                </Pressable>
+                <Text style={styles.privacyText}>
+                  <Text
+                    style={styles.privacyLink}
+                    onPress={() => Linking.openURL(`${API_BASE}/kvkk`).catch(() => {
+                      Alert.alert('Açılamadı', 'KVKK aydınlatma metnine şu anda ulaşılamıyor.');
+                    })}
+                  >
+                    KVKK Aydınlatma Metni
+                  </Text>
+                  {' '}’ni okudum ve bilgilendirildim.
                 </Text>
               </View>
-            )}
-            <View style={styles.privacyRow}>
-              <Pressable
-                accessibilityRole="checkbox"
-                accessibilityState={{ checked: privacyAccepted }}
-                onPress={() => setPrivacyAccepted((accepted) => !accepted)}
-                style={[styles.checkbox, privacyAccepted && styles.checkboxChecked]}
-              >
-                {privacyAccepted && <Text style={styles.checkmark}>✓</Text>}
+              <Pressable style={styles.btn} onPress={requestCode} disabled={busy}>
+                {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Kod Gönder</Text>}
               </Pressable>
-              <Text style={styles.privacyText}>
-                <Text
-                  style={styles.privacyLink}
-                  onPress={() => Linking.openURL(`${API_BASE}/kvkk`).catch(() => {
-                    Alert.alert('Açılamadı', 'KVKK aydınlatma metnine şu anda ulaşılamıyor.');
-                  })}
-                >
-                  KVKK Aydınlatma Metni
-                </Text>
-                {' '}’ni okudum ve bilgilendirildim.
-              </Text>
+            </>
+          ) : (
+            <>
+              <Text style={styles.helper}>{email} adresine gönderilen 6 haneli kod:</Text>
+              <TextInput
+                style={[styles.input, styles.codeInput]}
+                value={code}
+                onChangeText={setCode}
+                placeholder="000000"
+                keyboardType="number-pad"
+                maxLength={6}
+              />
+              <Pressable style={styles.btn} onPress={verifyCode} disabled={busy}>
+                {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Giriş Yap</Text>}
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  setStep('email');
+                  setCode('');
+                  setInfoMsg('');
+                }}
+              >
+                <Text style={styles.link}>E-postayı değiştir</Text>
+              </Pressable>
+            </>
+          )}
+          {!!infoMsg && (
+            <View style={styles.infoBox}>
+              <Text style={styles.infoText}>{infoMsg}</Text>
             </View>
-            <Pressable style={styles.btn} onPress={requestCode} disabled={busy}>
-              {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Kod Gönder</Text>}
-            </Pressable>
-          </>
-        ) : (
-          <>
-            <Text style={styles.helper}>{email} adresine gönderilen 6 haneli kod:</Text>
-            <TextInput
-              style={[styles.input, styles.codeInput]}
-              value={code}
-              onChangeText={setCode}
-              placeholder="000000"
-              keyboardType="number-pad"
-              maxLength={6}
-            />
-            <Pressable style={styles.btn} onPress={verifyCode} disabled={busy}>
-              {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Giriş Yap</Text>}
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                setStep('email');
-                setCode('');
-                setInfoMsg('');
-              }}
-            >
-              <Text style={styles.link}>E-postayı değiştir</Text>
-            </Pressable>
-          </>
-        )}
-
-        {!!infoMsg && (
-          <View style={styles.infoBox}>
-            <Text style={styles.infoText}>{infoMsg}</Text>
-          </View>
-        )}
-      </View>
+          )}
+        </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: '#f7faf8' },
+  container: { flex: 1, backgroundColor: '#f7faf8' },
+  scroll: { flex: 1 },
+  content: { flexGrow: 1, justifyContent: 'center', padding: 20 },
   card: { backgroundColor: '#fff', borderRadius: 28, padding: 24, borderWidth: 1, borderColor: '#e5eee9', shadowColor: '#142b24', shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 3 },
   badge: { alignSelf: 'flex-start', backgroundColor: '#eef7f2', paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99 },
   badgeText: { color: '#173b35', fontSize: 11, fontWeight: '800' },

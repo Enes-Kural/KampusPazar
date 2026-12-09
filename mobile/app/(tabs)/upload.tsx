@@ -212,7 +212,7 @@ export default function UploadScreen() {
       />
 
       <Text style={styles.label}>Dosya / Defter Fotoğrafı *</Text>
-      <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
         <Pressable style={styles.fileBtn} onPress={pickPdf}>
           <Text style={styles.fileBtnText}>PDF Seç</Text>
         </Pressable>
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
   pillActive: { backgroundColor: '#0f172a', borderColor: '#0f172a' },
   pillText: { fontSize: 12, color: '#334155', fontWeight: '600' },
   pillTextActive: { color: '#fff' },
-  fileBtn: { flex: 1, backgroundColor: '#e2e8f0', borderRadius: 10, paddingVertical: 11, alignItems: 'center' },
+  fileBtn: { flex: 1, minWidth: 96, backgroundColor: '#e2e8f0', borderRadius: 10, paddingVertical: 11, alignItems: 'center' },
   fileBtnText: { fontSize: 12, fontWeight: '700', color: '#0f172a' },
   selectedFiles: { marginTop: 8, fontSize: 12, color: '#065f46', fontWeight: '600' },
   ackBox: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, backgroundColor: '#fffbeb', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: '#fde68a' },
